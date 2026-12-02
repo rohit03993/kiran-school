@@ -22,7 +22,7 @@ export default async function InsightPage({ params }: { params: Promise<{ slug: 
   if (!item) notFound();
 
   return (
-    <main id="content" className="pt-[76px] lg:pt-[92px]">
+    <main id="content" className="pt-[var(--site-header)]">
       <div className="relative h-[42vh] min-h-[280px] bg-maroon">
         <Image src={item.image} alt={item.imageAlt} fill priority sizes="100vw" className="object-cover" />
       </div>

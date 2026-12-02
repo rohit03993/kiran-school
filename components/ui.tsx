@@ -26,7 +26,7 @@ export function Pill({
   const toneClass =
     tone === "light"
       ? "bg-white text-maroon hover:bg-mist"
-      : "bg-gold text-maroon hover:bg-[#e6c200]";
+      : "bg-gold text-maroon hover:bg-[#C4A046]";
 
   return (
     <Link
@@ -42,7 +42,7 @@ export function OutlineLink({ href, children }: { href: string; children: React.
   return (
     <Link
       href={href}
-      className="inline-flex items-center gap-3 rounded-full border border-gold bg-gold py-1.5 pl-6 pr-1.5 text-sm font-semibold uppercase tracking-[0.14em] text-maroon transition hover:bg-[#e6c200]"
+      className="inline-flex items-center gap-3 rounded-full border border-gold bg-gold py-1.5 pl-6 pr-1.5 text-sm font-semibold uppercase tracking-[0.14em] text-maroon transition hover:bg-[#C4A046]"
     >
       {children}
       <span className="grid h-9 w-9 place-items-center rounded-full bg-maroon text-gold">
@@ -73,12 +73,12 @@ export function ArrowIcon({ className = "h-4 w-4" }: { className?: string }) {
   );
 }
 
-export function Logo({ decorative = false }: { decorative?: boolean }) {
+export function Logo({ decorative = false, className = "" }: { decorative?: boolean; className?: string }) {
   return (
     <img
       src="/logo.png"
-      alt={decorative ? "" : "Dr. Kiran Saujiya ICSE School, Mainpuri"}
-      className="h-14 w-14 rounded-full bg-white object-contain sm:h-16 sm:w-16 lg:h-[76px] lg:w-[76px]"
+      alt={decorative ? "" : "Saujiyans Group of Institutions"}
+      className={className || "h-14 w-14 rounded-full object-cover sm:h-16 sm:w-16 lg:h-[76px] lg:w-[76px]"}
     />
   );
 }

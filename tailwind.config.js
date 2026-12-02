@@ -5,16 +5,18 @@ module.exports = {
     extend: {
       colors: {
         maroon: {
-          DEFAULT: "#0F7A34",
-          deep: "#0A5A26",
-          soft: "#1C9A48",
+          DEFAULT: "#5C1A72",
+          deep: "#3F114F",
+          soft: "#7B348F",
         },
         ink: "#333333",
-        gold: "#FFD700",
-        mist: "#F3F6F4",
+        gold: "#D4AF37",
+        mist: "#F7F4F8",
       },
       fontFamily: {
         sans: ["var(--font-sans)", "system-ui", "sans-serif"],
+        display: ["var(--font-display)", "Georgia", "serif"],
+        condensed: ["var(--font-condensed)", "Arial Narrow", "sans-serif"],
       },
       boxShadow: {
         card: "0 16px 40px rgba(51, 51, 51, 0.08)",

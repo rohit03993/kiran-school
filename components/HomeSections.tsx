@@ -8,9 +8,9 @@ import { ArrowIcon, Container, GoldBar, OutlineLink } from "./ui";
 function ColumnMark() {
   return (
     <svg viewBox="0 0 48 180" className="hidden h-44 w-10 lg:block" aria-hidden="true">
-      <rect x="4" y="8" width="6" height="164" rx="3" fill="#0F7A34" fillOpacity="0.28" />
-      <rect x="18" y="8" width="6" height="164" rx="3" fill="#FFD700" />
-      <rect x="32" y="8" width="6" height="164" rx="3" fill="#0F7A34" fillOpacity="0.28" />
+      <rect x="4" y="8" width="6" height="164" rx="3" fill="#5C1A72" fillOpacity="0.28" />
+      <rect x="18" y="8" width="6" height="164" rx="3" fill="#D4AF37" />
+      <rect x="32" y="8" width="6" height="164" rx="3" fill="#5C1A72" fillOpacity="0.28" />
     </svg>
   );
 }
@@ -48,7 +48,7 @@ export function Stats({ title, items }: { title: string; items: Stat[] }) {
 
 function BenefitCard({ title, body }: { title: string; body: string }) {
   return (
-    <article className="h-full rounded-[32px] bg-white px-6 py-7 shadow-[14px_14px_0_rgba(15,122,52,0.32)] transition duration-300 ease-out hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[18px_18px_0_rgba(15,122,52,0.32)] motion-reduce:transition-none motion-reduce:hover:translate-x-0 motion-reduce:hover:translate-y-0 sm:rounded-[40px] sm:px-7 sm:py-8 sm:shadow-[18px_18px_0_rgba(15,122,52,0.32)]">
+    <article className="h-full rounded-[32px] bg-white px-6 py-7 shadow-[14px_14px_0_rgba(92,26,114,0.28)] transition duration-300 ease-out hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[18px_18px_0_rgba(92,26,114,0.28)] motion-reduce:transition-none motion-reduce:hover:translate-x-0 motion-reduce:hover:translate-y-0 sm:rounded-[40px] sm:px-7 sm:py-8 sm:shadow-[18px_18px_0_rgba(92,26,114,0.28)]">
       <h3 className="text-[1.35rem] font-bold leading-tight tracking-tight text-maroon">{title}</h3>
       <p className="mt-3 text-[15px] leading-6 text-[#5c5c5c]">{body}</p>
     </article>
@@ -125,7 +125,7 @@ function SchoolMark({ school, size }: { school: School; size: number }) {
       className="group relative block text-center"
     >
       <span
-        className="relative mx-auto block overflow-hidden rounded-full bg-white shadow-[0_12px_28px_rgba(15,122,52,0.14)] ring-[3px] ring-gold transition duration-300 group-hover:scale-105"
+        className="relative mx-auto block overflow-hidden rounded-full bg-white shadow-[0_12px_28px_rgba(92,26,114,0.16)] ring-[3px] ring-gold transition duration-300 group-hover:scale-105"
         style={{ width: size, height: size }}
       >
         <Image src={school.image} alt="" fill sizes={`${size}px`} className="object-cover" />
@@ -157,7 +157,7 @@ export function NetworkBand({ title, text, schools }: { title: string; text: str
             aria-label={`${school.name}, ${school.board}, ${school.city}`}
             className="flex flex-col items-center text-center"
           >
-            <span className="relative block h-32 w-32 overflow-hidden rounded-full bg-white shadow-[0_16px_32px_rgba(15,122,52,0.16)] ring-4 ring-gold">
+            <span className="relative block h-32 w-32 overflow-hidden rounded-full bg-white shadow-[0_16px_32px_rgba(92,26,114,0.18)] ring-4 ring-gold">
               <Image src={school.image} alt="" fill sizes="128px" className="object-cover" />
             </span>
             <span className="mt-3 text-base font-bold tracking-tight text-maroon">{school.board}</span>
@@ -179,7 +179,7 @@ export function NetworkBand({ title, text, schools }: { title: string; text: str
                 y1={a.y}
                 x2={b.x}
                 y2={b.y}
-                stroke="#0F7A34"
+                stroke="#5C1A72"
                 strokeOpacity="0.28"
                 strokeWidth="1.5"
                 vectorEffect="non-scaling-stroke"

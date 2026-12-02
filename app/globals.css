@@ -2,9 +2,19 @@
 @tailwind components;
 @tailwind utilities;
 
+:root {
+  --site-header: 220px;
+}
+
+@media (min-width: 1024px) {
+  :root {
+    --site-header: 314px;
+  }
+}
+
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 88px;
+  scroll-padding-top: 96px;
 }
 
 body {
@@ -16,12 +26,12 @@ body {
 }
 
 ::selection {
-  background: #0f7a34;
+  background: #5c1a72;
   color: #ffffff;
 }
 
 :focus-visible {
-  outline: 2px solid #0f7a34;
+  outline: 2px solid #5c1a72;
   outline-offset: 3px;
 }
 

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Plus_Jakarta_Sans } from "next/font/google";
+import { Cinzel, Oswald, Plus_Jakarta_Sans } from "next/font/google";
 import { headers } from "next/headers";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
@@ -12,6 +12,20 @@ const sans = Plus_Jakarta_Sans({
   variable: "--font-sans",
   style: ["normal", "italic"],
   weight: ["400", "500", "600", "700", "800"],
+});
+
+const display = Cinzel({
+  subsets: ["latin"],
+  display: "swap",
+  variable: "--font-display",
+  weight: ["600", "700"],
+});
+
+const condensed = Oswald({
+  subsets: ["latin"],
+  display: "swap",
+  variable: "--font-condensed",
+  weight: ["500", "600", "700"],
 });
 
 export const metadata: Metadata = {
@@ -29,7 +43,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   const { site } = await getSite();
 
   return (
-    <html lang="en" className={sans.variable}>
+    <html lang="en" className={`${sans.variable} ${display.variable} ${condensed.variable}`}>
       <body className="font-sans antialiased">
         {admin ? (
           children

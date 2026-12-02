@@ -54,10 +54,11 @@ export function Hero({
       }
 
       const pad = vw >= 1440 ? 60 : vw >= 1200 ? 40 : 24;
-      const startW = vw * 0.6;
-      const startH = vh * 0.75;
+      const headerClear = document.querySelector("header")?.getBoundingClientRect().height || 280;
+      const startW = vw * 0.5;
+      const startT = headerClear + 16;
+      const startH = Math.max(240, vh - startT - pad);
       const startL = vw - pad - startW;
-      const startT = vh - pad - startH;
 
       const animRange = vh * 0.5;
       const scrolled = window.scrollY - vh * 0.15;
@@ -114,10 +115,10 @@ export function Hero({
         className="pointer-events-none absolute inset-0"
         style={{
           background:
-            "radial-gradient(55% 80% at 15% 50%, rgba(15, 122, 52, 0.08) 0%, transparent 65%), radial-gradient(80% 90% at 70% 40%, rgba(15, 122, 52, 0.03) 0%, #fff 70%)",
+            "radial-gradient(55% 80% at 15% 50%, rgba(92, 26, 114, 0.08) 0%, transparent 65%), radial-gradient(80% 90% at 70% 40%, rgba(92, 26, 114, 0.04) 0%, #fff 70%)",
         }}
       />
-      <div className="relative z-10 flex flex-col px-6 pt-[108px] lg:h-[calc(100px+80vh)] lg:justify-center lg:px-0 lg:pt-[100px]">
+      <div className="relative z-10 flex flex-col px-6 pt-[var(--site-header)] lg:h-screen lg:justify-center lg:px-0">
         <h1 className="max-w-[600px] text-[2.55rem] font-extrabold leading-none text-[#333] sm:text-[3.6rem] lg:pl-[70px] lg:text-[6.67vw]">
           <span className="block">{line1}</span>
           {line2 ? <span className="block">{line2}</span> : null}
