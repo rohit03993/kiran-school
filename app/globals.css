@@ -3,7 +3,7 @@
 @tailwind utilities;
 
 :root {
-  --site-header: 100px;
+  --site-header: 136px;
 }
 
 @media (min-width: 1024px) {

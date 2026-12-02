@@ -486,7 +486,7 @@ export function Header() {
       window.removeEventListener("scroll", apply);
       window.removeEventListener("resize", apply);
     };
-  }, [open]);
+  }, [open, scrolled]);
 
   useEffect(() => {
     document.body.style.overflow = open ? "hidden" : "";
@@ -518,12 +518,18 @@ export function Header() {
         Skip to content
       </a>
 
-      <div data-mobile-bar className="relative z-10 flex h-16 items-center gap-3 bg-[#30002F] px-3 lg:hidden">
-        <Link href="/" className="flex min-w-0 flex-1 items-center gap-2.5">
-          <Logo decorative className="h-11 w-11 rounded-full object-cover ring-2 ring-[#E5BD65]" />
-          <span className="min-w-0 text-[#E5BD65]">
-            <span className="block truncate font-display text-lg font-bold leading-none tracking-[0.04em]">SAUJIYANS</span>
-            <span className="mt-1 block truncate text-[10px] font-semibold uppercase tracking-[0.12em]">Group of Institutions</span>
+      <div data-mobile-bar className={`relative z-10 flex items-center bg-[#30002F] px-3 lg:hidden ${scrolled ? "h-16 gap-2.5" : "h-[100px] gap-3"}`}>
+        <Link href="/" className="flex min-w-0 flex-1 items-center gap-3">
+          <Logo decorative className={`shrink-0 rounded-full object-cover ring-2 ring-[#E5BD65] ${scrolled ? "h-11 w-11" : "h-[76px] w-[76px]"}`} />
+          <span className="flex min-w-0 flex-col items-center text-center text-[#E5BD65]">
+            <span className={`block truncate font-display font-bold leading-none tracking-[0.04em] ${scrolled ? "text-lg text-[#E5BD65]" : "bg-gradient-to-b from-[#FFF8DC] via-[#F0D48A] to-[#A97828] bg-clip-text text-[1.7rem] text-transparent"}`}>
+              SAUJIYANS
+            </span>
+            <span className={`flex w-full items-center justify-center gap-2 font-semibold uppercase text-[#E5BD65] ${scrolled ? "mt-1 text-[10px] tracking-[0.12em]" : "mt-1.5 text-[11px] tracking-[0.14em]"}`}>
+              <span className={`h-px shrink-0 bg-[#E5BD65] ${scrolled ? "hidden" : "w-4"}`} aria-hidden="true" />
+              <span className="truncate">Group of Institutions</span>
+              <span className={`h-px shrink-0 bg-[#E5BD65] ${scrolled ? "hidden" : "w-4"}`} aria-hidden="true" />
+            </span>
           </span>
         </Link>
         <button
@@ -608,7 +614,7 @@ export function Header() {
       </div>
 
       {open ? (
-        <div id="mobile-menu" className="fixed inset-x-0 bottom-0 top-16 z-[70] overflow-y-auto bg-[#2A041F] px-4 py-4 lg:hidden">
+        <div id="mobile-menu" className={`fixed inset-x-0 bottom-0 z-[70] overflow-y-auto bg-[#2A041F] px-4 py-4 lg:hidden ${scrolled ? "top-16" : "top-[100px]"}`}>
           <nav aria-label="Header menu" className="flex flex-col gap-1">
             {deskNav.map((item) =>
               item.links ? (
