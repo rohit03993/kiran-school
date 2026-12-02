@@ -1,6 +1,5 @@
 import Link from "next/link";
 import { brand as defaultBrand } from "@/lib/data";
-import { EnquiryForm } from "./EnquiryForm";
 import { Logo } from "./ui";
 
 const explore = [
@@ -63,7 +62,7 @@ export function Footer({ brand = defaultBrand }: { brand?: typeof defaultBrand }
   return (
     <footer id="contact" className="relative z-40 scroll-mt-24 bg-[#2A041F] text-white">
       <div className="h-1 bg-gradient-to-r from-[#8C6418] via-[#E5BD65] to-[#8C6418]" />
-      <div className="mx-auto grid max-w-[1100px] gap-8 px-4 py-8 sm:px-8 lg:grid-cols-[1.05fr_0.95fr] lg:gap-12 lg:py-12">
+      <div className="mx-auto grid max-w-[1100px] gap-8 px-4 py-8 sm:px-8 lg:grid-cols-[1.2fr_0.7fr_0.9fr] lg:py-12">
         <div>
           <div className="flex items-center gap-3">
             <Logo className="h-14 w-14 rounded-full object-cover ring-2 ring-[#E5BD65]" />
@@ -98,20 +97,9 @@ export function Footer({ brand = defaultBrand }: { brand?: typeof defaultBrand }
               </dd>
             </div>
           </dl>
-
-          <div className="mt-6 grid grid-cols-2 gap-4 border-t border-[#E5BD65]/30 pt-5">
-            <Column title="Explore" links={explore} />
-            <Column title="Schools" links={schools} />
-          </div>
         </div>
-
-        <div className="rounded-[24px] bg-[#FFF5E3] p-5 text-[#30002F] sm:p-6">
-          <h2 className="font-display text-[1.65rem] font-bold leading-none tracking-tight">Connect with us</h2>
-          <p className="mt-2 text-sm leading-6 text-[#30002F]/75">Write for admission, a school visit, or a teaching post.</p>
-          <div className="mt-4 [&_button]:w-full sm:[&_button]:w-auto">
-            <EnquiryForm emailTo={brand.email} tone="plain" />
-          </div>
-        </div>
+        <Column title="Explore" links={explore} />
+        <Column title="Schools" links={schools} />
       </div>
 
       <div className="border-t border-white/10">

@@ -9,7 +9,8 @@ export function StatCard({ stat }: { stat: Stat }) {
   const [open, setOpen] = useState(false);
   const front =
     stat.tone === "gold" ? "bg-gold text-maroon" : stat.tone === "photo" ? "bg-white text-maroon" : "bg-maroon text-white";
-  const arrow = stat.tone === "maroon" ? "bg-white/20 text-white" : "bg-white text-maroon";
+  const arrow =
+    stat.tone === "maroon" ? "bg-white/25 text-white" : stat.tone === "photo" ? "bg-[#E5BD65] text-[#30002F]" : "bg-white text-maroon";
 
   return (
     <button
@@ -37,13 +38,13 @@ export function StatCard({ stat }: { stat: Stat }) {
           <span className={`absolute right-4 top-4 z-10 grid h-10 w-10 place-items-center rounded-full ${arrow}`}>
             <ArrowIcon />
           </span>
-          <div className="relative z-10 p-6">
-            <p className="text-5xl font-bold tracking-tight">{stat.value}</p>
-            <p className="mt-1 text-2xl font-medium">{stat.label}</p>
+          <div className="relative z-10 p-4 lg:p-6">
+            <p className="text-[1.45rem] font-bold leading-none tracking-tight lg:text-5xl">{stat.value}</p>
+            <p className="mt-1 text-sm font-medium lg:text-2xl">{stat.label}</p>
           </div>
         </div>
-        <div className={`stat-face stat-back flex items-end p-6 ${stat.tone === "gold" ? "bg-gold text-maroon" : "bg-maroon text-white"}`}>
-          <p className="text-lg leading-7">{stat.back}</p>
+        <div className={`stat-face stat-back flex items-end p-4 lg:p-6 ${stat.tone === "gold" ? "bg-gold text-maroon" : "bg-maroon text-white"}`}>
+          <p className="text-[13px] leading-5 lg:text-lg lg:leading-7">{stat.back}</p>
         </div>
       </div>
     </button>

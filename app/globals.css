@@ -72,12 +72,9 @@ body {
 }
 
 @media (max-width: 1023px) {
-  .stat-flip-inner {
-    height: 280px;
-  }
-
+  .stat-flip-inner,
   .stat-flip.is-short .stat-flip-inner {
-    height: 168px;
+    height: 188px;
   }
 }
 

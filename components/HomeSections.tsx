@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import type { School, Stat } from "@/lib/data";
 import { photo } from "@/lib/data";
+import { EnquiryForm } from "./EnquiryForm";
 import { StatCard } from "./StatCard";
 import { ArrowIcon, Container, GoldBar, OutlineLink } from "./ui";
 
@@ -18,7 +19,7 @@ function ColumnMark() {
 export function Intro({ heading, body }: { heading: string; body: string }) {
   return (
     <section id="about" className="after relative z-40 scroll-mt-24 bg-mist">
-      <Container className="grid items-center gap-6 py-12 lg:grid-cols-[auto_1.15fr_0.85fr] lg:gap-8 lg:py-28">
+      <Container className="grid items-center gap-6 py-10 lg:grid-cols-[auto_1.15fr_0.85fr] lg:gap-8 lg:py-16">
         <ColumnMark />
         <div>
           <h2 className="text-[2rem] font-bold leading-[1.05] tracking-tight text-maroon sm:text-5xl">{heading}</h2>
@@ -36,7 +37,7 @@ export function Stats({ title, items }: { title: string; items: Stat[] }) {
       <Container>
         <h2 className="mx-auto max-w-3xl text-center text-[2rem] font-bold tracking-tight text-maroon sm:text-5xl">{title}</h2>
         <GoldBar align="center" className="mt-5" />
-        <div className="mt-8 grid gap-4 sm:grid-cols-2 xl:grid-cols-4 lg:mt-12">
+        <div className="mt-8 grid grid-cols-2 gap-3 xl:grid-cols-4 lg:mt-12 lg:gap-4">
           {items.map((stat) => (
             <StatCard key={stat.label} stat={{ ...stat, image: stat.image || undefined }} />
           ))}
@@ -259,31 +260,27 @@ export function Collaborations({
 }: {
   title: string;
   text: string;
-  partners: { name: string }[];
+  partners: { name: string; note?: string }[];
 }) {
-  const loop = [...partners, ...partners];
+  const shown = partners.filter((item, index, list) => list.findIndex((partner) => partner.name === item.name) === index);
   return (
-    <section id="boards" className="relative z-40 scroll-mt-24 bg-mist py-16">
+    <section id="boards" className="relative z-40 scroll-mt-24 bg-mist py-12 lg:py-16">
       <Container>
         <h2 className="text-center text-[1.85rem] font-bold leading-tight tracking-tight text-maroon sm:text-5xl">{title}</h2>
         <GoldBar align="center" className="mt-4" />
         <p className="mx-auto mt-3 max-w-xl text-center text-ink/70">{text}</p>
-      </Container>
-      <div className="marquee-wrap mt-10 overflow-hidden">
-        <div className="marquee-track">
-          {loop.map((name, index) => (
-            <span
-              key={`${name.name}-${index}`}
-              className="mx-3 inline-flex h-20 min-w-[200px] items-center justify-center rounded-full border border-gold/70 bg-white px-8 text-lg font-semibold tracking-tight text-maroon shadow-card"
-            >
-              {name.name}
-            </span>
+        <div className="mt-8 grid gap-4 sm:grid-cols-3">
+          {shown.map((item) => (
+            <article key={item.name} className="rounded-[24px] border border-[#E5BD65] bg-white px-5 py-6 text-center">
+              <h3 className="font-display text-[1.65rem] font-bold tracking-tight text-maroon">{item.name}</h3>
+              {item.note ? <p className="mt-2 text-sm leading-6 text-ink/75">{item.note}</p> : null}
+            </article>
           ))}
         </div>
-      </div>
-      <div className="mt-8 flex justify-center">
-        <OutlineLink href="/#schools">Our schools</OutlineLink>
-      </div>
+        <div className="mt-8 flex justify-center">
+          <OutlineLink href="/#schools">Our schools</OutlineLink>
+        </div>
+      </Container>
     </section>
   );
 }
@@ -291,60 +288,92 @@ export function Collaborations({
 export function Team({
   title,
   body,
-  photo1,
-  alt1,
-  photo2,
-  alt2,
+  people = [],
 }: {
   title: string;
   body: string;
-  photo1: string;
-  alt1: string;
-  photo2: string;
-  alt2: string;
+  people?: { name: string; role: string }[];
 }) {
+  const note = body
+    .replace(/\s*The photographs are of classrooms, not portraits\.?/i, "")
+    .replace(/\b(Dr|Mr|Mrs|Ms)\./g, "$1\u0000")
+    .split(/(?<=\.)\s+/)
+    .map((sentence) => sentence.replace(/\u0000/g, ".").trim())
+    .filter((sentence) => sentence && (people.length === 0 || !/\bis (Chairman|Vice President|Managing Director)\.?$/i.test(sentence)))
+    .join(" ");
+
   return (
-    <section id="leadership" className="relative z-40 scroll-mt-24 bg-white py-16 lg:py-24">
-      <Container className="grid items-center gap-10 lg:grid-cols-[1fr_1fr]">
-        <div>
-          <h2 className="text-[1.85rem] font-bold leading-tight tracking-tight text-maroon sm:text-5xl">{title}</h2>
-          <GoldBar className="mt-4" />
-          <p className="mt-5 max-w-xl leading-7 text-ink/80">{body}</p>
-          <div className="mt-8">
-            <OutlineLink href="/leadership">Know more</OutlineLink>
+    <section id="leadership" className="relative z-40 scroll-mt-24 bg-white py-12 lg:py-16">
+      <Container>
+        <h2 className="text-[1.85rem] font-bold leading-tight tracking-tight text-maroon sm:text-5xl">{title}</h2>
+        <GoldBar className="mt-4" />
+        <p className="mt-4 max-w-2xl leading-7 text-ink/80">{note}</p>
+        {people.length > 0 ? (
+          <div className="mt-8 grid gap-3 sm:grid-cols-3">
+            {people.map((person) => (
+              <article key={person.name} className="rounded-[24px] border border-[#E5BD65]/80 bg-[#FFF5E3] px-5 py-5">
+                <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-maroon">{person.role}</p>
+                <h3 className="mt-2 text-xl font-bold leading-tight text-[#30002F]">{person.name}</h3>
+              </article>
+            ))}
           </div>
-        </div>
-        <div className="grid grid-cols-2 gap-3 sm:gap-4">
-          <div className="relative h-52 overflow-hidden rounded-2xl bg-mist sm:h-96 sm:rounded-none">
-            <Image src={photo1} alt={alt1} fill sizes="25vw" className="object-cover" />
-          </div>
-          <div className="relative h-52 overflow-hidden rounded-2xl bg-mist sm:h-96 sm:rounded-none">
-            <Image src={photo2} alt={alt2} fill sizes="25vw" className="object-cover" />
-          </div>
+        ) : null}
+        <div className="mt-8">
+          <OutlineLink href="/leadership">Know more</OutlineLink>
         </div>
       </Container>
     </section>
   );
 }
 
-export function JoinBand({ title, body }: { title: string; body: string }) {
+function admissionContacts(body: string) {
+  const sentences = body.split(/(?<=\.)\s+/);
+  const prose: string[] = [];
+  const lines: { label: string; number: string }[] = [];
+  for (const sentence of sentences) {
+    const numbers = sentence.match(/\+\d[\d\s]{8,}\d/g);
+    if (!numbers) {
+      prose.push(sentence);
+      continue;
+    }
+    const label = sentence.split(/\+\d/)[0].replace(/[:\s]+$/, "").replace(/\s+or$/i, "") || "Call";
+    numbers.forEach((number) => lines.push({ label, number: number.replace(/\s+/g, " ").trim() }));
+  }
+  return { prose: prose.join(" "), lines };
+}
+
+export function JoinBand({ title, body, emailTo }: { title: string; body: string; emailTo: string }) {
+  const { prose, lines } = admissionContacts(body);
+
   return (
-    <section id="admissions" className="relative z-40 scroll-mt-24 min-h-[340px] overflow-hidden">
+    <section id="admissions" className="relative z-40 min-h-[340px] scroll-mt-24 overflow-hidden">
       <Image src={photo("photo-1580582932707-520aed937b7b")} alt="" fill sizes="100vw" className="object-cover" />
-      <div className="absolute inset-0 bg-maroon/75" />
-      <Container className="relative flex min-h-[340px] flex-col items-center justify-center py-16 text-center text-white">
-        <h2 className="text-3xl font-bold tracking-tight text-gold sm:text-6xl">{title}</h2>
-        <div className="mt-6 flex w-full max-w-3xl flex-col items-stretch gap-4 rounded-[28px] border border-white/80 px-5 py-5 text-left sm:flex-row sm:items-center sm:px-6">
-          <p className="flex-1 text-sm leading-6 text-white/95 sm:text-base">
-            {body}
-          </p>
-          <Link
-            href="/contact"
-            aria-label="Know more about joining"
-            className="grid h-12 w-12 shrink-0 place-items-center self-end rounded-full bg-gold text-maroon ring-2 ring-gold sm:self-auto"
-          >
-            <ArrowIcon />
-          </Link>
+      <div className="absolute inset-0 bg-gradient-to-br from-[#2A041F]/95 via-[#30002F]/90 to-[#55143F]/88" />
+      <Container className="relative grid items-start gap-8 py-12 lg:grid-cols-[0.9fr_1.1fr] lg:py-16">
+        <div>
+          <h2 className="max-w-xl text-[1.85rem] font-bold leading-tight tracking-tight text-[#E5BD65] lg:text-[3.15rem]">{title}</h2>
+          <GoldBar className="mt-4" />
+          <p className="mt-4 max-w-xl text-sm leading-7 text-white/90 sm:text-base">{prose || body}</p>
+          {lines.length > 0 ? (
+            <div className="mt-5 flex flex-wrap gap-2">
+              {lines.map((line) => (
+                <a
+                  key={line.number}
+                  href={`tel:${line.number.replace(/[^\d+]/g, "")}`}
+                  className="rounded-full border border-[#E5BD65]/70 px-3 py-1.5 text-sm text-white"
+                >
+                  <span className="font-semibold text-[#E5BD65]">{line.label}</span> {line.number}
+                </a>
+              ))}
+            </div>
+          ) : null}
+        </div>
+        <div className="rounded-[24px] bg-[#FFF5E3] p-5 text-[#30002F] sm:p-6">
+          <h3 className="font-display text-[1.55rem] font-bold leading-none tracking-tight">Apply for a class</h3>
+          <p className="mt-2 text-sm leading-6 text-[#30002F]/75">Name the class and the school in the message.</p>
+          <div className="mt-4 [&_button]:w-full sm:[&_button]:w-auto">
+            <EnquiryForm emailTo={emailTo} tone="plain" id="admission-enquiry" initialType="Admissions" />
+          </div>
         </div>
       </Container>
     </section>

@@ -1,9 +1,25 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
+import { ArrowIcon } from "./ui";
 
 type Slide = { src: string; alt: string };
+
+function ApplyLink() {
+  return (
+    <Link
+      href="#admissions"
+      className="inline-flex items-center gap-3 rounded-full border border-gold bg-gold py-1.5 pl-6 pr-1.5 text-sm font-semibold uppercase tracking-[0.14em] text-maroon transition hover:bg-[#C4A046]"
+    >
+      Apply for 2026–27
+      <span className="grid h-9 w-9 place-items-center rounded-full bg-maroon text-gold">
+        <ArrowIcon className="h-3.5 w-3.5" />
+      </span>
+    </Link>
+  );
+}
 
 function lerp(start: number, end: number, amount: number) {
   return start + (end - start) * amount;
@@ -130,6 +146,9 @@ export function Hero({
             </span>
           ) : null}
         </h1>
+        <div className="mt-8 lg:pl-[70px]">
+          <ApplyLink />
+        </div>
       </div>
 
       <div
@@ -180,6 +199,9 @@ export function Hero({
             <span aria-hidden="true">›</span>
           </button>
         </div>
+      </div>
+      <div className="relative z-10 order-2 mt-5 flex justify-center px-4 lg:hidden">
+        <ApplyLink />
       </div>
     </section>
   );

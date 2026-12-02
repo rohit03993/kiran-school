@@ -7,14 +7,16 @@ export function EnquiryForm({
   tone = "panel",
   id = "enquiry",
   emailTo,
+  initialType = "",
 }: {
   tone?: "panel" | "plain";
   id?: string;
   emailTo: string;
+  initialType?: string;
 }) {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
-  const [type, setType] = useState("");
+  const [type, setType] = useState(initialType);
   const [message, setMessage] = useState("");
   const [error, setError] = useState("");
   const [sent, setSent] = useState(false);

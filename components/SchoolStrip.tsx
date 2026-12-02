@@ -1,9 +1,10 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { useState } from "react";
 import type { School } from "@/lib/data";
-import { GoldBar, OutlineLink } from "./ui";
+import { ArrowIcon, GoldBar } from "./ui";
 
 export function SchoolStrip({
   schools,
@@ -33,12 +34,22 @@ export function SchoolStrip({
       </div>
       <div className="mx-auto grid max-w-[1200px] grid-cols-1 gap-4 px-5 sm:px-8 md:grid-cols-2">
         {visible.map((school, itemIndex) => (
-          <div
+          <Link
             key={school.slug}
-            className={`relative overflow-hidden rounded-[28px] bg-maroon ${itemIndex === 1 ? "hidden h-[520px] md:block" : "h-[min(72vw,360px)] md:h-[520px]"}`}
+            href={`/schools/${school.slug}`}
+            className={`group relative overflow-hidden rounded-[28px] bg-maroon ${itemIndex === 1 ? "hidden h-[520px] md:block" : "h-[min(78vw,380px)] md:h-[520px]"}`}
           >
-            <Image src={school.image} alt={school.imageAlt} fill sizes="(min-width: 768px) 50vw, 100vw" className="object-cover" />
-          </div>
+            <Image src={school.image} alt={school.imageAlt} fill sizes="(min-width: 768px) 50vw, 100vw" className="object-cover transition duration-300 group-hover:scale-[1.03] motion-reduce:transition-none motion-reduce:group-hover:scale-100" />
+            <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#2A041F] via-[#2A041F]/75 to-transparent px-5 pb-5 pt-16">
+              <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#E5BD65]">
+                {school.board} · {school.city}
+              </p>
+              <h3 className="mt-1 max-w-[16rem] text-lg font-bold leading-tight text-white sm:max-w-md sm:text-2xl">{school.name}</h3>
+            </div>
+            <span className="absolute right-4 top-4 grid h-10 w-10 place-items-center rounded-full bg-[#E5BD65] text-[#30002F]" aria-hidden="true">
+              <ArrowIcon className="h-3.5 w-3.5" />
+            </span>
+          </Link>
         ))}
       </div>
       <div className="mt-8 flex items-center justify-center gap-4 text-maroon">
@@ -61,9 +72,6 @@ export function SchoolStrip({
         >
           ›
         </button>
-      </div>
-      <div className="mt-6 flex justify-center">
-        <OutlineLink href="/schools">Find a school</OutlineLink>
       </div>
     </section>
   );
