@@ -110,7 +110,7 @@ export function Hero({
   }
 
   return (
-    <section id="home" className="relative scroll-mt-24 lg:h-[170vh]">
+    <section id="home" className="relative scroll-mt-24 pb-8 lg:h-[170vh] lg:pb-0">
       <div
         className="pointer-events-none absolute inset-0"
         style={{
@@ -118,8 +118,8 @@ export function Hero({
             "radial-gradient(55% 80% at 15% 50%, rgba(92, 26, 114, 0.08) 0%, transparent 65%), radial-gradient(80% 90% at 70% 40%, rgba(92, 26, 114, 0.04) 0%, #fff 70%)",
         }}
       />
-      <div className="relative z-10 flex flex-col px-6 pt-[var(--site-header)] lg:h-screen lg:justify-center lg:px-0">
-        <h1 className="max-w-[600px] text-[2.55rem] font-extrabold leading-none text-[#333] sm:text-[3.6rem] lg:pl-[70px] lg:text-[6.67vw]">
+      <div className="relative z-10 flex flex-col px-4 pt-[calc(var(--site-header)+0.85rem)] sm:px-6 lg:h-screen lg:justify-center lg:px-0 lg:pt-[var(--site-header)]">
+        <h1 className="max-w-[600px] text-[1.85rem] font-extrabold leading-[0.95] text-[#333] sm:text-[2.5rem] lg:pl-[70px] lg:text-[6.67vw] lg:leading-none">
           <span className="block">{line1}</span>
           {line2 ? <span className="block">{line2}</span> : null}
           {line3 ? <span className="block font-normal italic lg:inline">{line3}</span> : null}
@@ -134,7 +134,7 @@ export function Hero({
 
       <div
         ref={mediaRef}
-        className="relative z-20 mx-4 mt-4 h-[52svh] max-h-[480px] min-h-[280px] overflow-hidden rounded-[28px] bg-ink sm:mx-6 sm:mt-6 sm:h-[440px] sm:max-h-none sm:rounded-[32px] lg:mx-0 lg:mt-0 lg:h-auto lg:min-h-0 lg:rounded-[40px]"
+        className="relative z-20 mx-4 mt-3 h-[34svh] max-h-[280px] min-h-[210px] overflow-hidden rounded-[24px] bg-ink sm:mx-6 sm:mt-5 sm:h-[340px] sm:max-h-[380px] sm:rounded-[32px] lg:mx-0 lg:mt-0 lg:h-auto lg:max-h-none lg:min-h-0 lg:rounded-[40px]"
       >
         {slides.map((slide, slideIndex) => (
           <Image
@@ -150,10 +150,10 @@ export function Hero({
             aria-hidden={slideIndex === index ? undefined : true}
           />
         ))}
-        <div className="absolute inset-x-0 bottom-5 flex items-center justify-center gap-2">
+        <div className="absolute inset-x-0 bottom-3 flex items-center justify-center gap-2 lg:bottom-5">
           <button
             type="button"
-            className="grid h-9 w-9 place-items-center rounded-full bg-white/90 text-lg text-maroon"
+            className="grid h-8 w-8 place-items-center rounded-full bg-white/90 text-lg text-maroon lg:h-9 lg:w-9"
             aria-label="Previous slide"
             onClick={() => go(index - 1)}
           >
@@ -173,7 +173,7 @@ export function Hero({
           ))}
           <button
             type="button"
-            className="grid h-9 w-9 place-items-center rounded-full bg-white/90 text-lg text-maroon"
+            className="grid h-8 w-8 place-items-center rounded-full bg-white/90 text-lg text-maroon lg:h-9 lg:w-9"
             aria-label="Next slide"
             onClick={() => go(index + 1)}
           >

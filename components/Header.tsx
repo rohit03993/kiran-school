@@ -191,7 +191,7 @@ function NavIcon({ name }: { name: string }) {
 }
 
 function OfferIcon({ name }: { name: (typeof offers)[number]["icon"] }) {
-  const common = { viewBox: "0 0 24 24", className: "h-4 w-4 shrink-0 lg:h-[18px] lg:w-[18px]", fill: "none", stroke: "currentColor", strokeWidth: 1.7, "aria-hidden": true } as const;
+  const common = { viewBox: "0 0 24 24", className: "h-3.5 w-3.5 shrink-0 lg:h-[18px] lg:w-[18px]", fill: "none", stroke: "currentColor", strokeWidth: 1.7, "aria-hidden": true } as const;
   if (name === "cap") {
     return (
       <svg {...common}>
@@ -248,20 +248,23 @@ function OfferIcon({ name }: { name: (typeof offers)[number]["icon"] }) {
 
 function OfferStrip({ onNavigate }: { onNavigate?: () => void }) {
   return (
-    <div className="flex h-11 items-stretch gap-0 overflow-x-auto bg-[#FFF5E3] px-2 lg:h-[46px] lg:overflow-visible lg:px-0">
-      {offers.map((item, index) => (
-        <MenuLink
-          key={item.label}
-          href={item.href}
-          onClick={onNavigate}
-          className={`inline-flex shrink-0 items-center gap-2 px-3 font-condensed text-[13px] font-bold uppercase tracking-[0.04em] text-[#30002F] lg:h-full lg:flex-1 lg:justify-center lg:gap-2 lg:px-2 lg:text-[14px] xl:text-[15px] ${
-            index > 0 ? "border-l border-[#E5BD65]" : ""
-          }`}
-        >
-          <OfferIcon name={item.icon} />
-          {item.label}
-        </MenuLink>
-      ))}
+    <div className="relative bg-[#FFF5E3]">
+      <div className="flex h-9 snap-x items-center gap-1.5 overflow-x-auto px-3 [scrollbar-width:none] lg:h-[46px] lg:snap-none lg:items-stretch lg:gap-0 lg:overflow-visible lg:px-0 [&::-webkit-scrollbar]:hidden">
+        {offers.map((item, index) => (
+          <MenuLink
+            key={item.label}
+            href={item.href}
+            onClick={onNavigate}
+            className={`inline-flex shrink-0 items-center font-condensed font-bold uppercase text-[#30002F] max-lg:snap-start max-lg:gap-1 max-lg:rounded-full max-lg:border max-lg:border-[#E5BD65] max-lg:bg-white max-lg:px-2.5 max-lg:py-1 max-lg:text-[11px] max-lg:tracking-[0.02em] lg:h-full lg:flex-1 lg:justify-center lg:gap-2 lg:px-2 lg:text-[14px] lg:tracking-[0.04em] xl:text-[15px] ${
+              index > 0 ? "lg:border-l lg:border-[#E5BD65]" : ""
+            }`}
+          >
+            <OfferIcon name={item.icon} />
+            {item.label}
+          </MenuLink>
+        ))}
+      </div>
+      <div className="pointer-events-none absolute inset-y-0 right-0 w-7 bg-gradient-to-l from-[#FFF5E3] lg:hidden" aria-hidden="true" />
     </div>
   );
 }
