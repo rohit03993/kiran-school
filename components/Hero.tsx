@@ -55,10 +55,9 @@ export function Hero({
 
       const pad = vw >= 1440 ? 60 : vw >= 1200 ? 40 : 24;
       const headerClear = document.querySelector("header")?.getBoundingClientRect().height || 280;
-      const band = 512;
-      const startW = vw * 0.46;
-      const startH = Math.min(420, Math.max(280, vh - headerClear - 96));
-      const startT = headerClear + Math.max(20, (band - startH) / 2);
+      const startW = vw * 0.5;
+      const startT = headerClear + 16;
+      const startH = Math.max(240, vh - startT - pad);
       const startL = vw - pad - startW;
 
       const animRange = vh * 0.5;
@@ -77,7 +76,7 @@ export function Hero({
       if (after) {
         const afterTop = after.getBoundingClientRect().top;
         const videoBottom = top + height;
-        const gap = 40;
+        const gap = 80;
         if (afterTop < videoBottom + gap) {
           top -= videoBottom + gap - afterTop;
         }
@@ -111,7 +110,7 @@ export function Hero({
   }
 
   return (
-    <section id="home" className="relative flex flex-col scroll-mt-24 pb-8 lg:block lg:h-[calc(var(--site-header)+32rem)] lg:pb-0">
+    <section id="home" className="relative flex flex-col scroll-mt-24 pb-8 lg:block lg:h-[170vh] lg:pb-0">
       <div
         className="pointer-events-none absolute inset-0"
         style={{
@@ -119,8 +118,8 @@ export function Hero({
             "radial-gradient(55% 80% at 15% 50%, rgba(92, 26, 114, 0.08) 0%, transparent 65%), radial-gradient(80% 90% at 70% 40%, rgba(92, 26, 114, 0.04) 0%, #fff 70%)",
         }}
       />
-      <div className="relative z-10 hidden flex-col px-4 sm:px-6 lg:flex lg:h-full lg:justify-center lg:px-0 lg:pt-[var(--site-header)]">
-        <h1 className="max-w-[600px] text-[1.85rem] font-extrabold leading-[0.95] text-[#333] sm:text-[2.5rem] lg:pl-[70px] lg:text-[3.6rem] lg:leading-[0.92] xl:text-[4.15rem]">
+      <div className="relative z-10 hidden flex-col px-4 sm:px-6 lg:flex lg:h-screen lg:justify-center lg:px-0 lg:pt-[var(--site-header)]">
+        <h1 className="max-w-[600px] text-[1.85rem] font-extrabold leading-[0.95] text-[#333] sm:text-[2.5rem] lg:pl-[70px] lg:text-[6.67vw] lg:leading-none">
           <span className="block">{line1}</span>
           {line2 ? <span className="block">{line2}</span> : null}
           {line3 ? <span className="block font-normal italic lg:inline">{line3}</span> : null}

@@ -314,18 +314,18 @@ const bannerStats = [
 
 function Masthead() {
   return (
-    <div className="relative h-[200px] overflow-hidden bg-gradient-to-r from-[#2A041F] via-[#55143F] to-[#2A041F]">
+    <div className="relative h-[158px] overflow-hidden bg-gradient-to-r from-[#2A041F] via-[#55143F] to-[#2A041F]">
       <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_46%_50%,rgba(140,45,95,0.34),transparent_60%)]" />
       <div className="pointer-events-none absolute inset-y-0 right-0 w-[320px]">
-        <div className="absolute inset-0" style={{ clipPath: "path('M90 0 C 46 58 28 130 64 200 L 320 200 L 320 0 Z')" }}>
+        <div className="absolute inset-0" style={{ clipPath: "path('M90 0 C 46 46 28 103 64 158 L 320 158 L 320 0 Z')" }}>
           <Image src={campusPhoto} alt="" fill priority sizes="320px" className="object-cover object-[62%_42%]" />
           <div className="absolute inset-y-0 left-0 w-[30%] bg-gradient-to-r from-[#2A041F] to-transparent" />
         </div>
-        <svg viewBox="0 0 320 200" preserveAspectRatio="none" className="absolute inset-0 h-full w-full" aria-hidden="true">
-          <path d="M90 0C46 58 28 130 64 200" fill="none" stroke="#E5BD65" strokeWidth="3" vectorEffect="non-scaling-stroke" />
+        <svg viewBox="0 0 320 158" preserveAspectRatio="none" className="absolute inset-0 h-full w-full" aria-hidden="true">
+          <path d="M90 0C46 46 28 103 64 158" fill="none" stroke="#E5BD65" strokeWidth="3" vectorEffect="non-scaling-stroke" />
         </svg>
       </div>
-      <svg viewBox="0 0 640 46" className="pointer-events-none absolute bottom-0 right-0 z-[6] h-[34px] w-[34%]" aria-hidden="true">
+      <svg viewBox="0 0 640 46" className="pointer-events-none absolute bottom-0 right-0 z-[6] h-[26px] w-[34%]" aria-hidden="true">
         <defs>
           <linearGradient id="base-arc" x1="0" y1="1" x2="1" y2="0">
             <stop offset="0%" stopColor="#E5BD65" stopOpacity="0" />
@@ -338,7 +338,7 @@ function Masthead() {
       </svg>
       <div className="relative z-10 flex h-full items-center justify-center pr-[300px]">
         <Link href="/" className="relative shrink-0">
-          <svg viewBox="0 0 240 220" className="pointer-events-none absolute -left-10 -top-2 h-[220px] w-[240px]" aria-hidden="true">
+          <svg viewBox="0 0 240 220" className="pointer-events-none absolute -left-8 -top-1 h-[172px] w-[188px]" aria-hidden="true">
             <defs>
               <linearGradient id="seal-arc" x1="0" y1="0" x2="1" y2="1">
                 <stop offset="0%" stopColor="#F8E7B0" />
@@ -352,9 +352,9 @@ function Masthead() {
             </defs>
             <path d="M130 -18A116 116 0 0 0 14 98" fill="none" stroke="url(#seal-arc)" strokeWidth="46" strokeLinecap="round" mask="url(#seal-mask)" />
           </svg>
-          <Logo decorative className="relative h-[180px] w-[180px] rounded-full object-cover ring-[3px] ring-[#E5BD65]" />
+          <Logo decorative className="relative h-[138px] w-[138px] rounded-full object-cover ring-[3px] ring-[#E5BD65]" />
         </Link>
-        <svg viewBox="0 0 8 160" className="mx-2.5 h-[156px] w-[8px] shrink-0" aria-hidden="true">
+        <svg viewBox="0 0 8 160" className="mx-2.5 h-[118px] w-[8px] shrink-0" aria-hidden="true">
           <defs>
             <linearGradient id="spine-gold" x1="0" y1="0" x2="0" y2="1">
               <stop offset="0%" stopColor="#F8E7B0" />
@@ -366,7 +366,7 @@ function Masthead() {
         </svg>
         <div className="flex items-center gap-4 xl:gap-7">
           <Link href="/" className="flex flex-col items-center text-center">
-            <span className="relative block whitespace-nowrap font-display text-[34px] font-bold leading-[0.8] tracking-[0.03em] xl:text-[68px] 2xl:text-[108px]">
+            <span className="relative block whitespace-nowrap font-display text-[30px] font-bold leading-[0.8] tracking-[0.03em] xl:text-[52px] 2xl:text-[68px]">
               <span className="absolute left-0 top-[2px] text-[#6A3A12]" aria-hidden="true">
                 SAUJIYANS
               </span>
@@ -374,16 +374,16 @@ function Masthead() {
                 SAUJIYANS
               </span>
             </span>
-            <span className="mt-1 flex items-center justify-center gap-3 whitespace-nowrap font-display text-[12px] font-semibold uppercase tracking-[0.22em] text-[#E5BD65] xl:text-[17px] 2xl:text-[22px]">
+            <span className="mt-1 flex items-center justify-center gap-3 whitespace-nowrap font-display text-[11px] font-semibold uppercase tracking-[0.18em] text-[#E5BD65] xl:text-[14px] 2xl:text-[16px]">
               <span className="h-px w-8 bg-[#E5BD65] xl:w-14 2xl:w-16" />
               Group of Institutions
               <span className="h-px w-8 bg-[#E5BD65] xl:w-14 2xl:w-16" />
             </span>
-            <span className="mt-2 inline-flex h-7 min-w-[16rem] items-center justify-center bg-gradient-to-b from-[#F8E3A4] to-[#C4963A] px-6 font-display text-[11px] font-bold uppercase tracking-[0.14em] text-[#2A041F] xl:h-8 xl:min-w-[26rem] xl:text-[13px] 2xl:h-9 2xl:min-w-[34rem] 2xl:text-[15px] [clip-path:polygon(14px_0,calc(100%-14px)_0,100%_50%,calc(100%-14px)_100%,14px_100%,0_50%)]">
+            <span className="mt-1.5 inline-flex h-6 min-w-[16rem] items-center justify-center bg-gradient-to-b from-[#F8E3A4] to-[#C4963A] px-5 font-display text-[10px] font-bold uppercase tracking-[0.12em] text-[#2A041F] xl:h-7 xl:min-w-[22rem] xl:text-[12px] 2xl:min-w-[28rem] 2xl:text-[13px] [clip-path:polygon(12px_0,calc(100%-12px)_0,100%_50%,calc(100%-12px)_100%,12px_100%,0_50%)]">
               A legacy of quality education, since 1995
             </span>
           </Link>
-          <div className="flex shrink-0 items-center rounded-2xl border border-[#E5BD65] bg-[#1A0616]/45 px-2 py-2 text-[#E5BD65] xl:px-3 xl:py-2.5">
+          <div className="flex shrink-0 items-center rounded-2xl border border-[#E5BD65] bg-[#1A0616]/45 px-2 py-1.5 text-[#E5BD65] xl:px-3 xl:py-2">
             {bannerStats.map((stat) => (
               <div key={stat.value} className="flex w-[56px] flex-col items-center text-center xl:w-[72px] 2xl:w-[80px]">
                 <StatIcon kind={stat.kind} />
