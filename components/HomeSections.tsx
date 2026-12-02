@@ -46,11 +46,23 @@ export function Stats({ title, items }: { title: string; items: Stat[] }) {
   );
 }
 
-function BenefitCard({ title, body }: { title: string; body: string }) {
+const benefitTones = [
+  { card: "bg-white text-[#30002F] shadow-[10px_10px_0_#E5BD65]", body: "text-[#333333]/80" },
+  { card: "bg-[#30002F] text-[#FFF8DC] shadow-[10px_10px_0_#C4963A]", body: "text-[#F6E7C1]" },
+  { card: "bg-[#FFF5E3] text-[#30002F] shadow-[10px_10px_0_#5C1A72]", body: "text-[#30002F]/75" },
+  { card: "bg-gradient-to-b from-[#F8E3A4] to-[#E5BD65] text-[#30002F] shadow-[10px_10px_0_#2A041F]", body: "text-[#2A041F]/80" },
+  { card: "bg-[#55143F] text-[#FFF5E3] shadow-[10px_10px_0_#E5BD65]", body: "text-[#F6E7C1]" },
+  { card: "bg-white text-[#30002F] shadow-[10px_10px_0_#5C1A72] ring-2 ring-[#E5BD65]", body: "text-[#333333]/80" },
+];
+
+function BenefitCard({ title, body, tone }: { title: string; body: string; tone: number }) {
+  const style = benefitTones[tone % benefitTones.length];
   return (
-    <article className="h-full rounded-[32px] bg-white px-6 py-7 shadow-[14px_14px_0_rgba(92,26,114,0.28)] transition duration-300 ease-out hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[18px_18px_0_rgba(92,26,114,0.28)] motion-reduce:transition-none motion-reduce:hover:translate-x-0 motion-reduce:hover:translate-y-0 sm:rounded-[40px] sm:px-7 sm:py-8 sm:shadow-[18px_18px_0_rgba(92,26,114,0.28)]">
-      <h3 className="text-[1.35rem] font-bold leading-tight tracking-tight text-maroon">{title}</h3>
-      <p className="mt-3 text-[15px] leading-6 text-[#5c5c5c]">{body}</p>
+    <article
+      className={`h-full rounded-[28px] px-5 py-6 transition duration-300 ease-out hover:-translate-x-0.5 hover:-translate-y-0.5 motion-reduce:transition-none motion-reduce:hover:translate-x-0 motion-reduce:hover:translate-y-0 sm:rounded-[36px] sm:px-7 sm:py-8 ${style.card}`}
+    >
+      <h3 className="text-[1.35rem] font-bold leading-tight tracking-tight">{title}</h3>
+      <p className={`mt-3 text-[15px] leading-6 ${style.body}`}>{body}</p>
     </article>
   );
 }
@@ -68,33 +80,28 @@ export function Benefits({
   const tail = items.slice(3);
 
   return (
-    <section id="academics" className="relative z-40 scroll-mt-24 overflow-hidden bg-[#f4f7f5] py-14 sm:py-16 lg:py-20">
-      <Image
-        src={photo("photo-1522163182402-834f871fd851", 2000)}
-        alt=""
-        fill
-        sizes="100vw"
-        className="object-cover object-[center_40%]"
-      />
-      <div className="absolute inset-0 bg-white/90" />
+    <section id="academics" className="relative z-40 scroll-mt-24 overflow-hidden bg-[#F7F1E4] py-14 sm:py-16 lg:py-20">
+      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(55%_70%_at_0%_15%,rgba(92,26,114,0.12),transparent_62%),radial-gradient(42%_48%_at_100%_0%,rgba(229,189,101,0.34),transparent_58%)]" />
       <div className="relative mx-auto w-full max-w-[1240px] px-5 sm:px-8">
         <div className="mb-8 max-w-md lg:hidden">
-          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-maroon">{kicker}</p>
-          <h2 className="mt-3 text-[2.4rem] font-bold leading-[0.95] tracking-tight text-maroon">{title}</h2>
+          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#C4963A]">{kicker}</p>
+          <h2 className="mt-3 text-[1.85rem] font-bold leading-[1.05] tracking-tight text-[#30002F]">{title}</h2>
+          <GoldBar className="mt-4" />
         </div>
         <div className="grid grid-cols-1 gap-x-5 gap-y-8 sm:grid-cols-2 lg:grid-cols-4 lg:gap-x-8 lg:gap-y-10">
           <div className="hidden lg:block" aria-hidden="true" />
-          {lead.map((item) => (
-            <BenefitCard key={item.title} title={item.title} body={item.body} />
+          {lead.map((item, index) => (
+            <BenefitCard key={item.title} title={item.title} body={item.body} tone={index} />
           ))}
           <div className="hidden self-end pb-2 lg:block lg:pr-2">
-            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-maroon">{kicker}</p>
-            <h2 className="mt-3 text-[3.15rem] font-bold leading-[0.92] tracking-tight text-maroon xl:text-[3.5rem]">
+            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#C4963A]">{kicker}</p>
+            <h2 className="mt-3 text-[3.15rem] font-bold leading-[0.92] tracking-tight text-[#30002F] xl:text-[3.5rem]">
               {title}
             </h2>
+            <GoldBar className="mt-4" />
           </div>
-          {tail.map((item) => (
-            <BenefitCard key={item.title} title={item.title} body={item.body} />
+          {tail.map((item, index) => (
+            <BenefitCard key={item.title} title={item.title} body={item.body} tone={index + lead.length} />
           ))}
         </div>
       </div>
@@ -222,7 +229,7 @@ export function Collaborations({
   return (
     <section id="boards" className="relative z-40 scroll-mt-24 bg-mist py-16">
       <Container>
-        <h2 className="text-center text-4xl font-bold tracking-tight text-maroon sm:text-5xl">{title}</h2>
+        <h2 className="text-center text-[1.85rem] font-bold leading-tight tracking-tight text-maroon sm:text-5xl">{title}</h2>
         <GoldBar align="center" className="mt-4" />
         <p className="mx-auto mt-3 max-w-xl text-center text-ink/70">{text}</p>
       </Container>
@@ -264,7 +271,7 @@ export function Team({
     <section id="leadership" className="relative z-40 scroll-mt-24 bg-white py-16 lg:py-24">
       <Container className="grid items-center gap-10 lg:grid-cols-[1fr_1fr]">
         <div>
-          <h2 className="text-4xl font-bold tracking-tight text-maroon sm:text-5xl">{title}</h2>
+          <h2 className="text-[1.85rem] font-bold leading-tight tracking-tight text-maroon sm:text-5xl">{title}</h2>
           <GoldBar className="mt-4" />
           <p className="mt-5 max-w-xl leading-7 text-ink/80">{body}</p>
           <div className="mt-8">
@@ -321,7 +328,7 @@ export function News({
     <section id="news" className="relative z-40 scroll-mt-24 bg-white py-14">
       <Container>
         <div className="rounded-[28px] border border-maroon/30 px-4 py-10 sm:px-8">
-          <h2 className="text-center text-3xl font-bold tracking-tight text-ink sm:text-5xl">
+          <h2 className="text-center text-[1.7rem] font-bold leading-tight tracking-tight text-ink sm:text-5xl">
             {homeLead} <span className="text-maroon">{homeAccent}</span>
           </h2>
           <GoldBar align="center" className="mt-4" />

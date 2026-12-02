@@ -18,16 +18,30 @@ const schools = [
   { label: "CBSE, Agra", href: "/schools/cbse-agra" },
 ];
 
+function FooterLink({ href, children }: { href: string; children: string }) {
+  const className = "text-[15px] leading-7 text-white/88 hover:text-[#E5BD65]";
+  if (href.includes("#")) {
+    return (
+      <a href={href} className={className}>
+        {children}
+      </a>
+    );
+  }
+  return (
+    <Link href={href} className={className}>
+      {children}
+    </Link>
+  );
+}
+
 function Column({ title, links }: { title: string; links: { label: string; href: string }[] }) {
   return (
     <div>
-      <h2 className="text-sm font-semibold uppercase tracking-[0.16em] text-gold">{title}</h2>
-      <ul className="mt-4 space-y-2">
+      <h2 className="font-condensed text-[13px] font-bold uppercase tracking-[0.16em] text-[#E5BD65]">{title}</h2>
+      <ul className="mt-2 space-y-0.5">
         {links.map((link) => (
           <li key={link.href}>
-            <a href={link.href} className="text-white hover:text-gold">
-              {link.label}
-            </a>
+            <FooterLink href={link.href}>{link.label}</FooterLink>
           </li>
         ))}
       </ul>
@@ -35,58 +49,79 @@ function Column({ title, links }: { title: string; links: { label: string; href:
   );
 }
 
+function phones(value: string) {
+  return value
+    .split(",")
+    .map((part) => part.trim())
+    .filter(Boolean);
+}
+
 export function Footer({ brand = defaultBrand }: { brand?: typeof defaultBrand }) {
   const year = new Date().getFullYear();
+  const numbers = phones(brand.phone);
 
   return (
-    <footer id="contact" className="relative z-40 scroll-mt-24 bg-maroon text-white">
-      <div className="mx-auto grid max-w-[1200px] gap-14 px-5 py-16 sm:px-8 lg:grid-cols-[1.15fr_0.85fr] lg:py-20">
+    <footer id="contact" className="relative z-40 scroll-mt-24 bg-[#2A041F] text-white">
+      <div className="h-1 bg-gradient-to-r from-[#8C6418] via-[#E5BD65] to-[#8C6418]" />
+      <div className="mx-auto grid max-w-[1100px] gap-8 px-4 py-8 sm:px-8 lg:grid-cols-[1.05fr_0.95fr] lg:gap-12 lg:py-12">
         <div>
-          <Logo />
-          <p className="mt-5 max-w-md text-sm leading-6 text-white/75">{brand.legal}</p>
-          <dl className="mt-8 space-y-4 text-sm">
+          <div className="flex items-center gap-3">
+            <Logo className="h-14 w-14 rounded-full object-cover ring-2 ring-[#E5BD65]" />
+            <div className="min-w-0">
+              <p className="font-display text-[1.35rem] font-bold leading-none tracking-[0.05em] text-[#E5BD65]">SAUJIYANS</p>
+              <p className="mt-1 text-[10px] font-semibold uppercase tracking-[0.16em] text-[#F6E7C1]">Group of Institutions</p>
+            </div>
+          </div>
+          <p className="mt-4 text-sm leading-6 text-white/75">{brand.legal}</p>
+
+          <dl className="mt-5 space-y-3 text-sm">
             <div>
-              <dt className="text-xs font-semibold uppercase tracking-[0.16em] text-gold">Address</dt>
-              <dd className="mt-1 max-w-xs leading-6">{brand.address}</dd>
+              <dt className="font-condensed text-[12px] font-bold uppercase tracking-[0.14em] text-[#E5BD65]">Address</dt>
+              <dd className="mt-0.5 max-w-sm leading-6 text-white/90">{brand.address}</dd>
             </div>
             <div>
-              <dt className="text-xs font-semibold uppercase tracking-[0.16em] text-gold">Phone</dt>
-              <dd className="mt-1">{brand.phone}</dd>
+              <dt className="font-condensed text-[12px] font-bold uppercase tracking-[0.14em] text-[#E5BD65]">Phone</dt>
+              <dd className="mt-0.5 flex flex-col">
+                {numbers.map((number) => (
+                  <a key={number} href={`tel:${number.replace(/[^\d+]/g, "")}`} className="leading-7 text-white/90 hover:text-[#E5BD65]">
+                    {number}
+                  </a>
+                ))}
+              </dd>
             </div>
             <div>
-              <dt className="text-xs font-semibold uppercase tracking-[0.16em] text-gold">Email</dt>
-              <dd className="mt-1">
-                <a className="hover:text-gold" href={`mailto:${brand.email}`}>
+              <dt className="font-condensed text-[12px] font-bold uppercase tracking-[0.14em] text-[#E5BD65]">Email</dt>
+              <dd className="mt-0.5">
+                <a className="break-all leading-7 text-white/90 hover:text-[#E5BD65]" href={`mailto:${brand.email}`}>
                   {brand.email}
                 </a>
               </dd>
             </div>
           </dl>
-          <div className="mt-10 grid gap-8 sm:grid-cols-2">
+
+          <div className="mt-6 grid grid-cols-2 gap-4 border-t border-[#E5BD65]/30 pt-5">
             <Column title="Explore" links={explore} />
             <Column title="Schools" links={schools} />
           </div>
         </div>
-        <div className="lg:pt-2">
-          <h2 className="text-3xl font-bold tracking-tight">Connect with us</h2>
-          <p className="mt-2 max-w-sm text-sm leading-6 text-white/70">
-            Write for admission, a school visit, or a teaching post.
-          </p>
-          <div className="mt-6">
-            <EnquiryForm emailTo={brand.email} />
+
+        <div className="rounded-[24px] bg-[#FFF5E3] p-5 text-[#30002F] sm:p-6">
+          <h2 className="font-display text-[1.65rem] font-bold leading-none tracking-tight">Connect with us</h2>
+          <p className="mt-2 text-sm leading-6 text-[#30002F]/75">Write for admission, a school visit, or a teaching post.</p>
+          <div className="mt-4 [&_button]:w-full sm:[&_button]:w-auto">
+            <EnquiryForm emailTo={brand.email} tone="plain" />
           </div>
         </div>
       </div>
-      <div className="border-t border-white/15">
-        <div className="mx-auto flex max-w-[1200px] flex-col gap-3 px-5 py-5 text-sm text-white/70 sm:flex-row sm:items-center sm:justify-between sm:px-8">
-          <p>
-            © {year} {brand.legal}
-          </p>
+
+      <div className="border-t border-white/10">
+        <div className="mx-auto flex max-w-[1100px] flex-col gap-3 px-4 py-4 text-sm text-white/70 sm:flex-row sm:items-center sm:justify-between sm:px-8">
+          <p>© {year} {brand.legal}</p>
           <div className="flex gap-5">
-            <Link href="/privacy" className="hover:text-gold">
+            <Link href="/privacy" className="hover:text-[#E5BD65]">
               Privacy
             </Link>
-            <Link href="/disclaimer" className="hover:text-gold">
+            <Link href="/disclaimer" className="hover:text-[#E5BD65]">
               Disclaimer
             </Link>
           </div>
