@@ -17,6 +17,11 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "Sign in again." }, { status: 401 });
   }
 
+  const declared = Number(request.headers.get("content-length") || "0");
+  if (declared > 6 * 1024 * 1024) {
+    return NextResponse.json({ error: "This photo is too large to save." }, { status: 413 });
+  }
+
   const form = await request.formData();
   const file = form.get("file");
   if (!(file instanceof File)) {

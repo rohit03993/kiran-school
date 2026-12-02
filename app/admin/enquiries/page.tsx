@@ -16,7 +16,7 @@ export default async function EnquiriesPage() {
   return (
     <div>
       <h1 className="text-3xl font-bold tracking-tight text-maroon">Enquiries</h1>
-      <p className="mt-2 text-ink/70">These are saved when someone submits the contact form.</p>
+      <p className="mt-2 max-w-2xl text-ink/70">These are the forms sent from Admissions on the home page and from the contact page. Deleting one removes it from this list only.</p>
       {failed ? <p className="mt-6 text-sm font-medium text-maroon">The database is not ready yet.</p> : <EnquiryList initial={items} />}
     </div>
   );

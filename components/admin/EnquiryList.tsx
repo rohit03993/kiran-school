@@ -31,7 +31,14 @@ export function EnquiryList({ initial }: { initial: Item[] }) {
                 {item.type} · {item.email}
               </p>
             </div>
-            <button type="button" className="text-sm font-semibold text-maroon" onClick={() => remove(item.id)}>
+            <button
+              type="button"
+              className="text-sm font-semibold text-maroon"
+              onClick={() => {
+                if (!window.confirm(`Delete the message from ${item.name}?`)) return;
+                remove(item.id);
+              }}
+            >
               Delete
             </button>
           </div>

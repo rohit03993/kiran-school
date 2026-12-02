@@ -6,5 +6,9 @@ export default async function AdminLayout({ children }: { children: React.ReactN
   const path = (await headers()).get("x-pathname") ?? "";
   if (path.startsWith("/admin/login")) return children;
   const { dbReady } = await getSite();
-  return <AdminShell dbReady={dbReady}>{children}</AdminShell>;
+  return (
+    <AdminShell dbReady={dbReady} pathname={path}>
+      {children}
+    </AdminShell>
+  );
 }

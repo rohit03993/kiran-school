@@ -5,6 +5,11 @@ import type { Field } from "@/lib/admin-sections";
 
 type Value = Record<string, unknown>;
 
+function itemTitle(item: Value, fallback: string, index: number) {
+  const named = item?.name || item?.title || item?.value || item?.label;
+  return typeof named === "string" && named.trim() ? named.trim() : `${fallback} ${index + 1}`;
+}
+
 function blankItem(fields: Field[]): Value {
   const item: Value = {};
   for (const field of fields) {
@@ -54,9 +59,11 @@ function FieldControl({
   }
 
   if (field.type === "select") {
+    const names: Record<string, string> = { maroon: "Plum", gold: "Gold", photo: "Photo" };
     return (
       <label className="block">
         {label}
+        {"hint" in field && field.hint ? <span className="mt-1 block text-xs leading-5 text-ink/55">{field.hint}</span> : null}
         <select
           className="mt-2 w-full rounded-2xl border border-black/10 bg-white px-4 py-3 text-sm"
           value={String(value ?? field.options[0])}
@@ -64,7 +71,7 @@ function FieldControl({
         >
           {field.options.map((option) => (
             <option key={option} value={option}>
-              {option === "maroon" ? "Green" : option === "gold" ? "Yellow" : "Photo"}
+              {names[option] || option}
             </option>
           ))}
         </select>
@@ -74,7 +81,7 @@ function FieldControl({
 
   if (field.type === "image") {
     return (
-      <ImageField label={field.label} value={String(value ?? "")} onChange={(next) => onChange(path, next)} />
+      <ImageField label={field.label} hint={field.hint} value={String(value ?? "")} onChange={(next) => onChange(path, next)} />
     );
   }
 
@@ -83,10 +90,13 @@ function FieldControl({
     return (
       <div className="rounded-[24px] border border-black/10 p-4">
         <div className="flex items-center justify-between gap-3">
-          <p className="font-semibold text-maroon">{field.label}</p>
+          <div>
+            <p className="font-semibold text-maroon">{field.label}</p>
+            {field.hint ? <p className="mt-1 text-xs leading-5 text-ink/55">{field.hint}</p> : null}
+          </div>
           <button
             type="button"
-            className="rounded-full bg-mist px-4 py-2 text-sm font-semibold text-maroon"
+            className="shrink-0 rounded-full bg-white px-4 py-2 text-sm font-semibold text-maroon ring-1 ring-maroon/20"
             onClick={() => onChange(path, [...items, blankItem(field.fields)])}
           >
             Add {field.itemLabel.toLowerCase()}
@@ -95,14 +105,16 @@ function FieldControl({
         <div className="mt-4 space-y-4">
           {items.map((item, index) => (
             <div key={index} className="rounded-2xl bg-mist p-4">
-              <div className="mb-3 flex items-center justify-between">
-                <p className="text-sm font-semibold">
-                  {field.itemLabel} {index + 1}
-                </p>
+              <div className="mb-3 flex items-center justify-between gap-3">
+                <p className="text-sm font-semibold text-maroon">{itemTitle(item, field.itemLabel, index)}</p>
                 <button
                   type="button"
-                  className="text-sm font-semibold text-maroon"
-                  onClick={() => onChange(path, items.filter((_, itemIndex) => itemIndex !== index))}
+                  className="shrink-0 text-sm font-semibold text-maroon"
+                  onClick={() => {
+                    const title = itemTitle(item, field.itemLabel, index);
+                    if (!window.confirm(`Remove “${title}”? It is removed from the site after you press Save.`)) return;
+                    onChange(path, items.filter((_, itemIndex) => itemIndex !== index));
+                  }}
                 >
                   Remove
                 </button>
@@ -129,6 +141,7 @@ function FieldControl({
   return (
     <label className="block">
       {label}
+      {"hint" in field && field.hint ? <span className="mt-1 block text-xs leading-5 text-ink/55">{field.hint}</span> : null}
       {long ? (
         <textarea
           className="mt-2 min-h-28 w-full rounded-2xl border border-black/10 px-4 py-3 text-sm"
@@ -146,23 +159,86 @@ function FieldControl({
   );
 }
 
-function ImageField({ label, value, onChange }: { label: string; value: string; onChange: (next: string) => void }) {
+const largestPhoto = 12 * 1024 * 1024;
+const longestSide = 1600;
+
+function preparePhoto(file: File) {
+  if (!["image/jpeg", "image/png", "image/webp"].includes(file.type)) {
+    return Promise.reject(new Error("Use a JPG, PNG, or WebP image."));
+  }
+  if (file.size > largestPhoto) {
+    return Promise.reject(new Error("Choose a photo under 12 MB. A 1 GB photo cannot be saved."));
+  }
+
+  return new Promise<File>((resolve, reject) => {
+    const url = URL.createObjectURL(file);
+    const image = new Image();
+    image.onload = () => {
+      const scale = Math.min(1, longestSide / Math.max(image.width, image.height));
+      const canvas = document.createElement("canvas");
+      canvas.width = Math.max(1, Math.round(image.width * scale));
+      canvas.height = Math.max(1, Math.round(image.height * scale));
+      const context = canvas.getContext("2d");
+      if (!context) {
+        URL.revokeObjectURL(url);
+        reject(new Error("Could not prepare this photo."));
+        return;
+      }
+      context.drawImage(image, 0, 0, canvas.width, canvas.height);
+      canvas.toBlob(
+        (blob) => {
+          URL.revokeObjectURL(url);
+          if (!blob) {
+            reject(new Error("Could not prepare this photo."));
+            return;
+          }
+          resolve(new File([blob], "photo.jpg", { type: "image/jpeg" }));
+        },
+        "image/jpeg",
+        0.82,
+      );
+    };
+    image.onerror = () => {
+      URL.revokeObjectURL(url);
+      reject(new Error("Could not read this photo."));
+    };
+    image.src = url;
+  });
+}
+
+function ImageField({
+  label,
+  hint,
+  value,
+  onChange,
+}: {
+  label: string;
+  hint?: string;
+  value: string;
+  onChange: (next: string) => void;
+}) {
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
 
   async function upload(file: File) {
     setBusy(true);
     setError("");
-    const body = new FormData();
-    body.set("file", file);
-    const response = await fetch("/api/admin/upload", { method: "POST", body });
-    const payload = (await response.json().catch(() => null)) as { url?: string; error?: string } | null;
-    setBusy(false);
-    if (!response.ok || !payload?.url) {
-      setError(payload?.error || "Upload failed.");
-      return;
+    try {
+      const ready = await preparePhoto(file);
+      const body = new FormData();
+      body.set("file", ready);
+      const response = await fetch("/api/admin/upload", { method: "POST", body });
+      const payload = (await response.json().catch(() => null)) as { url?: string; error?: string } | null;
+      if (!response.ok || !payload?.url) {
+        setError(payload?.error || "Upload failed.");
+        return;
+      }
+      onChange(payload.url);
+    } catch (reason) {
+      setError(reason instanceof Error ? reason.message : "Upload failed.");
+    } finally {
+      setBusy(false);
     }
-    onChange(payload.url);
   }
 
   return (
@@ -188,6 +264,8 @@ function ImageField({ label, value, onChange }: { label: string; value: string; 
           />
         </label>
       </div>
+      {hint ? <p className="mt-2 text-xs leading-5 text-ink/55">{hint}</p> : null}
+      <p className="mt-2 text-xs text-ink/60">JPG, PNG, or WebP, under 12 MB. A very large photo is reduced before it is saved.</p>
       {error ? <p className="mt-2 text-sm text-maroon">{error}</p> : null}
     </div>
   );
@@ -197,10 +275,12 @@ export function SectionForm({
   sectionKey,
   fields,
   initial,
+  viewHref,
 }: {
   sectionKey: string;
   fields: Field[];
   initial: Value;
+  viewHref: string;
 }) {
   const [value, setValue] = useState<Value>(initial);
   const [status, setStatus] = useState("");
@@ -221,7 +301,7 @@ export function SectionForm({
     });
     const payload = (await response.json().catch(() => null)) as { error?: string } | null;
     setSaving(false);
-    setStatus(response.ok ? "Saved. Refresh the public page to see it." : payload?.error || "Could not save.");
+    setStatus(response.ok ? "Saved." : payload?.error || "Could not save.");
   }
 
   return (
@@ -235,11 +315,23 @@ export function SectionForm({
       {fields.map((field) => (
         <FieldControl key={field.name} field={field} value={value[field.name]} path={[field.name]} onChange={onChange} />
       ))}
-      <div className="flex items-center gap-4">
+      <div className="sticky bottom-4 flex flex-wrap items-center gap-4 rounded-full border border-black/10 bg-white px-3 py-3 shadow-card">
         <button type="submit" className="rounded-full bg-gold px-6 py-3 text-sm font-semibold uppercase tracking-[0.12em] text-maroon" disabled={saving}>
-          {saving ? "Saving…" : "Save section"}
+          {saving ? "Saving…" : "Save"}
         </button>
-        {status ? <p className="text-sm font-medium text-maroon">{status}</p> : null}
+        {status === "Saved." ? (
+          <p className="text-sm font-medium text-maroon">
+            Saved.{" "}
+            <a className="underline" href={viewHref} target="_blank" rel="noreferrer">
+              Open this part of the website
+            </a>{" "}
+            and refresh the page.
+          </p>
+        ) : status ? (
+          <p className="text-sm font-medium text-maroon">{status}</p>
+        ) : (
+          <p className="text-sm text-ink/60">Nothing is public until you press Save.</p>
+        )}
       </div>
     </form>
   );

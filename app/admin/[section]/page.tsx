@@ -19,11 +19,14 @@ export default async function EditSectionPage({ params }: { params: Promise<{ se
     <div className="mx-auto max-w-3xl">
       <h1 className="text-3xl font-bold tracking-tight text-maroon">{definition.label}</h1>
       <p className="mt-2 text-ink/70">{definition.hint}</p>
+      <a className="mt-3 inline-flex text-sm font-semibold text-maroon underline" href={definition.view} target="_blank" rel="noreferrer">
+        See this on the website
+      </a>
       <div className="mt-8 rounded-[28px] bg-white p-5 shadow-card sm:p-8">
-        <SectionForm sectionKey={definition.key} fields={definition.fields} initial={initial} />
+        <SectionForm sectionKey={definition.key} fields={definition.fields} initial={initial} viewHref={definition.view} />
       </div>
       {definition.key === "network" ? (
-        <div className="mt-6 rounded-[28px] border border-[#d7eadc] bg-white p-5 sm:p-8">
+        <div className="mt-6 rounded-[28px] border border-[#E5BD65]/60 bg-white p-5 sm:p-8">
           <div className="flex flex-wrap items-center justify-between gap-4">
             <div>
               <h2 className="text-lg font-bold text-maroon">Branch photos</h2>
