@@ -116,6 +116,13 @@ const networkSpots = [
   { x: 88, y: 54, size: 112 },
 ];
 
+const mobileSpots: { x: number; y: number; label: "above" | "below" }[] = [
+  { x: 26, y: 22, label: "above" },
+  { x: 74, y: 22, label: "above" },
+  { x: 26, y: 74, label: "below" },
+  { x: 74, y: 74, label: "below" },
+];
+
 const networkLinks: [number, number][] = [
   [0, 1],
   [1, 2],
@@ -156,21 +163,50 @@ export function NetworkBand({ title, text, schools }: { title: string; text: str
         <p className="mx-auto mt-3 max-w-xl text-center text-base text-ink/70 sm:text-lg">{text}</p>
       </Container>
 
-      <div className="mx-auto mt-8 grid max-w-md grid-cols-2 gap-x-4 gap-y-8 px-5 lg:hidden">
-        {shown.map((school) => (
-          <Link
-            key={school.slug}
-            href={`/schools/${school.slug}`}
-            aria-label={`${school.name}, ${school.board}, ${school.city}`}
-            className="flex flex-col items-center text-center"
-          >
-            <span className="relative block h-32 w-32 overflow-hidden rounded-full bg-white shadow-[0_16px_32px_rgba(92,26,114,0.18)] ring-4 ring-gold">
-              <Image src={school.image} alt="" fill sizes="128px" className="object-cover" />
-            </span>
-            <span className="mt-3 text-base font-bold tracking-tight text-maroon">{school.board}</span>
-            <span className="mt-0.5 text-sm text-ink/60">{school.city}</span>
-          </Link>
-        ))}
+      <div className="relative mx-auto mt-6 h-[540px] max-w-[420px] lg:hidden">
+        <svg className="absolute inset-0 h-full w-full" viewBox="0 0 100 100" aria-hidden="true">
+          {mobileSpots.slice(0, shown.length).map((spot) => (
+            <line
+              key={`${spot.x}-${spot.y}`}
+              x1="50"
+              y1="47"
+              x2={spot.x}
+              y2={spot.y}
+              stroke="#C4963A"
+              strokeWidth="1.4"
+              vectorEffect="non-scaling-stroke"
+            />
+          ))}
+        </svg>
+        <div className="absolute left-1/2 top-[47%] z-20 flex h-[74px] w-[74px] -translate-x-1/2 -translate-y-1/2 flex-col items-center justify-center rounded-full bg-[#30002F] text-center text-[#E5BD65] shadow-[0_10px_24px_rgba(48,0,47,0.25)] ring-2 ring-[#E5BD65]">
+          <span className="font-display text-[1.65rem] font-bold leading-none">{shown.length}</span>
+          <span className="mt-0.5 text-[8px] font-semibold uppercase tracking-[0.14em]">Campuses</span>
+        </div>
+        {shown.map((school, index) => {
+          const spot = mobileSpots[index];
+          if (!spot) return null;
+          return (
+            <div
+              key={school.slug}
+              className="absolute z-10 -translate-x-1/2 -translate-y-1/2"
+              style={{ left: `${spot.x}%`, top: `${spot.y}%` }}
+            >
+              <Link
+                href={`/schools/${school.slug}`}
+                aria-label={`${school.name}, ${school.board}, ${school.city}`}
+                className="group relative block"
+              >
+                <span className="relative block h-[104px] w-[104px] overflow-hidden rounded-full bg-white shadow-[0_12px_24px_rgba(48,0,47,0.18)] ring-[3px] ring-[#E5BD65]">
+                  <Image src={school.image} alt="" fill sizes="104px" className="object-cover" />
+                </span>
+                <span className={`absolute left-1/2 w-32 -translate-x-1/2 text-center ${spot.label === "above" ? "bottom-full mb-2" : "top-full mt-2"}`}>
+                  <span className="block text-sm font-bold tracking-tight text-[#30002F]">{school.board}</span>
+                  <span className="mt-0.5 block text-xs text-ink/60">{school.city}</span>
+                </span>
+              </Link>
+            </div>
+          );
+        })}
       </div>
 
       <div className="relative mx-auto mt-4 hidden h-[560px] max-w-[1200px] lg:block">
