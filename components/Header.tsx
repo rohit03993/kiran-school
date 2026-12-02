@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { photo } from "@/lib/data";
 import { Logo } from "./ui";
 
@@ -453,6 +453,10 @@ function MenuLink({
 
 export function Header() {
   const pathname = usePathname();
+  const headerRef = useRef<HTMLElement>(null);
+  const frameRef = useRef<HTMLDivElement>(null);
+  const brandRef = useRef<HTMLDivElement>(null);
+  const barRef = useRef<HTMLDivElement>(null);
   const [open, setOpen] = useState(false);
   const [openSection, setOpenSection] = useState<string | null>(null);
   const [scrolled, setScrolled] = useState(false);
@@ -463,11 +467,23 @@ export function Header() {
   }, [pathname]);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 8);
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
+    const apply = () => {
+      const brand = brandRef.current?.offsetHeight ?? 0;
+      const bar = barRef.current?.offsetHeight ?? 0;
+      const phone = headerRef.current?.querySelector("[data-mobile-bar]")?.getBoundingClientRect().height ?? 0;
+      const hide = open ? 0 : Math.min(window.scrollY, brand);
+      if (frameRef.current) frameRef.current.style.transform = `translateY(-${hide}px)`;
+      if (headerRef.current) headerRef.current.style.height = `${phone + brand + bar - hide}px`;
+      setScrolled(window.scrollY > 8);
+    };
+    apply();
+    window.addEventListener("scroll", apply, { passive: true });
+    window.addEventListener("resize", apply);
+    return () => {
+      window.removeEventListener("scroll", apply);
+      window.removeEventListener("resize", apply);
+    };
+  }, [open]);
 
   useEffect(() => {
     document.body.style.overflow = open ? "hidden" : "";
@@ -487,8 +503,9 @@ export function Header() {
 
   return (
     <header
-      className={`fixed inset-x-0 top-0 z-[80] bg-white ${
-        scrolled ? "shadow-[0_10px_28px_rgba(51,51,51,0.08)]" : ""
+      ref={headerRef}
+      className={`fixed inset-x-0 top-0 z-[80] bg-[#FFF5E3] max-lg:overflow-hidden ${
+        scrolled ? "shadow-[0_10px_28px_rgba(48,0,47,0.16)]" : ""
       }`}
     >
       <a
@@ -498,9 +515,41 @@ export function Header() {
         Skip to content
       </a>
 
+      <div data-mobile-bar className="relative z-10 flex h-16 items-center gap-3 bg-[#30002F] px-3 lg:hidden">
+        <Link href="/" className="flex min-w-0 flex-1 items-center gap-2.5">
+          <Logo decorative className="h-11 w-11 rounded-full object-cover ring-2 ring-[#E5BD65]" />
+          <span className="min-w-0 text-[#E5BD65]">
+            <span className="block truncate font-display text-lg font-bold leading-none tracking-[0.04em]">SAUJIYANS</span>
+            <span className="mt-1 block truncate text-[10px] font-semibold uppercase tracking-[0.12em]">Group of Institutions</span>
+          </span>
+        </Link>
+        <button
+          type="button"
+          className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-gradient-to-b from-[#F3D78C] to-[#C4963A] text-[#30002F]"
+          aria-expanded={open}
+          aria-controls="mobile-menu"
+          onClick={() => setOpen((value) => !value)}
+        >
+          <span className="sr-only">{open ? "Close menu" : "Open menu"}</span>
+          <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
+            {open ? (
+              <path d="M6 6l12 12M18 6 6 18" strokeLinecap="round" />
+            ) : (
+              <path d="M4 7h16M4 12h16M4 17h16" strokeLinecap="round" />
+            )}
+          </svg>
+        </button>
+      </div>
+
+      <div ref={frameRef} className="will-change-transform">
+      <div ref={brandRef}>
+        <div className="hidden lg:block">
+          <Masthead />
+        </div>
+        <OfferStrip onNavigate={() => setOpen(false)} />
+      </div>
+      <div ref={barRef}>
       <div className="hidden lg:block">
-        <Masthead />
-        <OfferStrip />
         <div className="group/nav relative">
         <div className="flex h-[68px] items-center bg-[#FFF5E3] px-3">
           <nav aria-label="Header menu" className="flex h-[58px] w-full items-center justify-evenly rounded-[20px] border border-[#E5BD65] bg-[#30002F] px-2 shadow-[0_6px_14px_rgba(48,0,47,0.22)]">
@@ -552,52 +601,18 @@ export function Header() {
         </div>
         </div>
       </div>
-
-      <div className="relative overflow-hidden bg-[#30002F] lg:hidden">
-        <div className="pointer-events-none absolute inset-y-0 right-0 w-2/5 opacity-40">
-          <Image src={campusPhoto} alt="" fill sizes="40vw" className="object-cover" />
-          <div className="absolute inset-0 bg-gradient-to-r from-[#30002F] to-transparent" />
-        </div>
-        <div className="relative flex h-[168px] items-center gap-3 px-4">
-        <Link href="/" className="flex min-w-0 items-center gap-3">
-          <Logo decorative className="h-[92px] w-[92px] rounded-full object-cover ring-2 ring-[#E5BD65]" />
-          <span className="min-w-0 text-[#E5BD65]">
-            <span className="block font-display text-[1.65rem] font-bold leading-none tracking-[0.04em]">SAUJIYANS</span>
-            <span className="mt-1 block text-[10px] font-semibold uppercase tracking-[0.14em]">Group of Institutions</span>
-            <span className="mt-2 inline-block bg-[#E5BD65] px-2 py-0.5 font-display text-[8px] font-bold uppercase tracking-[0.08em] text-[#30002F]">
-              A legacy of quality education, since 1995
-            </span>
-          </span>
-        </Link>
-        <button
-          type="button"
-          className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-gold text-maroon"
-          aria-expanded={open}
-          aria-controls="mobile-menu"
-          onClick={() => setOpen((value) => !value)}
-        >
-          <span className="sr-only">{open ? "Close menu" : "Open menu"}</span>
-          <svg viewBox="0 0 24 24" className="h-6 w-6" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
-            {open ? (
-              <path d="M6 6l12 12M18 6 6 18" strokeLinecap="round" />
-            ) : (
-              <path d="M4 7h16M4 12h16M4 17h16" strokeLinecap="round" />
-            )}
-          </svg>
-        </button>
-        </div>
-        <OfferStrip onNavigate={() => setOpen(false)} />
+      </div>
       </div>
 
       {open ? (
-        <div id="mobile-menu" className="min-h-[calc(100svh-220px)] overflow-y-auto bg-[#30002F] px-6 py-6 lg:hidden">
-          <nav aria-label="Header menu" className="flex flex-col gap-2">
+        <div id="mobile-menu" className="fixed inset-x-0 bottom-0 top-16 z-[70] overflow-y-auto bg-[#2A041F] px-4 py-4 lg:hidden">
+          <nav aria-label="Header menu" className="flex flex-col gap-1">
             {deskNav.map((item) =>
               item.links ? (
-                <div key={item.label}>
+                <div key={item.label} className="border-b border-[#E5BD65]/25">
                   <button
                     type="button"
-                    className="flex w-full items-center justify-between rounded-2xl px-4 py-3 text-left text-white"
+                    className="flex w-full items-center justify-between px-2 py-3.5 text-left text-base font-semibold text-white"
                     aria-expanded={openSection === item.label}
                     onClick={() => setOpenSection((value) => (value === item.label ? null : item.label))}
                   >
@@ -605,12 +620,12 @@ export function Header() {
                       <NavIcon name={item.label} />
                       {item.label}
                     </span>
-                    <span aria-hidden="true">{openSection === item.label ? "−" : "+"}</span>
+                    <span aria-hidden="true" className="text-[#E5BD65]">{openSection === item.label ? "−" : "+"}</span>
                   </button>
                   {openSection === item.label ? (
-                    <div className="mt-1 flex flex-col gap-1 pl-8">
+                    <div className="mb-3 flex flex-col gap-1 pl-8">
                       {item.links.map((child) => (
-                        <MenuLink key={child.label} href={child.href} onClick={() => setOpen(false)} className="rounded-xl px-3 py-2 text-white/90">
+                        <MenuLink key={child.label} href={child.href} onClick={() => setOpen(false)} className="rounded-lg px-3 py-2 text-sm text-[#F6E7C1]">
                           {child.label}
                         </MenuLink>
                       ))}
@@ -622,8 +637,8 @@ export function Header() {
                   key={item.label}
                   href={item.href}
                   onClick={() => setOpen(false)}
-                  className={`inline-flex items-center gap-2 rounded-full px-4 py-3 ${
-                    isActive(pathname, item.href) ? "bg-gold text-maroon" : "text-white"
+                  className={`inline-flex items-center gap-2 rounded-full px-4 py-3 text-base font-semibold ${
+                    isActive(pathname, item.href) ? "bg-gradient-to-b from-[#F3D78C] to-[#C4963A] text-[#30002F]" : "text-white"
                   }`}
                 >
                   <NavIcon name={item.label} />

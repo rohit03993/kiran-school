@@ -3,7 +3,7 @@
 @tailwind utilities;
 
 :root {
-  --site-header: 220px;
+  --site-header: 108px;
 }
 
 @media (min-width: 1024px) {
@@ -14,7 +14,7 @@
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 96px;
+  scroll-padding-top: 80px;
 }
 
 body {
