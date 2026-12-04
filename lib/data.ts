@@ -6,10 +6,6 @@ export const brand = {
   address: "Ashok Nagar, Kurawali Road, Mainpuri, Uttar Pradesh 205001",
 };
 
-export function photo(id: string, width = 1600) {
-  return `https://images.unsplash.com/${id}?auto=format&fit=crop&w=${width}&q=70`;
-}
-
 export type NavItem = {
   label: string;
   href: string;
@@ -40,24 +36,24 @@ export const enquiryTypes = ["Admissions", "Campus visit", "Careers", "General"]
 
 export const heroSlides = [
   {
-    src: photo("photo-1580582932707-520aed937b7b"),
-    alt: "Empty classroom with wooden desks and a green board",
+    src: "/gallery/campus-building.jpg",
+    alt: "Dr. Kiran Saujiya CBSE school building in Mainpuri",
   },
   {
-    src: photo("photo-1562774053-701939374585"),
-    alt: "White school building with a wide lawn",
+    src: "/gallery/computer-lab.jpg",
+    alt: "Students working in the computer lab",
   },
   {
-    src: photo("photo-1509062522246-3755977927d7"),
-    alt: "Teacher standing beside a classroom display",
+    src: "/gallery/biology-lab.jpg",
+    alt: "Students at the microscopes in the biology lab",
   },
   {
-    src: photo("photo-1521587760476-6c12a4b040da"),
-    alt: "Library shelves filled with books",
+    src: "/gallery/chemistry-lab.jpg",
+    alt: "Students in a science practical",
   },
   {
-    src: photo("photo-1577896851231-70ef18881754"),
-    alt: "A teacher working with a class",
+    src: "/gallery/science-class.jpg",
+    alt: "Students in the science laboratory",
   },
 ];
 
@@ -66,6 +62,7 @@ export type Stat = {
   label: string;
   tone: "maroon" | "gold" | "photo";
   back: string;
+  points?: string[];
   image?: string;
   imageAlt?: string;
 };
@@ -76,30 +73,33 @@ export const stats: Stat[] = [
     label: "Classes",
     tone: "maroon",
     back: "The CBSE academy teaches from PG to Class 12.",
-    image: photo("photo-1580582932707-520aed937b7b", 900),
-    imageAlt: "A classroom",
+    image: "/gallery/biology-lab.jpg",
+    imageAlt: "Students in the biology laboratory",
   },
   {
     value: "3",
-    label: "Curricula",
+    label: "Boards",
     tone: "gold",
-    back: "CBSE, ICSE, and the Uttar Pradesh Board. A student follows the syllabus of the school they join.",
+    back: "A child follows the board of the school they join.",
+    points: ["CBSE", "ICSE", "UP Board"],
+    image: "/gallery/campus-building.jpg",
+    imageAlt: "Dr. Kiran Saujiya CBSE school building in Mainpuri",
   },
   {
     value: "2,200+",
     label: "Students",
     tone: "photo",
     back: "Learners enrolled at the CBSE senior secondary school in Mainpuri.",
-    image: photo("photo-1577896851231-70ef18881754", 900),
-    imageAlt: "A teacher with a class",
+    image: "/gallery/computer-lab.jpg",
+    imageAlt: "Students in the computer laboratory",
   },
   {
     value: "2014",
     label: "ICSE since",
     tone: "maroon",
     back: "ICSE Dr. Kiran Saujiya School was established in 2014. Its CISCE affiliation number is UP-513.",
-    image: photo("photo-1521587760476-6c12a4b040da", 900),
-    imageAlt: "Library shelves",
+    image: "/header/building-2.jpg",
+    imageAlt: "ICSE Dr. Kiran Saujiya School building",
   },
 ];
 
@@ -128,9 +128,9 @@ export const schools: School[] = [
     students: "2,200+",
     blurb:
       "Senior secondary education from PG to Class 12, affiliated to CBSE, New Delhi, affiliation 2131714. The school is at Ashok Nagar, Kurawali Road, Mainpuri. Desk: +91 94584 73347 and +91 83958 82403.",
-    image: photo("photo-1580582932707-520aed937b7b"),
-    imageAlt: "Classroom photograph standing in for the CBSE campus in Mainpuri",
-    facilities: ["Science labs", "Computer lab", "Auditorium", "Library", "Sports", "Transport"],
+    image: "/gallery/campus-building.jpg",
+    imageAlt: "Dr. Kiran Saujiya CBSE school building in Mainpuri",
+    facilities: ["Biology lab", "Chemistry lab", "Physics lab", "Computer lab", "Auditorium"],
   },
   {
     slug: "icse-mainpuri",
@@ -142,8 +142,8 @@ export const schools: School[] = [
     students: "Enquire",
     blurb:
       "Co-educational school affiliated to CISCE, New Delhi, affiliation UP-513. Established in 2014 at Ashok Nagar, Kurawali Road, Mainpuri, with entry from Gate No. 6. Labs, smart classrooms, a library, sports, hostel, and GPS buses are on campus. Desk: +91 74172 21513.",
-    image: photo("photo-1562774053-701939374585"),
-    imageAlt: "School building photograph standing in for the ICSE campus in Mainpuri",
+    image: "/header/building-2.jpg",
+    imageAlt: "ICSE Dr. Kiran Saujiya School building, Mainpuri",
     facilities: ["Science and computer labs", "Smart classrooms", "Library and auditorium", "Sports", "Hostel", "GPS transport"],
   },
   {
@@ -156,8 +156,8 @@ export const schools: School[] = [
     students: "Enquire",
     blurb:
       "Residential school for the UP Board curriculum, at Ashok Nagar, Kurawali Road, Mainpuri, beside the CBSE and ICSE wings. Admission desk: +91 94584 73347 and +91 83958 82403.",
-    image: photo("photo-1509062522246-3755977927d7"),
-    imageAlt: "Classroom photograph standing in for Adarsh Rashtriya Aavasiya Vidyalay",
+    image: "/gallery/computer-lab.jpg",
+    imageAlt: "Students in the computer laboratory. A separate photograph of the UP Board building is not on file yet.",
     facilities: ["UP Board curriculum", "Residential school", "With the CBSE and ICSE wings"],
   },
   {
@@ -170,8 +170,8 @@ export const schools: School[] = [
     students: "Enquire",
     blurb:
       "CBSE senior secondary teaching in Agra. Students follow the CBSE syllabus. The street address and admission phone will be added when the office shares them.",
-    image: photo("photo-1521587760476-6c12a4b040da"),
-    imageAlt: "Library photograph standing in for the CBSE campus in Agra",
+    image: "/gallery/science-class.jpg",
+    imageAlt: "Students in the science laboratory. A photograph of the Agra building is not on file yet.",
     facilities: ["CBSE curriculum", "Co-educational"],
   },
 ];
@@ -212,21 +212,81 @@ export const partners = [
   "Harbour Health",
 ];
 
-export const leaders = [
+export type Guide = {
+  name: string;
+  role: string;
+  place: string;
+  image?: string;
+  imageAlt?: string;
+  focus?: string;
+};
+
+export const directors: Guide[] = [
   {
     name: "Dr. Ashok Kumar",
-    role: "Chairman",
-    note: "Chairs Adarsh Rashtriya Group of Institutions and is named as head of the CBSE school in Mainpuri.",
+    role: "Director",
+    place: "Saujiyans Group",
+    image: "/people/ashok-kumar.jpg",
+    imageAlt: "Dr. Ashok Kumar, Director",
+  },
+  {
+    name: "Mr. Vidyanshu Saujiya",
+    role: "Managing Director",
+    place: "Saujiyans Group",
+    image: "/people/vidyanshu-saujiya.jpg",
+    imageAlt: "Mr. Vidyanshu Saujiya, Managing Director",
+    focus: "object-[center_18%]",
   },
   {
     name: "Dr. Kiran Saujiya",
-    role: "Vice President",
-    note: "Vice President. The schools are named for her, and she watches over the standard of teaching.",
+    role: "Vice Chairperson",
+    place: "Saujiyans Group",
+    image: "/people/kiran-saujiya-vc.jpg",
+    imageAlt: "Dr. Kiran Saujiya, Vice Chairperson",
+    focus: "object-[center_30%]",
+  },
+];
+
+export const principals: Guide[] = [
+  {
+    name: "CBSE, Mainpuri",
+    role: "Principal",
+    place: "Name and photograph are with the office",
+  },
+  {
+    name: "ICSE, Mainpuri",
+    role: "Principal",
+    place: "Name and photograph are with the office",
+  },
+  {
+    name: "UP Board, Mainpuri",
+    role: "Principal",
+    place: "Name and photograph are with the office",
+  },
+  {
+    name: "CBSE, Agra",
+    role: "Principal",
+    place: "Name and photograph are with the office",
+  },
+];
+
+export const guides: Guide[] = [...directors, ...principals];
+
+export const leaders = [
+  {
+    name: "Dr. Ashok Kumar",
+    role: "Director",
+    note: "Director of the group. The academy site also calls him Chair Person, and the CBSE record names him principal of the Mainpuri academy.",
   },
   {
     name: "Mr. Vidyanshu Saujiya",
     role: "Managing Director",
     note: "Managing Director. Holds the schools to academic results and to the wider life of the child.",
+  },
+  {
+    name: "Dr. Kiran Saujiya",
+    role: "Vice Chairperson",
+    note: "Vice Chairperson. The schools are named for her, and she watches over the standard of teaching.",
   },
 ];
 
@@ -248,8 +308,8 @@ export const insights: Insight[] = [
     date: "5 February 2026",
     campus: "Mainpuri",
     excerpt: "The ICSE school marked its grand inauguration with the chief guest from CISCE, New Delhi.",
-    image: photo("photo-1562774053-701939374585"),
-    imageAlt: "A school building in daylight",
+    image: "/header/building-2.jpg",
+    imageAlt: "ICSE Dr. Kiran Saujiya School building",
     body: [
       "ICSE Dr. Kiran Saujiya School held its grand inauguration on 5 February 2026.",
       "Dr. Joseph Emmanuel, Chief Executive and Secretary of CISCE, New Delhi, was the chief guest.",
@@ -262,12 +322,12 @@ export const insights: Insight[] = [
     date: "2026",
     campus: "Mainpuri",
     excerpt: "Pragati Yadav scored 96% in the Class 10 board examination at the Mainpuri CBSE school.",
-    image: photo("photo-1497633762265-9d179a990aa6"),
-    imageAlt: "Books on a desk",
+    image: "/gallery/biology-lab.jpg",
+    imageAlt: "Students in the biology laboratory",
     body: [
-      "The Mainpuri CBSE school published its Class 10 toppers for 2025–26.",
-      "Pragati Yadav scored 96%. Several other students crossed 90%.",
-      "The full list is kept at the campus and on drk3s.com.",
+      "The Mainpuri CBSE academy published its Class 10 toppers for 2025–26.",
+      "Pragati Yadav scored 96%. Aditya Kumar and Pratyush Pratap Singh scored 95.8%. Saksham Verma and Ayush Yadav scored 95.6%.",
+      "The names the school published are on the Achievements page of this site.",
     ],
   },
   {
@@ -276,12 +336,12 @@ export const insights: Insight[] = [
     date: "2026",
     campus: "Mainpuri",
     excerpt: "Prashant Yadav scored 96.6% in the Class 12 board examination.",
-    image: photo("photo-1521587760476-6c12a4b040da"),
-    imageAlt: "Library shelves",
+    image: "/gallery/chemistry-lab.jpg",
+    imageAlt: "Students in a science practical",
     body: [
-      "The Mainpuri CBSE school published its Class 12 toppers for 2025–26.",
-      "Prashant Yadav scored 96.6%.",
-      "Families can ask the school office for the subject-wise list.",
+      "The Mainpuri CBSE academy published its Class 12 toppers for 2025–26.",
+      "Prashant Yadav scored 96.6%. Janvi Shakya scored 94.2%. Alisha Nigam scored 93.8%. Shivansh Kumar scored 93.6%.",
+      "The names the school published are on the Achievements page of this site.",
     ],
   },
   {
@@ -290,8 +350,8 @@ export const insights: Insight[] = [
     date: "2026",
     campus: "Mainpuri and Agra",
     excerpt: "Ask the campus for a seat. The Mainpuri desks are open for CBSE and ICSE.",
-    image: photo("photo-1509062522246-3755977927d7"),
-    imageAlt: "A teacher with a class",
+    image: "/gallery/campus-building.jpg",
+    imageAlt: "Dr. Kiran Saujiya CBSE school building in Mainpuri",
     body: [
       "Admissions for the 2026–27 session are open.",
       "Mainpuri CBSE: +91 94584 73347, +91 83958 82403, drk3samainpuri@gmail.com.",

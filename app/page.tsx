@@ -10,6 +10,7 @@ import {
   Team,
 } from "@/components/HomeSections";
 import { SchoolStrip } from "@/components/SchoolStrip";
+import { Toppers } from "@/components/Toppers";
 import { getSite } from "@/lib/site";
 
 export default async function HomePage() {
@@ -25,6 +26,7 @@ export default async function HomePage() {
       <NetworkBand title={site.network.title} text={site.network.text} schools={site.schools.items} />
       <Collaborations title={site.collaborations.title} text={site.collaborations.text} partners={site.collaborations.items} />
       <Team {...site.team} people={site.leaders.items} />
+      <Toppers />
       <JoinBand {...site.join} emailTo={site.brand.email} />
       <News homeLead={site.insights.homeLead} homeAccent={site.insights.homeAccent} items={site.insights.items} />
     </main>

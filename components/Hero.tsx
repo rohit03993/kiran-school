@@ -163,6 +163,7 @@ export function Hero({
             fill
             priority={slideIndex === 0}
             sizes="80vw"
+            quality={90}
             className={`object-cover transition-opacity duration-700 ${
               slideIndex === index ? "opacity-100" : "opacity-0"
             }`}

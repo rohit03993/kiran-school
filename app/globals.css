@@ -106,9 +106,13 @@ body {
     scroll-behavior: auto;
   }
 
-  .marquee-track {
-    animation: none;
-  }
+.marquee-track {
+  animation: none;
+}
+
+.marquee-wrap {
+  overflow-x: auto;
+}
 
   .stat-flip-inner {
     transition: none;

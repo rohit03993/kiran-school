@@ -9,14 +9,15 @@ export default function PrivacyPage() {
     <main id="content">
       <PageHero
         kicker="Privacy"
-        title="How this demo treats what you type"
-        text="This is a placeholder notice for the layout, not a legal policy. Have counsel write the real one before launch."
+        title="What the enquiry form keeps"
+        text="This note says what the form on this website does. A lawyer should still write the full privacy policy before a public launch."
       />
       <section className="bg-white py-14">
-        <Container className="max-w-3xl space-y-4 leading-7 text-ink/80">
-          <p>The enquiry form runs in your browser. This demo does not send the fields to a database.</p>
-          <p>If you choose “Email this enquiry”, your own mail app opens with the text you typed.</p>
-          <p>Stock photos load from Unsplash. No account is required to browse the pages.</p>
+        <Container className="max-w-3xl space-y-4 text-base leading-7 text-ink/80 sm:text-lg">
+          <p>The form asks for your name, email, the type of enquiry, and a message. Those four things are saved so the school office can reply.</p>
+          <p>You can also choose to open the message in your own email app. That copy goes only where you send it.</p>
+          <p>The office uses the message to answer a question about admission, a visit, or a job. It is not a public comment.</p>
+          <p>To ask for a change, or to ask the office to remove a message, write to drk3samainpuri@gmail.com or call +91 94584 73347.</p>
         </Container>
       </section>
     </main>

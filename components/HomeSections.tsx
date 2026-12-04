@@ -1,7 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import type { School, Stat } from "@/lib/data";
-import { photo } from "@/lib/data";
+import { directors, principals, type Guide, type School, type Stat } from "@/lib/data";
 import { EnquiryForm } from "./EnquiryForm";
 import { StatCard } from "./StatCard";
 import { ArrowIcon, Container, GoldBar, OutlineLink } from "./ui";
@@ -285,39 +284,60 @@ export function Collaborations({
   );
 }
 
+function initials(name: string) {
+  const parts = name.replace(/,/g, "").split(" ").filter((part) => part && !part.endsWith("."));
+  if (parts[0] === "ICSE") return "IC";
+  if (parts[0] === "CBSE") return "CB";
+  if (parts[0] === "UP") return "UP";
+  return parts
+    .filter((part) => part.length > 2)
+    .map((part) => part[0])
+    .join("")
+    .slice(0, 2);
+}
+
+export function GuideCard({ person }: { person: Guide }) {
+  return (
+    <article className="w-[250px] shrink-0 rounded-[24px] border border-[#D4AF37] bg-white p-4 shadow-[0_12px_28px_rgba(48,0,47,0.08)]">
+      <div className="relative mx-auto h-36 w-36 overflow-hidden rounded-full border-[3px] border-[#D4AF37] bg-[#30002F]">
+        {person.image ? (
+          <Image src={person.image} alt={person.imageAlt || person.name} fill sizes="144px" className={`object-cover ${person.focus || "object-top"}`} />
+        ) : (
+          <span className="grid h-full place-items-center font-display text-3xl font-bold text-[#D4AF37]">{initials(person.name)}</span>
+        )}
+      </div>
+      <p className="mt-4 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#8C6418]">{person.role}</p>
+      <h3 className="mt-1 text-xl font-bold leading-tight text-[#30002F]">{person.name}</h3>
+      <p className="mt-1 text-sm leading-5 text-[#333333]/75">{person.place}</p>
+    </article>
+  );
+}
+
 export function Team({
   title,
-  body,
-  people = [],
 }: {
   title: string;
-  body: string;
+  body?: string;
   people?: { name: string; role: string }[];
 }) {
-  const note = body
-    .replace(/\s*The photographs are of classrooms, not portraits\.?/i, "")
-    .replace(/\b(Dr|Mr|Mrs|Ms)\./g, "$1\u0000")
-    .split(/(?<=\.)\s+/)
-    .map((sentence) => sentence.replace(/\u0000/g, ".").trim())
-    .filter((sentence) => sentence && (people.length === 0 || !/\bis (Chairman|Vice President|Managing Director)\.?$/i.test(sentence)))
-    .join(" ");
-
   return (
     <section id="leadership" className="relative z-40 scroll-mt-24 bg-white py-12 lg:py-16">
       <Container>
         <h2 className="text-[1.85rem] font-bold leading-tight tracking-tight text-maroon sm:text-5xl">{title}</h2>
         <GoldBar className="mt-4" />
-        <p className="mt-4 max-w-2xl leading-7 text-ink/80">{note}</p>
-        {people.length > 0 ? (
-          <div className="mt-8 grid gap-3 sm:grid-cols-3">
-            {people.map((person) => (
-              <article key={person.name} className="rounded-[24px] border border-[#E5BD65]/80 bg-[#FFF5E3] px-5 py-5">
-                <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-maroon">{person.role}</p>
-                <h3 className="mt-2 text-xl font-bold leading-tight text-[#30002F]">{person.name}</h3>
-              </article>
-            ))}
-          </div>
-        ) : null}
+        <div className="mt-8 flex flex-wrap justify-center gap-4">
+          {directors.map((person) => (
+            <GuideCard key={person.role} person={person} />
+          ))}
+        </div>
+        <h3 className="mt-10 text-center text-lg font-bold tracking-tight text-[#30002F]">Principals of the four schools</h3>
+        <div className="mt-5 flex justify-center gap-4 overflow-x-auto pb-2 [scrollbar-width:thin]">
+          {principals.map((person) => (
+            <GuideCard key={person.place} person={person} />
+          ))}
+        </div>
+      </Container>
+      <Container>
         <div className="mt-8">
           <OutlineLink href="/leadership">Know more</OutlineLink>
         </div>
@@ -347,7 +367,7 @@ export function JoinBand({ title, body, emailTo }: { title: string; body: string
 
   return (
     <section id="admissions" className="relative z-40 min-h-[340px] scroll-mt-24 overflow-hidden">
-      <Image src={photo("photo-1580582932707-520aed937b7b")} alt="" fill sizes="100vw" className="object-cover" />
+      <Image src="/gallery/campus-building.jpg" alt="" fill sizes="100vw" quality={90} className="object-cover" />
       <div className="absolute inset-0 bg-gradient-to-br from-[#2A041F]/95 via-[#30002F]/90 to-[#55143F]/88" />
       <Container className="relative grid items-start gap-8 py-12 lg:grid-cols-[0.9fr_1.1fr] lg:py-16">
         <div>

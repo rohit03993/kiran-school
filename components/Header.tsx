@@ -4,93 +4,97 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import { photo } from "@/lib/data";
 import { Logo } from "./ui";
 
-const campusPhoto = photo("photo-1562774053-701939374585", 1400);
+const headerBuildings = [
+  { src: "/gallery/campus-building.jpg", alt: "Dr. Kiran Saujiya CBSE school building in Mainpuri" },
+  { src: "/header/building-2.jpg", alt: "ICSE Dr. Kiran Saujiya School building" },
+  { src: "/gallery/biology-lab.jpg", alt: "Students in the biology laboratory" },
+];
 
 const offers = [
   { label: "CBSE", href: "/schools/cbse-mainpuri", icon: "cap" },
   { label: "ICSE", href: "/schools/icse-mainpuri", icon: "book" },
   { label: "State Board", href: "/schools/adarsh-rashtriya-aavasiya-vidyalay", icon: "columns" },
-  { label: "Coaching", href: "/#academics", icon: "chart" },
-  { label: "Hostel", href: "/schools/icse-mainpuri", icon: "bed" },
-  { label: "Skill Development", href: "/#academics", icon: "gear" },
-  { label: "Sports", href: "/#academics", icon: "trophy" },
+  { label: "Coaching", href: "/info/coaching", icon: "chart" },
+  { label: "Hostel", href: "/info/hostel", icon: "bed" },
+  { label: "Skill Development", href: "/info/learning", icon: "gear" },
+  { label: "Sports", href: "/info/activities", icon: "trophy" },
 ] as const;
 
 const deskNav: { label: string; href: string; links?: { label: string; href: string }[] }[] = [
   { label: "Home", href: "/#home" },
   {
     label: "About Us",
-    href: "/#about",
+    href: "/info/legacy",
     links: [
-      { label: "Our Legacy", href: "/#about" },
-      { label: "Vision & Mission", href: "/#about" },
-      { label: "Core Values", href: "/#about" },
-      { label: "Management", href: "/#leadership" },
-      { label: "Leadership Team", href: "/#leadership" },
-      { label: "Achievements", href: "/#news" },
+      { label: "Our Legacy", href: "/info/legacy" },
+      { label: "Vision & Mission", href: "/info/vision" },
+      { label: "Core Values", href: "/info/values" },
+      { label: "Management", href: "/info/management" },
+      { label: "Leadership Team", href: "/leadership" },
+      { label: "Achievements", href: "/info/achievements" },
     ],
   },
   {
     label: "Our Institutions",
-    href: "/#schools",
+    href: "/schools",
     links: [
       { label: "CBSE Schools", href: "/schools/cbse-mainpuri" },
       { label: "ICSE Schools", href: "/schools/icse-mainpuri" },
       { label: "State Board Schools", href: "/schools/adarsh-rashtriya-aavasiya-vidyalay" },
-      { label: "Coaching & Competitive Programs", href: "/#academics" },
-      { label: "Hostel & Boarding", href: "/schools/icse-mainpuri" },
-      { label: "All Campuses", href: "/#schools" },
+      { label: "Coaching & Competitive Programs", href: "/info/coaching" },
+      { label: "Hostel & Boarding", href: "/info/hostel" },
+      { label: "All Campuses", href: "/schools" },
     ],
   },
   {
     label: "Academics",
-    href: "/#academics",
+    href: "/info/programs",
     links: [
-      { label: "Curriculum & Pedagogy", href: "/#academics" },
-      { label: "Academic Programs", href: "/#academics" },
-      { label: "Subject Offerings", href: "/#academics" },
-      { label: "Examination & Assessment", href: "/#academics" },
-      { label: "Academic Calendar", href: "/#academics" },
-      { label: "Learning Resources (LMS)", href: "/#academics" },
+      { label: "Curriculum & Pedagogy", href: "/info/curriculum" },
+      { label: "Academic Programs", href: "/info/programs" },
+      { label: "Subject Offerings", href: "/info/subjects" },
+      { label: "Examination & Assessment", href: "/info/assessment" },
+      { label: "School Toppers", href: "/info/achievements" },
+      { label: "Academic Calendar", href: "/info/calendar" },
+      { label: "Learning Resources (LMS)", href: "/info/learning" },
     ],
   },
   {
     label: "Admissions",
-    href: "/#admissions",
+    href: "/info/admissions",
     links: [
-      { label: "Admission Process", href: "/#admissions" },
-      { label: "Eligibility Criteria", href: "/#admissions" },
-      { label: "Fee Structure", href: "/#admissions" },
-      { label: "Required Documents", href: "/#admissions" },
-      { label: "Important Dates", href: "/#admissions" },
+      { label: "Admission Process", href: "/info/admissions" },
+      { label: "Eligibility Criteria", href: "/info/eligibility" },
+      { label: "Fee Structure", href: "/info/fees" },
+      { label: "Required Documents", href: "/info/documents" },
+      { label: "Important Dates", href: "/info/dates" },
       { label: "Enquiry / Apply Now", href: "/contact" },
     ],
   },
   {
     label: "Campus Life",
-    href: "/#schools",
+    href: "/info/facilities",
     links: [
-      { label: "Infrastructure & Facilities", href: "/#schools" },
-      { label: "Hostel Life", href: "/schools/icse-mainpuri" },
-      { label: "Co-Curricular Activities", href: "/#academics" },
-      { label: "Clubs & Societies", href: "/#academics" },
-      { label: "Health, Safety & Wellness", href: "/#schools" },
-      { label: "Student Life at Saujiyans", href: "/#schools" },
+      { label: "Infrastructure & Facilities", href: "/info/facilities" },
+      { label: "Hostel Life", href: "/info/hostel" },
+      { label: "Co-Curricular Activities", href: "/info/activities" },
+      { label: "Clubs & Societies", href: "/info/activities" },
+      { label: "Health, Safety & Wellness", href: "/info/wellness" },
+      { label: "Student Life at Saujiyans", href: "/info/student-life" },
     ],
   },
   {
     label: "News & Events",
-    href: "/#news",
+    href: "/insights",
     links: [
       { label: "Latest News", href: "/insights" },
-      { label: "Upcoming Events", href: "/#news" },
-      { label: "School Activities", href: "/#news" },
-      { label: "Awards & Recognition", href: "/#news" },
-      { label: "Media Gallery", href: "/#news" },
-      { label: "Circulars & Notices", href: "/insights" },
+      { label: "Upcoming Events", href: "/info/events" },
+      { label: "School Activities", href: "/info/activities" },
+      { label: "Awards & Recognition", href: "/info/achievements" },
+      { label: "Media Gallery", href: "/info/gallery" },
+      { label: "Circulars & Notices", href: "/info/circulars" },
     ],
   },
   {
@@ -106,13 +110,13 @@ const deskNav: { label: string; href: string; links?: { label: string; href: str
   },
   {
     label: "Contact",
-    href: "/#contact",
+    href: "/contact",
     links: [
-      { label: "Get in Touch", href: "/#contact" },
-      { label: "Campus Locations", href: "/#schools" },
+      { label: "Get in Touch", href: "/contact" },
+      { label: "Campus Locations", href: "/schools" },
       { label: "Enquiry Form", href: "/contact" },
-      { label: "Feedback / Grievance", href: "/contact" },
-      { label: "Map & Directions", href: "/#contact" },
+      { label: "Feedback / Grievance", href: "/info/feedback" },
+      { label: "Map & Directions", href: "/info/map" },
     ],
   },
 ];
@@ -313,12 +317,31 @@ const bannerStats = [
 ];
 
 function Masthead() {
+  const [shot, setShot] = useState(0);
+
+  useEffect(() => {
+    const timer = window.setInterval(() => {
+      setShot((current) => (current + 1) % headerBuildings.length);
+    }, 4500);
+    return () => window.clearInterval(timer);
+  }, []);
+
   return (
     <div className="relative h-[158px] overflow-hidden bg-gradient-to-r from-[#2A041F] via-[#55143F] to-[#2A041F]">
       <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_46%_50%,rgba(140,45,95,0.34),transparent_60%)]" />
       <div className="pointer-events-none absolute inset-y-0 right-0 w-[320px]">
         <div className="absolute inset-0" style={{ clipPath: "path('M90 0 C 46 46 28 103 64 158 L 320 158 L 320 0 Z')" }}>
-          <Image src={campusPhoto} alt="" fill priority sizes="320px" className="object-cover object-[62%_42%]" />
+          {headerBuildings.map((building, index) => (
+            <Image
+              key={building.src}
+              src={building.src}
+              alt={index === shot ? building.alt : ""}
+              fill
+              priority={index === 0}
+              sizes="320px"
+              className={`object-cover object-center transition-opacity duration-700 ${index === shot ? "opacity-100" : "opacity-0"}`}
+            />
+          ))}
           <div className="absolute inset-y-0 left-0 w-[30%] bg-gradient-to-r from-[#2A041F] to-transparent" />
         </div>
         <svg viewBox="0 0 320 158" preserveAspectRatio="none" className="absolute inset-0 h-full w-full" aria-hidden="true">
@@ -337,22 +360,8 @@ function Masthead() {
         <path d="M0 40C190 40 330 34 450 20C540 8 600 2 640 0L640 46L0 46Z" fill="url(#base-arc)" />
       </svg>
       <div className="relative z-10 flex h-full items-center justify-center pr-[300px]">
-        <Link href="/" className="relative shrink-0">
-          <svg viewBox="0 0 240 220" className="pointer-events-none absolute -left-8 -top-1 h-[172px] w-[188px]" aria-hidden="true">
-            <defs>
-              <linearGradient id="seal-arc" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0%" stopColor="#F8E7B0" />
-                <stop offset="45%" stopColor="#E5BD65" />
-                <stop offset="100%" stopColor="#8C6418" />
-              </linearGradient>
-              <mask id="seal-mask">
-                <rect width="240" height="220" fill="white" />
-                <circle cx="130" cy="98" r="96" fill="black" />
-              </mask>
-            </defs>
-            <path d="M130 -18A116 116 0 0 0 14 98" fill="none" stroke="url(#seal-arc)" strokeWidth="46" strokeLinecap="round" mask="url(#seal-mask)" />
-          </svg>
-          <Logo decorative className="relative h-[138px] w-[138px] rounded-full object-cover ring-[3px] ring-[#E5BD65]" />
+        <Link href="/" className="shrink-0">
+          <Logo decorative className="h-[138px] w-[138px] rounded-full object-cover" />
         </Link>
         <svg viewBox="0 0 8 160" className="mx-2.5 h-[118px] w-[8px] shrink-0" aria-hidden="true">
           <defs>
@@ -402,7 +411,7 @@ function Masthead() {
 
 function itemClass(active: boolean) {
   return `inline-flex items-center gap-1.5 whitespace-nowrap px-1.5 py-1.5 font-condensed text-[13px] font-bold uppercase tracking-[0.02em] text-white xl:px-2 xl:text-[14px] 2xl:text-[15px] ${
-    active ? "rounded-xl bg-gradient-to-b from-[#F3D78C] to-[#C4963A] px-3 text-[#30002F]" : ""
+    active ? "rounded-xl bg-[#D4AF37] px-3 text-[#30002F]" : ""
   }`;
 }
 
@@ -462,11 +471,13 @@ export function Header() {
   const barRef = useRef<HTMLDivElement>(null);
   const [open, setOpen] = useState(false);
   const [openSection, setOpenSection] = useState<string | null>(null);
+  const [deskOpen, setDeskOpen] = useState<string | null>(null);
   const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
     setOpen(false);
     setOpenSection(null);
+    setDeskOpen(null);
   }, [pathname]);
 
   useEffect(() => {
@@ -518,23 +529,23 @@ export function Header() {
         Skip to content
       </a>
 
-      <div data-mobile-bar className={`relative z-10 flex items-center bg-[#30002F] px-3 lg:hidden ${scrolled ? "h-16 gap-2.5" : "h-[100px] gap-3"}`}>
-        <Link href="/" className="flex min-w-0 flex-1 items-center gap-3">
-          <Logo decorative className={`shrink-0 rounded-full object-cover ring-2 ring-[#E5BD65] ${scrolled ? "h-11 w-11" : "h-[76px] w-[76px]"}`} />
-          <span className="flex min-w-0 flex-col items-center text-center text-[#E5BD65]">
-            <span className={`block truncate font-display font-bold leading-none tracking-[0.04em] ${scrolled ? "text-lg text-[#E5BD65]" : "bg-gradient-to-b from-[#FFF8DC] via-[#F0D48A] to-[#A97828] bg-clip-text text-[1.7rem] text-transparent"}`}>
+      <div data-mobile-bar className={`relative z-10 flex items-center bg-[#30002F] px-2 lg:hidden ${scrolled ? "h-20 gap-1.5" : "h-[100px] gap-2"}`}>
+        <Link href="/" className="flex min-w-0 flex-1 items-center gap-1.5">
+          <Logo decorative className={`shrink-0 rounded-full object-cover ${scrolled ? "h-14 w-14" : "h-[78px] w-[78px]"}`} />
+          <span className="flex min-w-0 flex-1 flex-col justify-center text-center text-[#E5BD65]">
+            <span className={`block whitespace-nowrap bg-gradient-to-b from-[#FFF8DC] via-[#F0D48A] to-[#A97828] bg-clip-text text-center font-display font-bold leading-none tracking-[0.02em] text-transparent ${scrolled ? "text-[length:min(1.9rem,calc((100vw-7.6rem)/6.2))]" : "text-[length:min(2.7rem,calc((100vw-8.7rem)/6.05))]"}`}>
               SAUJIYANS
             </span>
-            <span className={`flex w-full items-center justify-center gap-2 font-semibold uppercase text-[#E5BD65] ${scrolled ? "mt-1 text-[10px] tracking-[0.12em]" : "mt-1.5 text-[11px] tracking-[0.14em]"}`}>
-              <span className={`h-px shrink-0 bg-[#E5BD65] ${scrolled ? "hidden" : "w-4"}`} aria-hidden="true" />
-              <span className="truncate">Group of Institutions</span>
-              <span className={`h-px shrink-0 bg-[#E5BD65] ${scrolled ? "hidden" : "w-4"}`} aria-hidden="true" />
+            <span className={`flex w-full items-center justify-center gap-1.5 font-semibold uppercase leading-none text-[#E5BD65] ${scrolled ? "mt-1 text-[length:min(0.82rem,calc((100vw-7.6rem)/17))] tracking-[0.04em]" : "mt-1.5 text-[length:min(0.98rem,calc((100vw-8.7rem)/15.5))] tracking-[0.05em]"}`}>
+              <span className="h-px min-w-2 flex-1 bg-[#E5BD65]" aria-hidden="true" />
+              <span className="shrink-0 whitespace-nowrap">Group of Institutions</span>
+              <span className="h-px min-w-2 flex-1 bg-[#E5BD65]" aria-hidden="true" />
             </span>
           </span>
         </Link>
         <button
           type="button"
-          className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-gradient-to-b from-[#F3D78C] to-[#C4963A] text-[#30002F]"
+          className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-[#D4AF37] text-[#30002F]"
           aria-expanded={open}
           aria-controls="mobile-menu"
           onClick={() => setOpen((value) => !value)}
@@ -559,69 +570,78 @@ export function Header() {
       </div>
       <div ref={barRef}>
       <div className="hidden lg:block">
-        <div className="group/nav relative">
         <div className="flex h-[68px] items-center bg-[#FFF5E3] px-3">
-          <nav aria-label="Header menu" className="flex h-[58px] w-full items-center justify-evenly rounded-[20px] border border-[#E5BD65] bg-[#30002F] px-2 shadow-[0_6px_14px_rgba(48,0,47,0.22)]">
+          <nav aria-label="Header menu" className="flex h-[58px] w-full items-center justify-evenly rounded-[20px] border border-[#D4AF37] bg-[#30002F] px-2 shadow-[0_6px_14px_rgba(48,0,47,0.22)]">
             {deskNav.map((item, index) => {
               const active = isActive(pathname, item.href);
               const caret = Boolean(item.links);
+              const alignEnd = index >= deskNav.length - 2;
+              const shown = deskOpen === item.label;
               return (
-                <div key={item.label} className="flex shrink-0 items-center">
-                  {index > 0 ? <span className="mr-1.5 h-4 w-px shrink-0 bg-[#E5BD65]/80 xl:mr-3 xl:h-5" aria-hidden="true" /> : null}
-                  <MenuLink href={item.href} current={active} className={itemClass(active)}>
+                <div
+                  key={item.label}
+                  className="relative flex shrink-0 items-center"
+                  onMouseEnter={() => setDeskOpen(item.links ? item.label : null)}
+                  onMouseLeave={() => setDeskOpen(null)}
+                >
+                  {index > 0 ? <span className="mr-1.5 h-4 w-px shrink-0 bg-[#D4AF37] xl:mr-3 xl:h-5" aria-hidden="true" /> : null}
+                  <MenuLink href={item.href} current={active} onClick={() => setDeskOpen(null)} className={itemClass(active)}>
                     <NavIcon name={item.label} />
                     {item.label}
                     {caret ? (
-                      <svg viewBox="0 0 12 12" className="h-2.5 w-2.5 text-[#E5BD65]" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.6">
+                      <svg viewBox="0 0 12 12" className={`h-2.5 w-2.5 transition-transform ${active ? "text-[#30002F]" : "text-[#D4AF37]"} ${shown ? "rotate-180" : ""}`} aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.6">
                         <path d="M2 4.5 6 8l4-3.5" strokeLinecap="round" />
                       </svg>
                     ) : null}
                   </MenuLink>
+                  {item.links ? (
+                    <div className={`absolute top-full z-50 w-80 pt-3 transition duration-150 ${alignEnd ? "right-0" : "left-1/2 -translate-x-1/2"} ${shown ? "visible opacity-100" : "invisible pointer-events-none opacity-0"}`}>
+                      <div className="overflow-hidden rounded-2xl border border-[#E8D7A8] bg-white shadow-[0_20px_44px_rgba(48,0,47,0.18)]">
+                        <div className="h-1 bg-[#D4AF37]" />
+                        <p className="px-4 pb-1 pt-3 font-condensed text-xs font-bold uppercase tracking-[0.14em] text-[#A97828]">
+                          {item.label}
+                        </p>
+                        <ul className="space-y-1 p-2">
+                          {item.links.map((link) => {
+                            const current = pathname === link.href.split("#")[0];
+                            return (
+                              <li key={link.label}>
+                                <MenuLink
+                                  href={link.href}
+                                  current={current}
+                                  onClick={() => setDeskOpen(null)}
+                                  className={`flex items-center gap-3 rounded-xl px-3 py-2.5 text-[15px] font-semibold leading-5 transition ${
+                                    current ? "bg-[#30002F] text-[#F8E3A4]" : "text-[#2A1224] hover:bg-[#30002F] hover:text-white"
+                                  }`}
+                                >
+                                  <span aria-hidden="true" className={`h-1.5 w-1.5 shrink-0 rounded-full ${current ? "bg-[#D4AF37]" : "bg-[#A97828]"}`} />
+                                  {link.label}
+                                </MenuLink>
+                              </li>
+                            );
+                          })}
+                        </ul>
+                      </div>
+                    </div>
+                  ) : null}
                 </div>
               );
             })}
           </nav>
-        </div>
-        <div className="invisible absolute inset-x-3 top-full z-40 opacity-0 transition group-hover/nav:visible group-hover/nav:opacity-100 group-focus-within/nav:visible group-focus-within/nav:opacity-100">
-          <div className="overflow-hidden rounded-b-[18px] border border-t-0 border-[#E5BD65] bg-[#F6F0E4] shadow-[0_14px_28px_rgba(48,0,47,0.14)]">
-            <div className="grid grid-cols-8">
-              {deskNav.filter((item) => item.links).map((column, index) => (
-                <div key={column.label} className={`px-1.5 py-3.5 ${index > 0 ? "border-l border-[#E5BD65]" : ""}`}>
-                  <p className="flex items-center gap-1.5 whitespace-nowrap font-condensed text-[12px] font-bold uppercase tracking-[0.02em] text-[#30002F] xl:text-[13px] 2xl:text-[14px]">
-                    <NavIcon name={column.label} />
-                    {column.label}
-                  </p>
-                  <ul className="mt-2.5 space-y-1.5">
-                    {column.links?.map((link) => (
-                      <li key={link.label}>
-                        <MenuLink href={link.href} className="flex items-start gap-1 text-[11px] font-semibold leading-tight tracking-tight text-[#2A1224] hover:text-[#30002F] 2xl:whitespace-nowrap 2xl:text-[10.5px] 2xl:leading-none">
-                          <span aria-hidden="true" className="mt-0.5 text-[10px] text-[#C4963A]">
-                            ▸
-                          </span>
-                          {link.label}
-                        </MenuLink>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
         </div>
       </div>
       </div>
       </div>
 
       {open ? (
-        <div id="mobile-menu" className={`fixed inset-x-0 bottom-0 z-[70] overflow-y-auto bg-[#2A041F] px-4 py-4 lg:hidden ${scrolled ? "top-16" : "top-[100px]"}`}>
-          <nav aria-label="Header menu" className="flex flex-col gap-1">
+        <div id="mobile-menu" className={`fixed inset-x-0 bottom-0 z-[70] overflow-y-auto bg-[#1A0614] px-3 py-3 lg:hidden ${scrolled ? "top-20" : "top-[100px]"}`}>
+          <nav aria-label="Header menu" className="flex flex-col gap-2">
             {deskNav.map((item) =>
               item.links ? (
-                <div key={item.label} className="border-b border-[#E5BD65]/25">
+                <div key={item.label} className="overflow-hidden rounded-2xl border border-[#D4AF37]/45 bg-white/5">
                   <button
                     type="button"
-                    className="flex w-full items-center justify-between px-2 py-3.5 text-left text-base font-semibold text-white"
+                    className="flex w-full items-center justify-between gap-3 px-3 py-3.5 text-left text-base font-semibold text-white"
                     aria-expanded={openSection === item.label}
                     onClick={() => setOpenSection((value) => (value === item.label ? null : item.label))}
                   >
@@ -629,15 +649,32 @@ export function Header() {
                       <NavIcon name={item.label} />
                       {item.label}
                     </span>
-                    <span aria-hidden="true" className="text-[#E5BD65]">{openSection === item.label ? "−" : "+"}</span>
+                    <svg viewBox="0 0 12 12" className={`h-3.5 w-3.5 shrink-0 text-[#D4AF37] transition-transform ${openSection === item.label ? "rotate-180" : ""}`} aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.6">
+                      <path d="M2 4.5 6 8l4-3.5" strokeLinecap="round" />
+                    </svg>
                   </button>
                   {openSection === item.label ? (
-                    <div className="mb-3 flex flex-col gap-1 pl-8">
-                      {item.links.map((child) => (
-                        <MenuLink key={child.label} href={child.href} onClick={() => setOpen(false)} className="rounded-lg px-3 py-2 text-sm text-[#F6E7C1]">
-                          {child.label}
-                        </MenuLink>
-                      ))}
+                    <div className="space-y-1 px-2 pb-2">
+                      {item.links.map((child) => {
+                        const current = pathname === child.href.split("#")[0];
+                        return (
+                          <MenuLink
+                            key={child.label}
+                            href={child.href}
+                            current={current}
+                            onClick={() => {
+                              setOpen(false);
+                              setOpenSection(null);
+                            }}
+                            className={`flex items-center gap-3 rounded-xl px-3 py-3 text-base font-medium leading-6 ${
+                              current ? "bg-[#D4AF37] text-[#30002F]" : "bg-white/10 text-[#F8E7C8]"
+                            }`}
+                          >
+                            <span aria-hidden="true" className={`h-1.5 w-1.5 shrink-0 rounded-full ${current ? "bg-[#30002F]" : "bg-[#D4AF37]"}`} />
+                            {child.label}
+                          </MenuLink>
+                        );
+                      })}
                     </div>
                   ) : null}
                 </div>
@@ -645,9 +682,12 @@ export function Header() {
                 <MenuLink
                   key={item.label}
                   href={item.href}
-                  onClick={() => setOpen(false)}
-                  className={`inline-flex items-center gap-2 rounded-full px-4 py-3 text-base font-semibold ${
-                    isActive(pathname, item.href) ? "bg-gradient-to-b from-[#F3D78C] to-[#C4963A] text-[#30002F]" : "text-white"
+                  onClick={() => {
+                    setOpen(false);
+                    setOpenSection(null);
+                  }}
+                  className={`inline-flex items-center gap-2 rounded-2xl px-4 py-3.5 text-base font-semibold ${
+                    isActive(pathname, item.href) ? "bg-[#D4AF37] text-[#30002F]" : "border border-[#D4AF37]/45 text-white"
                   }`}
                 >
                   <NavIcon name={item.label} />

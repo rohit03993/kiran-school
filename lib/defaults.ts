@@ -5,7 +5,6 @@ import {
   insights,
   jobs,
   leaders,
-  photo,
   programmes,
   schools,
   stats,
@@ -65,11 +64,11 @@ export const defaultSite = {
   },
   team: {
     title: "Who guides the teaching",
-    body: "Dr. Ashok Kumar is Chairman. Dr. Kiran Saujiya is Vice President. Mr. Vidyanshu Saujiya is Managing Director. They watch over academics, discipline, and the daily life of the school. The photographs are of classrooms, not portraits.",
-    photo1: photo("photo-1577896851231-70ef18881754"),
-    alt1: "A teacher with a class",
-    photo2: photo("photo-1509062522246-3755977927d7"),
-    alt2: "A teacher beside a classroom display",
+    body: "The Director, the Managing Director, and the Vice Chairperson sit above. The principals of the four schools move in the row below.",
+    photo1: "/gallery/computer-lab.jpg",
+    alt1: "Students working in the computer lab",
+    photo2: "/gallery/biology-lab.jpg",
+    alt2: "Students in the biology laboratory",
   },
   join: {
     title: "Admissions for 2026–27",
@@ -86,7 +85,7 @@ export const defaultSite = {
   leaders: {
     kicker: "Leadership",
     title: "Who guides the teaching",
-    text: "The Chairman, the Vice President, and the Managing Director look after academics and the conduct of the school.",
+    text: "The Director, the Managing Director, and the Vice Chairperson look after the group. The four principals are listed below them.",
     items: leaders,
   },
   jobs: {
