@@ -71,7 +71,7 @@ function FieldControl({
         >
           {field.options.map((option) => (
             <option key={option} value={option}>
-              {names[option] || option}
+              {field.optionLabels?.[option] || names[option] || option}
             </option>
           ))}
         </select>

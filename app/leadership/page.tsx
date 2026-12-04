@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { GuideCard } from "@/components/HomeSections";
 import { PageHero } from "@/components/PageHero";
 import { Container } from "@/components/ui";
-import { directors, principals } from "@/lib/data";
 import { getSite } from "@/lib/site";
 
 export const metadata: Metadata = { title: "Leadership" };
@@ -15,14 +14,14 @@ export default async function LeadershipPage() {
       <section className="bg-white py-16">
         <Container>
           <div className="flex flex-wrap justify-center gap-4">
-            {directors.map((person) => (
-              <GuideCard key={person.role} person={person} />
+            {site.leaders.directors.map((person) => (
+              <GuideCard key={`${person.role}-${person.name}`} person={person} />
             ))}
           </div>
           <h2 className="mt-12 text-center text-2xl font-bold tracking-tight text-[#30002F]">Principals of the four schools</h2>
           <div className="mt-6 flex justify-center gap-4 overflow-x-auto pb-4 [scrollbar-width:thin]">
-            {principals.map((person) => (
-              <GuideCard key={person.place} person={person} />
+            {site.leaders.principals.map((person) => (
+              <GuideCard key={`${person.name}-${person.place}`} person={person} />
             ))}
           </div>
         </Container>

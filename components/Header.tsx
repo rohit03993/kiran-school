@@ -4,122 +4,9 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState, type ReactNode } from "react";
+import type { BannerFigure, HeaderPhoto, MenuItem, SiteMenu, TopLink } from "@/lib/site-menu";
+import { defaultMenu } from "@/lib/site-menu";
 import { Logo } from "./ui";
-
-const headerBuildings = [
-  { src: "/gallery/campus-building.jpg", alt: "Dr. Kiran Saujiya CBSE school building in Mainpuri" },
-  { src: "/header/building-2.jpg", alt: "ICSE Dr. Kiran Saujiya School building" },
-  { src: "/gallery/biology-lab.jpg", alt: "Students in the biology laboratory" },
-];
-
-const offers = [
-  { label: "CBSE", href: "/schools/cbse-mainpuri", icon: "cap" },
-  { label: "ICSE", href: "/schools/icse-mainpuri", icon: "book" },
-  { label: "State Board", href: "/schools/adarsh-rashtriya-aavasiya-vidyalay", icon: "columns" },
-  { label: "Coaching", href: "/info/coaching", icon: "chart" },
-  { label: "Hostel", href: "/info/hostel", icon: "bed" },
-  { label: "Skill Development", href: "/info/learning", icon: "gear" },
-  { label: "Sports", href: "/info/activities", icon: "trophy" },
-] as const;
-
-const deskNav: { label: string; href: string; links?: { label: string; href: string }[] }[] = [
-  { label: "Home", href: "/#home" },
-  {
-    label: "About Us",
-    href: "/info/legacy",
-    links: [
-      { label: "Our Legacy", href: "/info/legacy" },
-      { label: "Vision & Mission", href: "/info/vision" },
-      { label: "Core Values", href: "/info/values" },
-      { label: "Management", href: "/info/management" },
-      { label: "Leadership Team", href: "/leadership" },
-      { label: "Achievements", href: "/info/achievements" },
-    ],
-  },
-  {
-    label: "Our Institutions",
-    href: "/schools",
-    links: [
-      { label: "CBSE Schools", href: "/schools/cbse-mainpuri" },
-      { label: "ICSE Schools", href: "/schools/icse-mainpuri" },
-      { label: "State Board Schools", href: "/schools/adarsh-rashtriya-aavasiya-vidyalay" },
-      { label: "Coaching & Competitive Programs", href: "/info/coaching" },
-      { label: "Hostel & Boarding", href: "/info/hostel" },
-      { label: "All Campuses", href: "/schools" },
-    ],
-  },
-  {
-    label: "Academics",
-    href: "/info/programs",
-    links: [
-      { label: "Curriculum & Pedagogy", href: "/info/curriculum" },
-      { label: "Academic Programs", href: "/info/programs" },
-      { label: "Subject Offerings", href: "/info/subjects" },
-      { label: "Examination & Assessment", href: "/info/assessment" },
-      { label: "School Toppers", href: "/info/achievements" },
-      { label: "Academic Calendar", href: "/info/calendar" },
-      { label: "Learning Resources (LMS)", href: "/info/learning" },
-    ],
-  },
-  {
-    label: "Admissions",
-    href: "/info/admissions",
-    links: [
-      { label: "Admission Process", href: "/info/admissions" },
-      { label: "Eligibility Criteria", href: "/info/eligibility" },
-      { label: "Fee Structure", href: "/info/fees" },
-      { label: "Required Documents", href: "/info/documents" },
-      { label: "Important Dates", href: "/info/dates" },
-      { label: "Enquiry / Apply Now", href: "/contact" },
-    ],
-  },
-  {
-    label: "Campus Life",
-    href: "/info/facilities",
-    links: [
-      { label: "Infrastructure & Facilities", href: "/info/facilities" },
-      { label: "Hostel Life", href: "/info/hostel" },
-      { label: "Co-Curricular Activities", href: "/info/activities" },
-      { label: "Clubs & Societies", href: "/info/activities" },
-      { label: "Health, Safety & Wellness", href: "/info/wellness" },
-      { label: "Student Life at Saujiyans", href: "/info/student-life" },
-    ],
-  },
-  {
-    label: "News & Events",
-    href: "/insights",
-    links: [
-      { label: "Latest News", href: "/insights" },
-      { label: "Upcoming Events", href: "/info/events" },
-      { label: "School Activities", href: "/info/activities" },
-      { label: "Awards & Recognition", href: "/info/achievements" },
-      { label: "Media Gallery", href: "/info/gallery" },
-      { label: "Circulars & Notices", href: "/info/circulars" },
-    ],
-  },
-  {
-    label: "Careers",
-    href: "/careers",
-    links: [
-      { label: "Current Openings", href: "/careers" },
-      { label: "Why Work With Us", href: "/careers" },
-      { label: "Apply Online", href: "/careers" },
-      { label: "Faculty Development", href: "/careers" },
-      { label: "Life at Saujiyans", href: "/careers" },
-    ],
-  },
-  {
-    label: "Contact",
-    href: "/contact",
-    links: [
-      { label: "Get in Touch", href: "/contact" },
-      { label: "Campus Locations", href: "/schools" },
-      { label: "Enquiry Form", href: "/contact" },
-      { label: "Feedback / Grievance", href: "/info/feedback" },
-      { label: "Map & Directions", href: "/info/map" },
-    ],
-  },
-];
 
 function NavIcon({ name }: { name: string }) {
   const common = { viewBox: "0 0 24 24", className: "h-4 w-4 shrink-0", fill: "none", stroke: "currentColor", strokeWidth: 1.8, "aria-hidden": true } as const;
@@ -194,7 +81,7 @@ function NavIcon({ name }: { name: string }) {
   );
 }
 
-function OfferIcon({ name }: { name: (typeof offers)[number]["icon"] }) {
+function OfferIcon({ name }: { name: string }) {
   const common = { viewBox: "0 0 24 24", className: "h-3.5 w-3.5 shrink-0 lg:h-[18px] lg:w-[18px]", fill: "none", stroke: "currentColor", strokeWidth: 1.7, "aria-hidden": true } as const;
   if (name === "cap") {
     return (
@@ -250,11 +137,11 @@ function OfferIcon({ name }: { name: (typeof offers)[number]["icon"] }) {
   );
 }
 
-function OfferStrip({ onNavigate }: { onNavigate?: () => void }) {
+function OfferStrip({ items, onNavigate }: { items: TopLink[]; onNavigate?: () => void }) {
   return (
     <div className="relative bg-[#FFF5E3]">
       <div className="flex h-9 snap-x items-center gap-1.5 overflow-x-auto px-3 [scrollbar-width:none] lg:h-[46px] lg:snap-none lg:items-stretch lg:gap-0 lg:overflow-visible lg:px-0 [&::-webkit-scrollbar]:hidden">
-        {offers.map((item, index) => (
+        {items.map((item, index) => (
           <MenuLink
             key={item.label}
             href={item.href}
@@ -309,29 +196,24 @@ function StatIcon({ kind }: { kind: "cal" | "legacy" | "students" | "educators" 
   );
 }
 
-const bannerStats = [
-  { kind: "cal" as const, value: "1995", label: "Since" },
-  { kind: "legacy" as const, value: "30+", label: "Years of Legacy" },
-  { kind: "students" as const, value: "10K+", label: "Students" },
-  { kind: "educators" as const, value: "500+", label: "Educators" },
-];
+const figureKinds = ["cal", "legacy", "students", "educators"] as const;
 
-function Masthead() {
+function Masthead({ photos, figures }: { photos: HeaderPhoto[]; figures: BannerFigure[] }) {
   const [shot, setShot] = useState(0);
 
   useEffect(() => {
     const timer = window.setInterval(() => {
-      setShot((current) => (current + 1) % headerBuildings.length);
+      setShot((current) => (current + 1) % Math.max(photos.length, 1));
     }, 4500);
     return () => window.clearInterval(timer);
-  }, []);
+  }, [photos.length]);
 
   return (
     <div className="relative h-[158px] overflow-hidden bg-gradient-to-r from-[#2A041F] via-[#55143F] to-[#2A041F]">
       <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_46%_50%,rgba(140,45,95,0.34),transparent_60%)]" />
       <div className="pointer-events-none absolute inset-y-0 right-0 w-[320px]">
         <div className="absolute inset-0" style={{ clipPath: "path('M90 0 C 46 46 28 103 64 158 L 320 158 L 320 0 Z')" }}>
-          {headerBuildings.map((building, index) => (
+          {photos.map((building, index) => (
             <Image
               key={building.src}
               src={building.src}
@@ -393,9 +275,9 @@ function Masthead() {
             </span>
           </Link>
           <div className="flex shrink-0 items-center rounded-2xl border border-[#E5BD65] bg-[#1A0616]/45 px-2 py-1.5 text-[#E5BD65] xl:px-3 xl:py-2">
-            {bannerStats.map((stat) => (
-              <div key={stat.value} className="flex w-[56px] flex-col items-center text-center xl:w-[72px] 2xl:w-[80px]">
-                <StatIcon kind={stat.kind} />
+            {figures.map((stat, index) => (
+              <div key={`${stat.value}-${index}`} className="flex w-[56px] flex-col items-center text-center xl:w-[72px] 2xl:w-[80px]">
+                <StatIcon kind={stat.kind && figureKinds.includes(stat.kind) ? stat.kind : figureKinds[index % figureKinds.length]} />
                 <span className="mt-1 font-display text-[14px] font-bold leading-none xl:text-[18px] 2xl:text-[20px]">{stat.value}</span>
                 <span className="mt-1 max-w-[76px] font-condensed text-[10px] font-medium leading-tight text-[#F3DC96] xl:text-[11px]">
                   {stat.label}
@@ -463,7 +345,8 @@ function MenuLink({
   );
 }
 
-export function Header() {
+export function Header({ menu = defaultMenu }: { menu?: SiteMenu }) {
+  const deskNav: MenuItem[] = (menu.items ?? []).filter((item) => item.label?.trim());
   const pathname = usePathname();
   const headerRef = useRef<HTMLElement>(null);
   const frameRef = useRef<HTMLDivElement>(null);
@@ -564,9 +447,9 @@ export function Header() {
       <div ref={frameRef} className="will-change-transform">
       <div ref={brandRef}>
         <div className="hidden lg:block">
-          <Masthead />
+          <Masthead photos={menu.photos ?? []} figures={menu.figures ?? []} />
         </div>
-        <OfferStrip onNavigate={() => setOpen(false)} />
+        <OfferStrip items={menu.top ?? []} onNavigate={() => setOpen(false)} />
       </div>
       <div ref={barRef}>
       <div className="hidden lg:block">
@@ -574,7 +457,7 @@ export function Header() {
           <nav aria-label="Header menu" className="flex h-[58px] w-full items-center justify-evenly rounded-[20px] border border-[#D4AF37] bg-[#30002F] px-2 shadow-[0_6px_14px_rgba(48,0,47,0.22)]">
             {deskNav.map((item, index) => {
               const active = isActive(pathname, item.href);
-              const caret = Boolean(item.links);
+              const caret = Boolean(item.links?.length);
               const alignEnd = index >= deskNav.length - 2;
               const shown = deskOpen === item.label;
               return (
@@ -594,7 +477,7 @@ export function Header() {
                       </svg>
                     ) : null}
                   </MenuLink>
-                  {item.links ? (
+                  {item.links && item.links.length > 0 ? (
                     <div className={`absolute top-full z-50 w-80 pt-3 transition duration-150 ${alignEnd ? "right-0" : "left-1/2 -translate-x-1/2"} ${shown ? "visible opacity-100" : "invisible pointer-events-none opacity-0"}`}>
                       <div className="overflow-hidden rounded-2xl border border-[#E8D7A8] bg-white shadow-[0_20px_44px_rgba(48,0,47,0.18)]">
                         <div className="h-1 bg-[#D4AF37]" />
@@ -637,7 +520,7 @@ export function Header() {
         <div id="mobile-menu" className={`fixed inset-x-0 bottom-0 z-[70] overflow-y-auto bg-[#1A0614] px-3 py-3 lg:hidden ${scrolled ? "top-20" : "top-[100px]"}`}>
           <nav aria-label="Header menu" className="flex flex-col gap-2">
             {deskNav.map((item) =>
-              item.links ? (
+              item.links && item.links.length > 0 ? (
                 <div key={item.label} className="overflow-hidden rounded-2xl border border-[#D4AF37]/45 bg-white/5">
                   <button
                     type="button"

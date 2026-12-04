@@ -17,6 +17,8 @@ const schools = [
   { label: "CBSE, Agra", href: "/schools/cbse-agra" },
 ];
 
+type FooterLinkItem = { label: string; href: string };
+
 function FooterLink({ href, children }: { href: string; children: string }) {
   const className = "text-[15px] leading-7 text-white/88 hover:text-[#E5BD65]";
   if (href.includes("#")) {
@@ -55,7 +57,15 @@ function phones(value: string) {
     .filter(Boolean);
 }
 
-export function Footer({ brand = defaultBrand }: { brand?: typeof defaultBrand }) {
+export function Footer({
+  brand = defaultBrand,
+  exploreLinks = explore,
+  schoolLinks = schools,
+}: {
+  brand?: typeof defaultBrand;
+  exploreLinks?: FooterLinkItem[];
+  schoolLinks?: FooterLinkItem[];
+}) {
   const year = new Date().getFullYear();
   const numbers = phones(brand.phone);
 
@@ -98,8 +108,8 @@ export function Footer({ brand = defaultBrand }: { brand?: typeof defaultBrand }
             </div>
           </dl>
         </div>
-        <Column title="Explore" links={explore} />
-        <Column title="Schools" links={schools} />
+        <Column title="Explore" links={exploreLinks} />
+        <Column title="Schools" links={schoolLinks} />
       </div>
 
       <div className="border-t border-white/10">

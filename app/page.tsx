@@ -25,8 +25,14 @@ export default async function HomePage() {
       <Benefits {...site.benefits} />
       <NetworkBand title={site.network.title} text={site.network.text} schools={site.schools.items} />
       <Collaborations title={site.collaborations.title} text={site.collaborations.text} partners={site.collaborations.items} />
-      <Team {...site.team} people={site.leaders.items} />
-      <Toppers />
+      <Team {...site.team} leaders={site.leaders.directors} heads={site.leaders.principals} />
+      <Toppers
+        session={site.toppers.session}
+        place={site.toppers.place}
+        title={site.toppers.title}
+        text={site.toppers.text}
+        groups={site.toppers.groups}
+      />
       <JoinBand {...site.join} emailTo={site.brand.email} />
       <News homeLead={site.insights.homeLead} homeAccent={site.insights.homeAccent} items={site.insights.items} />
     </main>

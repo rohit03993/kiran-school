@@ -2,14 +2,14 @@ export type Field =
   | { type: "text" | "textarea"; name: string; label: string; hint?: string }
   | { type: "image"; name: string; label: string; hint?: string }
   | { type: "lines"; name: string; label: string; hint?: string }
-  | { type: "select"; name: string; label: string; options: string[]; hint?: string }
+  | { type: "select"; name: string; label: string; options: string[]; optionLabels?: Record<string, string>; hint?: string }
   | { type: "list"; name: string; label: string; itemLabel: string; fields: Field[]; hint?: string };
 
 export type AdminSection = {
   key: string;
   label: string;
   hint: string;
-  group: "Home page" | "Other pages";
+  group: "Menu" | "Home page" | "People" | "Other pages";
   view: string;
   fields: Field[];
 };
@@ -78,7 +78,8 @@ export const adminSections: AdminSection[] = [
           { type: "text", name: "label", label: "Words under the figure" },
           { type: "select", name: "tone", label: "Card style", options: ["maroon", "gold", "photo"] },
           { type: "textarea", name: "back", label: "Note shown when the card is tapped" },
-          { type: "image", name: "image", label: "Photo", hint: "Used when the card style is Photo, and as a faint background on a plum card." },
+          { type: "lines", name: "points", label: "List on the back of the card", hint: "One line each, for example CBSE. Leave this empty if the card should only show the note." },
+          { type: "image", name: "image", label: "Photo", hint: "Shown on the card. A plum or gold wash keeps the number easy to read." },
           { type: "text", name: "imageAlt", label: "What is in the photo" },
         ],
       },
@@ -204,7 +205,7 @@ export const adminSections: AdminSection[] = [
     view: "/#leadership",
     fields: [
       { type: "text", name: "title", label: "Heading" },
-      { type: "textarea", name: "body", label: "Sentence", hint: "The names are filled in from Leaders. Write the sentence about what they look after." },
+      { type: "textarea", name: "body", label: "Sentence", hint: "This sentence is kept with the section. The names and photos are edited under People." },
     ],
   },
   {
@@ -215,6 +216,7 @@ export const adminSections: AdminSection[] = [
     view: "/#admissions",
     fields: [
       { type: "text", name: "title", label: "Heading" },
+      { type: "image", name: "image", label: "Background photo" },
       {
         type: "textarea",
         name: "body",
@@ -257,7 +259,7 @@ export const adminSections: AdminSection[] = [
     key: "leaders",
     label: "Leaders",
     hint: "The three names on the home page, and the full notes on the leadership page.",
-    group: "Home page",
+    group: "People",
     view: "/#leadership",
     fields: [
       { type: "text", name: "kicker", label: "Small label on the leadership page" },
@@ -273,6 +275,34 @@ export const adminSections: AdminSection[] = [
           { type: "text", name: "name", label: "Name" },
           { type: "text", name: "role", label: "Role", hint: "For example Chairman." },
           { type: "textarea", name: "note", label: "Note on the leadership page" },
+        ],
+      },
+      {
+        type: "list",
+        name: "directors",
+        label: "Three leaders on the home page",
+        itemLabel: "Leader",
+        hint: "These are the large photo cards. Upload a photo, or leave the photo empty to show initials.",
+        fields: [
+          { type: "text", name: "name", label: "Name" },
+          { type: "text", name: "role", label: "Role", hint: "For example Director." },
+          { type: "text", name: "place", label: "Line under the name" },
+          { type: "image", name: "image", label: "Photograph" },
+          { type: "text", name: "imageAlt", label: "What is in the photograph" },
+        ],
+      },
+      {
+        type: "list",
+        name: "principals",
+        label: "Principals",
+        itemLabel: "Principal",
+        hint: "One card for each school. Leave the photograph empty until the office shares a name and a picture.",
+        fields: [
+          { type: "text", name: "name", label: "School", hint: "For example CBSE, Mainpuri." },
+          { type: "text", name: "role", label: "Role" },
+          { type: "text", name: "place", label: "Line under the name" },
+          { type: "image", name: "image", label: "Photograph" },
+          { type: "text", name: "imageAlt", label: "What is in the photograph" },
         ],
       },
     ],
@@ -316,6 +346,154 @@ export const adminSections: AdminSection[] = [
     ],
   },
 ];
+
+const linkFields: Field[] = [
+  { type: "text", name: "label", label: "Words the visitor sees" },
+  { type: "text", name: "href", label: "Page link", hint: "A page on this site starts with /. An outside page starts with https://." },
+];
+
+adminSections.unshift(
+  {
+    key: "menu",
+    label: "Menu",
+    hint: "The gold row under the logo, the purple menu, its dropdown lists, the header photos, and the footer links.",
+    group: "Menu",
+    view: "/",
+    fields: [
+      {
+        type: "list",
+        name: "top",
+        label: "Short links under the logo",
+        itemLabel: "Link",
+        hint: "CBSE, ICSE, State Board, and the rest of that row.",
+        fields: [
+          ...linkFields,
+          {
+            type: "select",
+            name: "icon",
+            label: "Small picture",
+            options: ["cap", "book", "columns", "chart", "bed", "gear", "trophy"],
+            optionLabels: { cap: "Cap", book: "Book", columns: "Building", chart: "Chart", bed: "Bed", gear: "Gear", trophy: "Cup" },
+          },
+        ],
+      },
+      {
+        type: "list",
+        name: "items",
+        label: "Main menu",
+        itemLabel: "Menu item",
+        hint: "Home, About Us, Our Institutions, and the rest. Open an item to edit the list that drops down.",
+        fields: [
+          ...linkFields,
+          { type: "list", name: "links", label: "Dropdown list", itemLabel: "Line", fields: linkFields },
+        ],
+      },
+      {
+        type: "list",
+        name: "photos",
+        label: "Photos beside the logo",
+        itemLabel: "Photo",
+        hint: "These change on their own in the top bar on a large screen.",
+        fields: [
+          { type: "image", name: "src", label: "Photo" },
+          { type: "text", name: "alt", label: "What is in the photo" },
+        ],
+      },
+      {
+        type: "list",
+        name: "figures",
+        label: "Small figures beside the name",
+        itemLabel: "Figure",
+        hint: "The four small numbers in the top bar, such as 1995.",
+        fields: [
+          { type: "text", name: "value", label: "Number" },
+          { type: "text", name: "label", label: "Words under the number" },
+        ],
+      },
+      { type: "list", name: "footer", label: "Footer links", itemLabel: "Link", fields: linkFields },
+      { type: "list", name: "footerSchools", label: "Footer school links", itemLabel: "School", fields: linkFields },
+    ],
+  },
+);
+
+adminSections.push(
+  {
+    key: "toppers",
+    label: "Toppers",
+    hint: "The student cards on the home page. Each class is a group. Each student has a name, a class, marks, and a photo.",
+    group: "People",
+    view: "/#toppers",
+    fields: [
+      { type: "text", name: "session", label: "Session", hint: "For example 2025–26." },
+      { type: "text", name: "place", label: "School line", hint: "Shown next to the session, for example CBSE, Mainpuri." },
+      { type: "text", name: "title", label: "Heading" },
+      { type: "textarea", name: "text", label: "Sentence under the heading" },
+      {
+        type: "list",
+        name: "groups",
+        label: "Classes",
+        itemLabel: "Class",
+        fields: [
+          { type: "text", name: "id", label: "Short name", hint: "No spaces. Leave class-10 as class-10." },
+          { type: "text", name: "label", label: "Tab name", hint: "The word on the button, for example Class 10." },
+          {
+            type: "list",
+            name: "students",
+            label: "Students",
+            itemLabel: "Student",
+            fields: [
+              { type: "text", name: "name", label: "Name" },
+              { type: "text", name: "section", label: "Class and section", hint: "For example 10th-A." },
+              { type: "text", name: "percent", label: "Marks", hint: "The number only, for example 96." },
+              { type: "image", name: "photo", label: "Photograph" },
+            ],
+          },
+        ],
+      },
+    ],
+  },
+  {
+    key: "gallery",
+    label: "Photo gallery",
+    hint: "The photographs on the Media Gallery page.",
+    group: "Other pages",
+    view: "/info/gallery",
+    fields: [
+      {
+        type: "list",
+        name: "items",
+        label: "Photographs",
+        itemLabel: "Photograph",
+        fields: [
+          { type: "image", name: "src", label: "Photo" },
+          { type: "text", name: "alt", label: "What is in the photo" },
+        ],
+      },
+    ],
+  },
+  {
+    key: "pages",
+    label: "Menu pages",
+    hint: "The words on every page opened from the menu, such as Our Legacy or Hostel. The web address should stay as it is.",
+    group: "Other pages",
+    view: "/info/legacy",
+    fields: [
+      {
+        type: "list",
+        name: "items",
+        label: "Pages",
+        itemLabel: "Page",
+        fields: [
+          { type: "text", name: "slug", label: "Web address", hint: "Leave this as it is. legacy means the page /info/legacy." },
+          { type: "text", name: "kicker", label: "Small label" },
+          { type: "text", name: "title", label: "Heading" },
+          { type: "textarea", name: "text", label: "First sentence" },
+          { type: "lines", name: "paragraphs", label: "Paragraphs", hint: "One paragraph on each line." },
+        ],
+      },
+    ],
+  },
+);
 
 export function findSection(key: string) {
   return adminSections.find((section) => section.key === key);

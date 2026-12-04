@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { SectionForm } from "@/components/admin/SectionForm";
+import { adminGuide } from "@/lib/admin-guide";
 import { findSection } from "@/lib/admin-sections";
 import { type SectionKey } from "@/lib/defaults";
 import { getSite } from "@/lib/site";
@@ -14,17 +15,47 @@ export default async function EditSectionPage({ params }: { params: Promise<{ se
   if (!definition) notFound();
   const { site } = await getSite();
   const initial = site[definition.key as SectionKey] as Record<string, unknown>;
+  const step = adminGuide.flatMap((group) => group.steps).find((item) => item.href === `/admin/${section}`);
+  const withForm = definition.key === "schools" ? findSection("network") : definition.key === "leaders" ? findSection("team") : null;
 
   return (
     <div className="mx-auto max-w-3xl">
-      <h1 className="text-3xl font-bold tracking-tight text-maroon">{definition.label}</h1>
-      <p className="mt-2 text-ink/70">{definition.hint}</p>
+      <h1 className="text-3xl font-bold tracking-tight text-maroon">{step?.label ?? definition.label}</h1>
+      <p className="mt-2 text-ink/70">{step?.note ?? definition.hint}</p>
       <a className="mt-3 inline-flex text-sm font-semibold text-maroon underline" href={definition.view} target="_blank" rel="noreferrer">
         See this on the website
       </a>
+      {definition.key === "leaders" && withForm ? (
+        <div className="mt-8 rounded-[28px] bg-white p-5 shadow-card sm:p-8">
+          <h2 className="text-lg font-bold text-maroon">The heading above the names</h2>
+          <div className="mt-6">
+            <SectionForm
+              sectionKey={withForm.key}
+              fields={withForm.fields}
+              initial={site[withForm.key as SectionKey] as Record<string, unknown>}
+              viewHref={withForm.view}
+            />
+          </div>
+        </div>
+      ) : null}
       <div className="mt-8 rounded-[28px] bg-white p-5 shadow-card sm:p-8">
+        {definition.key === "leaders" ? <h2 className="mb-6 text-lg font-bold text-maroon">The people</h2> : null}
+        {definition.key === "schools" ? <h2 className="mb-6 text-lg font-bold text-maroon">Each school</h2> : null}
         <SectionForm sectionKey={definition.key} fields={definition.fields} initial={initial} viewHref={definition.view} />
       </div>
+      {definition.key === "schools" && withForm ? (
+        <div className="mt-8 rounded-[28px] bg-white p-5 shadow-card sm:p-8">
+          <h2 className="text-lg font-bold text-maroon">The line above the schools</h2>
+          <div className="mt-6">
+            <SectionForm
+              sectionKey={withForm.key}
+              fields={withForm.fields}
+              initial={site[withForm.key as SectionKey] as Record<string, unknown>}
+              viewHref={withForm.view}
+            />
+          </div>
+        </div>
+      ) : null}
       {definition.key === "network" ? (
         <div className="mt-6 rounded-[28px] border border-[#E5BD65]/60 bg-white p-5 sm:p-8">
           <div className="flex flex-wrap items-center justify-between gap-4">

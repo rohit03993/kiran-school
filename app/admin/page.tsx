@@ -1,40 +1,51 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { adminSections } from "@/lib/admin-sections";
+import { adminGuide } from "@/lib/admin-guide";
 
 export const metadata: Metadata = { title: "Admin", robots: { index: false, follow: false } };
 
-const groups = ["Home page", "Other pages"] as const;
-
 export default function AdminHomePage() {
+  const [home, other] = adminGuide;
+
   return (
-    <div>
-      <h1 className="text-3xl font-bold tracking-tight text-maroon">Edit the website</h1>
-      <p className="mt-2 max-w-2xl text-ink/70">
-        Open the part you want to change. Edit the words or the photo, then press Save. Refresh the public page to see it.
-      </p>
-      {groups.map((group) => (
-        <section key={group} className="mt-8">
-          <h2 className="text-sm font-semibold uppercase tracking-[0.14em] text-maroon">{group}</h2>
-          <div className="mt-3 grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
-            {adminSections
-              .filter((section) => section.group === group)
-              .map((section) => (
-                <Link key={section.key} href={`/admin/${section.key}`} className="rounded-[24px] bg-white p-5 shadow-card hover:ring-2 hover:ring-gold">
-                  <h3 className="text-xl font-semibold text-maroon">{section.label}</h3>
-                  <p className="mt-2 text-sm leading-6 text-ink/70">{section.hint}</p>
+    <div className="mx-auto max-w-5xl">
+      <h1 className="text-3xl font-bold tracking-tight text-maroon">What do you want to change?</h1>
+      <p className="mt-2 text-ink/70">Click a name. Change the words or the photo. Press Save.</p>
+      <div className="mt-8 grid gap-8 lg:grid-cols-2">
+        <section>
+          <h2 className="text-sm font-semibold text-maroon">Home page, from top to bottom</h2>
+          <ol className="mt-3 overflow-hidden rounded-2xl bg-white shadow-card">
+            {home.steps.map((step, index) => (
+              <li key={step.href} className="border-t border-black/5 first:border-t-0">
+                <Link href={step.href} className="flex items-center gap-4 px-4 py-3.5 hover:bg-[#FFF8EA]">
+                  <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-[#FFF6DE] text-sm font-bold text-maroon">
+                    {index + 1}
+                  </span>
+                  <span className="text-lg font-semibold text-maroon">{step.label}</span>
+                  <span className="ml-auto text-xl leading-none text-maroon/40" aria-hidden>
+                    ›
+                  </span>
                 </Link>
-              ))}
-          </div>
+              </li>
+            ))}
+          </ol>
         </section>
-      ))}
-      <section className="mt-8">
-        <h2 className="text-sm font-semibold uppercase tracking-[0.14em] text-maroon">Messages</h2>
-        <Link href="/admin/enquiries" className="mt-3 block max-w-md rounded-[24px] bg-maroon p-5 text-white">
-          <h3 className="text-xl font-semibold text-gold">Enquiries</h3>
-          <p className="mt-2 text-sm leading-6 text-white/80">Forms sent from Admissions and the contact page.</p>
-        </Link>
-      </section>
+        <section>
+          <h2 className="text-sm font-semibold text-maroon">Menu and other pages</h2>
+          <ul className="mt-3 overflow-hidden rounded-2xl bg-white shadow-card">
+            {other.steps.map((step) => (
+              <li key={step.href} className="border-t border-black/5 first:border-t-0">
+                <Link href={step.href} className="flex items-center gap-4 px-4 py-3.5 hover:bg-[#FFF8EA]">
+                  <span className="text-lg font-semibold text-maroon">{step.label}</span>
+                  <span className="ml-auto text-xl leading-none text-maroon/40" aria-hidden>
+                    ›
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+      </div>
     </div>
   );
 }

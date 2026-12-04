@@ -315,10 +315,14 @@ export function GuideCard({ person }: { person: Guide }) {
 
 export function Team({
   title,
+  leaders = directors,
+  heads = principals,
 }: {
   title: string;
   body?: string;
   people?: { name: string; role: string }[];
+  leaders?: Guide[];
+  heads?: Guide[];
 }) {
   return (
     <section id="leadership" className="relative z-40 scroll-mt-24 bg-white py-12 lg:py-16">
@@ -326,14 +330,14 @@ export function Team({
         <h2 className="text-[1.85rem] font-bold leading-tight tracking-tight text-maroon sm:text-5xl">{title}</h2>
         <GoldBar className="mt-4" />
         <div className="mt-8 flex flex-wrap justify-center gap-4">
-          {directors.map((person) => (
-            <GuideCard key={person.role} person={person} />
+          {leaders.map((person) => (
+            <GuideCard key={`${person.role}-${person.name}`} person={person} />
           ))}
         </div>
         <h3 className="mt-10 text-center text-lg font-bold tracking-tight text-[#30002F]">Principals of the four schools</h3>
         <div className="mt-5 flex justify-center gap-4 overflow-x-auto pb-2 [scrollbar-width:thin]">
-          {principals.map((person) => (
-            <GuideCard key={person.place} person={person} />
+          {heads.map((person) => (
+            <GuideCard key={`${person.name}-${person.place}`} person={person} />
           ))}
         </div>
       </Container>
@@ -362,12 +366,12 @@ function admissionContacts(body: string) {
   return { prose: prose.join(" "), lines };
 }
 
-export function JoinBand({ title, body, emailTo }: { title: string; body: string; emailTo: string }) {
+export function JoinBand({ title, body, emailTo, image }: { title: string; body: string; emailTo: string; image?: string }) {
   const { prose, lines } = admissionContacts(body);
 
   return (
     <section id="admissions" className="relative z-40 min-h-[340px] scroll-mt-24 overflow-hidden">
-      <Image src="/gallery/campus-building.jpg" alt="" fill sizes="100vw" quality={90} className="object-cover" />
+      <Image src={image || "/gallery/campus-building.jpg"} alt="" fill sizes="100vw" quality={90} className="object-cover" />
       <div className="absolute inset-0 bg-gradient-to-br from-[#2A041F]/95 via-[#30002F]/90 to-[#55143F]/88" />
       <Container className="relative grid items-start gap-8 py-12 lg:grid-cols-[0.9fr_1.1fr] lg:py-16">
         <div>

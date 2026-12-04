@@ -49,9 +49,9 @@ export default async function RootLayout({ children }: { children: React.ReactNo
           children
         ) : (
           <>
-            <Header />
+            <Header menu={site.menu} />
             {children}
-            <Footer brand={site.brand} />
+            <Footer brand={site.brand} exploreLinks={site.menu.footer} schoolLinks={site.menu.footerSchools} />
           </>
         )}
       </body>

@@ -11,6 +11,7 @@ export function StatCard({ stat }: { stat: Stat }) {
     stat.tone === "gold" ? "bg-gold text-maroon" : stat.tone === "photo" ? "bg-white text-maroon" : "bg-maroon text-white";
   const arrow =
     stat.tone === "gold" ? "bg-maroon text-gold" : "bg-white text-maroon";
+  const points = (stat.points ?? []).map(String).filter((point) => point.trim());
 
   return (
     <button
@@ -50,7 +51,7 @@ export function StatCard({ stat }: { stat: Stat }) {
         </div>
 
         <div className="stat-face stat-back">
-          {stat.points ? (
+          {points.length ? (
             <div className="flex h-full flex-col bg-maroon text-white">
               {stat.image ? (
                 <div className="relative hidden h-[42%] shrink-0 lg:block">
@@ -67,7 +68,7 @@ export function StatCard({ stat }: { stat: Stat }) {
               <div className="flex min-h-0 flex-1 flex-col px-4 py-4 lg:px-6 lg:pb-6 lg:pt-1">
                 <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-gold">In the group</p>
                 <ul className="mt-3 flex flex-1 flex-col justify-center">
-                  {stat.points.map((point, index) => (
+                  {points.map((point, index) => (
                     <li
                       key={point}
                       className="flex items-center gap-3 border-b border-white/15 py-2 last:border-0 lg:py-2.5"

@@ -1,14 +1,19 @@
 import {
   benefits,
   brand,
+  directors,
   heroSlides,
   insights,
   jobs,
   leaders,
+  principals,
   programmes,
   schools,
   stats,
 } from "./data";
+import { groupPages } from "./group-pages";
+import { defaultMenu } from "./site-menu";
+import { topperGroups, topperSession } from "./toppers";
 
 export const defaultSite = {
   brand,
@@ -73,6 +78,7 @@ export const defaultSite = {
   join: {
     title: "Admissions for 2026–27",
     body: "Ask about a class for the next session. Mainpuri: +91 94584 73347 or +91 83958 82403. ICSE desk: +91 74172 21513. Please name the class and the school.",
+    image: "/gallery/campus-building.jpg",
   },
   insights: {
     homeLead: "News from",
@@ -87,6 +93,35 @@ export const defaultSite = {
     title: "Who guides the teaching",
     text: "The Director, the Managing Director, and the Vice Chairperson look after the group. The four principals are listed below them.",
     items: leaders,
+    directors,
+    principals,
+  },
+  toppers: {
+    session: topperSession,
+    place: "CBSE, Mainpuri",
+    title: "Our toppers",
+    text: "Students of Dr. Kiran Saujiya Sr. Sec. Edu. Academy. Names, marks, and photographs are saved on this website.",
+    groups: topperGroups,
+  },
+  menu: defaultMenu,
+  gallery: {
+    items: [
+      { src: "/gallery/campus-building.jpg", alt: "Dr. Kiran Saujiya CBSE school building in Mainpuri" },
+      { src: "/header/building-2.jpg", alt: "ICSE Dr. Kiran Saujiya School building" },
+      { src: "/gallery/computer-lab.jpg", alt: "Students working in the computer lab" },
+      { src: "/gallery/biology-lab.jpg", alt: "Students at the microscopes in the biology lab" },
+      { src: "/gallery/chemistry-lab.jpg", alt: "Students in a science practical" },
+      { src: "/gallery/science-class.jpg", alt: "Students in the science laboratory" },
+    ],
+  },
+  pages: {
+    items: Object.entries(groupPages).map(([slug, page]) => ({
+      slug,
+      kicker: page.kicker,
+      title: page.title,
+      text: page.text,
+      paragraphs: page.paragraphs,
+    })),
   },
   jobs: {
     kicker: "Careers",
