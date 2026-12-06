@@ -113,15 +113,23 @@ export function Footer({
       </div>
 
       <div className="border-t border-white/10">
-        <div className="mx-auto flex max-w-[1100px] flex-col gap-3 px-4 py-4 text-sm text-white/70 sm:flex-row sm:items-center sm:justify-between sm:px-8">
-          <p>© {year} {brand.legal}</p>
-          <div className="flex gap-5">
-            <Link href="/privacy" className="hover:text-[#E5BD65]">
-              Privacy
-            </Link>
-            <Link href="/disclaimer" className="hover:text-[#E5BD65]">
-              Disclaimer
-            </Link>
+        <div className="mx-auto flex max-w-[1100px] flex-col gap-4 px-4 py-5 sm:px-8">
+          <div>
+            <p className="font-condensed text-[12px] font-bold uppercase tracking-[0.16em] text-[#E5BD65]">Managed & Operated By</p>
+            <p className="mt-1 text-sm font-semibold uppercase tracking-[0.04em] text-white sm:text-base">
+              SMT. Susheela Yadav and Kitabi Devi Charitable Trust
+            </p>
+          </div>
+          <div className="flex flex-col gap-3 text-sm text-white/70 sm:flex-row sm:items-center sm:justify-between">
+            <p>© {year} {brand.legal}</p>
+            <div className="flex gap-5">
+              <Link href="/privacy" className="font-semibold text-[#E5BD65] hover:text-white">
+                Privacy policy
+              </Link>
+              <Link href="/disclaimer" className="hover:text-[#E5BD65]">
+                Disclaimer
+              </Link>
+            </div>
           </div>
         </div>
       </div>
