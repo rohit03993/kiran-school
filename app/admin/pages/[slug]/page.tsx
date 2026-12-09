@@ -11,15 +11,15 @@ export default async function EditMenuPage({
   searchParams,
 }: {
   params: Promise<{ slug: string }>;
-  searchParams: Promise<{ menu?: string }>;
+  searchParams: Promise<{ menu?: string; back?: string }>;
 }) {
   const { slug } = await params;
-  const { menu } = await searchParams;
+  const { menu, back } = await searchParams;
   const { site } = await getSite();
   const index = site.pages.items.findIndex((item) => item.slug === slug);
   if (index < 0) notFound();
   const page = site.pages.items[index];
-  const backHref = menu ? `/admin/menu?menu=${menu}` : "/admin/menu";
+  const backHref = back?.startsWith("/admin/") ? back : menu ? `/admin/menu?part=purple&item=${menu}` : "/admin/menu";
 
   return (
     <div className="mx-auto max-w-3xl">

@@ -30,6 +30,130 @@ function setAt(source: unknown, path: (string | number)[], next: unknown): unkno
   return { ...record, [String(head)]: setAt(record[String(head)], rest, next) };
 }
 
+function itemPhoto(item: Value, fields: Field[]) {
+  for (const field of fields) {
+    if (field.type !== "image") continue;
+    const src = item?.[field.name];
+    if (typeof src === "string" && src.trim()) return src;
+  }
+  return "";
+}
+
+function ItemList({
+  field,
+  value,
+  path,
+  onChange,
+}: {
+  field: Extract<Field, { type: "list" }>;
+  value: unknown;
+  path: (string | number)[];
+  onChange: (path: (string | number)[], next: unknown) => void;
+}) {
+  const [openIndex, setOpenIndex] = useState<number | null>(null);
+  const items = Array.isArray(value) ? (value as Value[]) : [];
+  const photos = field.fields.filter((child) => child.type === "image");
+  const details = field.fields.filter((child) => child.type !== "image");
+
+  return (
+    <div className="rounded-[28px] bg-[#F3EEF5] p-3 sm:p-4">
+      <div className="flex flex-col gap-3 px-1 sm:flex-row sm:items-start sm:justify-between">
+        <div>
+          <p className="text-lg font-bold text-maroon">{field.label}</p>
+          <p className="mt-1 text-sm text-ink/60">{items.length} on this list. Open one at a time.</p>
+          {field.hint ? <p className="mt-1 max-w-xl text-sm leading-6 text-ink/70">{field.hint}</p> : null}
+        </div>
+        <button
+          type="button"
+          className="shrink-0 rounded-full bg-gold px-5 py-2.5 text-sm font-semibold text-maroon"
+          onClick={() => {
+            const next = blankItem(field.fields);
+            if (field.itemLabel === "School" && typeof next.slug === "string") next.slug = `new-school-${items.length + 1}`;
+            onChange(path, [...items, next]);
+            setOpenIndex(items.length);
+          }}
+        >
+          Add {field.itemLabel.toLowerCase()}
+        </button>
+      </div>
+      <div className="mt-4 space-y-3">
+        {items.length === 0 ? (
+          <p className="rounded-2xl bg-white px-4 py-6 text-sm text-ink/60">Nothing here yet. Press Add {field.itemLabel.toLowerCase()}.</p>
+        ) : null}
+        {items.map((item, index) => {
+          const open = openIndex === index;
+          const photo = itemPhoto(item, photos);
+          const title = itemTitle(item, field.itemLabel, index);
+          return (
+            <div key={index} className="overflow-hidden rounded-[24px] bg-white shadow-card">
+              <button
+                type="button"
+                className="flex w-full items-center gap-3 px-3 py-3 text-left"
+                aria-expanded={open}
+                onClick={() => setOpenIndex(open ? null : index)}
+              >
+                {photo ? (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img src={photo} alt="" className="h-14 w-20 shrink-0 rounded-xl object-cover" />
+                ) : (
+                  <span className="grid h-14 w-20 shrink-0 place-items-center rounded-xl bg-mist text-xs text-ink/40">
+                    {photos.length ? "No photo" : index + 1}
+                  </span>
+                )}
+                <span className="min-w-0 flex-1 font-bold text-maroon">{title}</span>
+                <span className="shrink-0 rounded-full bg-[#FFF6DE] px-3 py-1.5 text-sm font-semibold text-maroon">
+                  {open ? "Close" : "Open"}
+                </span>
+              </button>
+              {open ? (
+                <div className="border-t border-black/5">
+                  {photos.map((child) => (
+                    <FieldControl
+                      key={child.name}
+                      field={child}
+                      value={item?.[child.name]}
+                      path={[...path, index, child.name]}
+                      onChange={onChange}
+                      prominent
+                    />
+                  ))}
+                  <div className="grid gap-4 p-4">
+                    <div className="flex justify-end">
+                      <button
+                        type="button"
+                        className="rounded-full px-3 py-1.5 text-sm font-semibold text-maroon ring-1 ring-maroon/20"
+                        onClick={() => {
+                          if (!window.confirm(`Remove “${title}”? It is removed from the site after you press Save.`)) return;
+                          onChange(
+                            path,
+                            items.filter((_, itemIndex) => itemIndex !== index),
+                          );
+                          setOpenIndex(null);
+                        }}
+                      >
+                        Remove
+                      </button>
+                    </div>
+                    {details.map((child) => (
+                      <FieldControl
+                        key={child.name}
+                        field={child}
+                        value={item?.[child.name]}
+                        path={[...path, index, child.name]}
+                        onChange={onChange}
+                      />
+                    ))}
+                  </div>
+                </div>
+              ) : null}
+            </div>
+          );
+        })}
+      </div>
+    </div>
+  );
+}
+
 function FieldControl({
   field,
   value,
@@ -94,77 +218,7 @@ function FieldControl({
   }
 
   if (field.type === "list") {
-    const items = Array.isArray(value) ? (value as Value[]) : [];
-    const photos = field.fields.filter((child) => child.type === "image");
-    const details = field.fields.filter((child) => child.type !== "image");
-    return (
-      <div className="rounded-[28px] bg-[#F3EEF5] p-3 sm:p-4">
-        <div className="flex flex-col gap-3 px-1 sm:flex-row sm:items-start sm:justify-between">
-          <div>
-            <p className="text-lg font-bold text-maroon">{field.label}</p>
-            <p className="mt-1 text-sm text-ink/60">
-              {items.length} on this list
-            </p>
-            {field.hint ? <p className="mt-1 max-w-xl text-sm leading-6 text-ink/70">{field.hint}</p> : null}
-          </div>
-          <button
-            type="button"
-            className="shrink-0 rounded-full bg-gold px-5 py-2.5 text-sm font-semibold text-maroon"
-            onClick={() => {
-              const next = blankItem(field.fields);
-              if (field.itemLabel === "School" && typeof next.slug === "string") next.slug = `new-school-${items.length + 1}`;
-              onChange(path, [...items, next]);
-            }}
-          >
-            Add {field.itemLabel.toLowerCase()}
-          </button>
-        </div>
-        <div className="mt-4 space-y-4">
-          {items.length === 0 ? (
-            <p className="rounded-2xl bg-white px-4 py-6 text-sm text-ink/60">Nothing here yet. Press Add {field.itemLabel.toLowerCase()}.</p>
-          ) : null}
-          {items.map((item, index) => (
-            <div key={index} className="overflow-hidden rounded-[28px] bg-white shadow-card">
-              {photos.map((child) => (
-                <FieldControl
-                  key={child.name}
-                  field={child}
-                  value={item?.[child.name]}
-                  path={[...path, index, child.name]}
-                  onChange={onChange}
-                  prominent
-                />
-              ))}
-              <div className="grid gap-4 p-4">
-                <div className="flex items-center justify-between gap-3">
-                  <p className="text-base font-bold text-maroon">{itemTitle(item, field.itemLabel, index)}</p>
-                  <button
-                    type="button"
-                    className="shrink-0 rounded-full px-3 py-1.5 text-sm font-semibold text-maroon ring-1 ring-maroon/20"
-                    onClick={() => {
-                      const title = itemTitle(item, field.itemLabel, index);
-                      if (!window.confirm(`Remove “${title}”? It is removed from the site after you press Save.`)) return;
-                      onChange(path, items.filter((_, itemIndex) => itemIndex !== index));
-                    }}
-                  >
-                    Remove
-                  </button>
-                </div>
-                {details.map((child) => (
-                  <FieldControl
-                    key={child.name}
-                    field={child}
-                    value={item?.[child.name]}
-                    path={[...path, index, child.name]}
-                    onChange={onChange}
-                  />
-                ))}
-              </div>
-            </div>
-          ))}
-        </div>
-      </div>
-    );
+    return <ItemList field={field} value={value} path={path} onChange={onChange} />;
   }
 
   const long = field.type === "textarea";

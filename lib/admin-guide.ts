@@ -13,13 +13,13 @@ export const adminGuide: AdminGuideGroup[] = [
   {
     title: "Home page",
     steps: [
-      { href: "/admin/home", label: "Home page", note: "Every photo and every line on the front page, from top to bottom." },
+      { href: "/admin/home", label: "Home page", note: "Pick one part. Only that part opens." },
     ],
   },
   {
     title: "Menu and other pages",
     steps: [
-      { href: "/admin/menu", label: "Menu and its pages", note: "The purple menu, every page under it, and the gold links." },
+      { href: "/admin/menu", label: "Menu and its pages", note: "Pick one part of the menu. Only that part opens." },
       { href: "/admin/brand", label: "Phone and address", note: "Shown at the bottom of every page." },
       { href: "/admin/gallery", label: "Photos", note: "The pictures on the gallery page." },
       { href: "/admin/jobs", label: "Jobs", note: "The teaching posts." },

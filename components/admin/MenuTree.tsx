@@ -18,17 +18,19 @@ type MenuValue = {
 
 type Choice = { href: string; label: string };
 
-function wordsHref(href: string) {
+function wordsHref(href: string, back: string) {
+  let target = "";
   if (href.startsWith("/info/")) {
     const slug = href.slice("/info/".length).split(/[?#]/)[0];
-    return slug ? `/admin/pages/${slug}` : "";
-  }
-  if (href.startsWith("/schools")) return "/admin/schools";
-  if (href === "/contact") return "/admin/contact";
-  if (href === "/careers") return "/admin/jobs";
-  if (href === "/leadership") return "/admin/leaders";
-  if (href === "/insights") return "/admin/insights";
-  return "";
+    target = slug ? `/admin/pages/${slug}` : "";
+  } else if (href.startsWith("/schools")) target = "/admin/schools";
+  else if (href === "/contact") target = "/admin/contact";
+  else if (href === "/careers") target = "/admin/jobs";
+  else if (href === "/leadership") target = "/admin/home?part=leaders";
+  else if (href === "/insights") target = "/admin/home?part=news";
+  if (!target) return "";
+  const join = target.includes("?") ? "&" : "?";
+  return `${target}${join}back=${encodeURIComponent(back)}`;
 }
 
 function withUsedLinks(base: Choice[], menu: MenuValue) {
@@ -54,18 +56,18 @@ function withUsedLinks(base: Choice[], menu: MenuValue) {
 function PageRow({
   link,
   choices,
-  menuIndex,
+  back,
   onChange,
   onRemove,
 }: {
   link: MenuLink;
   choices: Choice[];
-  menuIndex: number;
+  back: string;
   onChange: (next: MenuLink) => void;
   onRemove: () => void;
 }) {
-  const words = wordsHref(link.href);
-  const editHref = words ? `${words}${words.startsWith("/admin/pages/") ? `?menu=${menuIndex}` : ""}` : "";
+  const words = wordsHref(link.href, back);
+  const editHref = words;
   const known = choices.some((choice) => choice.href === link.href);
 
   return (
@@ -105,10 +107,20 @@ function PageRow({
   );
 }
 
-export function MenuTree({ initial, choices, start }: { initial: MenuValue; choices: Choice[]; start: number }) {
+export function MenuTree({
+  initial,
+  choices,
+  start,
+  focus,
+}: {
+  initial: MenuValue;
+  choices: Choice[];
+  start: number;
+  focus?: "gold" | "item";
+}) {
   const [menu, setMenu] = useState<MenuValue>(initial);
   const [open, setOpen] = useState(start >= 0 && start < initial.items.length ? start : 0);
-  const [gold, setGold] = useState(start === -1);
+  const [gold, setGold] = useState(focus === "gold" || start === -1);
   const [status, setStatus] = useState("");
   const [saving, setSaving] = useState(false);
   const item = menu.items[open];
@@ -136,6 +148,7 @@ export function MenuTree({ initial, choices, start }: { initial: MenuValue; choi
     active
       ? "rounded-full bg-maroon px-3 py-1.5 text-sm font-semibold text-white"
       : "rounded-full bg-white px-3 py-1.5 text-sm font-semibold text-maroon ring-1 ring-black/10 hover:bg-[#FFF6DE]";
+  const back = gold ? "/admin/menu?part=gold" : `/admin/menu?part=purple&item=${open}`;
 
   return (
     <form
@@ -144,35 +157,37 @@ export function MenuTree({ initial, choices, start }: { initial: MenuValue; choi
         save();
       }}
     >
-      <div className="mb-3 flex flex-wrap gap-2">
-        {menu.items.map((entry, index) => (
+      {focus ? null : (
+        <div className="mb-3 flex flex-wrap gap-2">
+          {menu.items.map((entry, index) => (
+            <button
+              key={`${entry.label}-${index}`}
+              type="button"
+              className={tabClass(!gold && open === index)}
+              onClick={() => {
+                setOpen(index);
+                setGold(false);
+              }}
+            >
+              {entry.label || "New menu"}
+            </button>
+          ))}
+          <button type="button" className={tabClass(gold)} onClick={() => setGold(true)}>
+            Gold links
+          </button>
           <button
-            key={`${entry.label}-${index}`}
             type="button"
-            className={tabClass(!gold && open === index)}
+            className="rounded-full px-3 py-1.5 text-sm font-semibold text-maroon"
             onClick={() => {
-              setOpen(index);
+              setMenu((current) => ({ ...current, items: [...current.items, { label: "New menu", href: "/", links: [] }] }));
+              setOpen(menu.items.length);
               setGold(false);
             }}
           >
-            {entry.label || "New menu"}
+            + Menu
           </button>
-        ))}
-        <button type="button" className={tabClass(gold)} onClick={() => setGold(true)}>
-          Gold links
-        </button>
-        <button
-          type="button"
-          className="rounded-full px-3 py-1.5 text-sm font-semibold text-maroon"
-          onClick={() => {
-            setMenu((current) => ({ ...current, items: [...current.items, { label: "New menu", href: "/", links: [] }] }));
-            setOpen(menu.items.length);
-            setGold(false);
-          }}
-        >
-          + Menu
-        </button>
-      </div>
+        </div>
+      )}
 
       <section className="overflow-hidden rounded-2xl bg-white shadow-card">
         <div className="flex flex-wrap items-center justify-between gap-3 border-b border-black/5 px-4 py-3">
@@ -213,7 +228,7 @@ export function MenuTree({ initial, choices, start }: { initial: MenuValue; choi
                   key={`${link.href}-${index}`}
                   link={link}
                   choices={options}
-                  menuIndex={-1}
+                  back={back}
                   onChange={(next) =>
                     setMenu((current) => ({
                       ...current,
@@ -232,7 +247,7 @@ export function MenuTree({ initial, choices, start }: { initial: MenuValue; choi
                     key={`${link.href}-${linkIndex}`}
                     link={link}
                     choices={options}
-                    menuIndex={open}
+                    back={back}
                     onChange={(next) => {
                       const links = [...(item.links ?? [])];
                       links[linkIndex] = next;

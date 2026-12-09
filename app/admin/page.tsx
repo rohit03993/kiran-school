@@ -11,7 +11,7 @@ export default function AdminHomePage() {
     <div className="mx-auto max-w-5xl">
       <h1 className="text-3xl font-bold tracking-tight text-maroon">What do you want to change?</h1>
       <p className="mt-2 max-w-2xl text-ink/70">
-        Open Home page to change every photo and line on the front page. The menu is a separate screen.
+        Open Home page or Menu, then pick one part. Only that part opens.
       </p>
       <div className="mt-8 grid gap-8 lg:grid-cols-2">
         <section>
