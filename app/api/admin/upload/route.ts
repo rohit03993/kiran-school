@@ -4,6 +4,7 @@ import { cookies } from "next/headers";
 import { NextResponse } from "next/server";
 import path from "path";
 import { isValidSession, sessionCookie } from "@/lib/session";
+import { uploadDirectories } from "@/lib/uploads";
 
 const types: Record<string, string> = {
   "image/jpeg": "jpg",
@@ -18,7 +19,7 @@ export async function POST(request: Request) {
   }
 
   const declared = Number(request.headers.get("content-length") || "0");
-  if (declared > 6 * 1024 * 1024) {
+  if (declared > 9 * 1024 * 1024) {
     return NextResponse.json({ error: "This photo is too large to save." }, { status: 413 });
   }
 
@@ -31,13 +32,17 @@ export async function POST(request: Request) {
   if (!extension) {
     return NextResponse.json({ error: "Use a JPG, PNG, or WebP image." }, { status: 400 });
   }
-  if (file.size > 5 * 1024 * 1024) {
-    return NextResponse.json({ error: "Keep the image under 5 MB." }, { status: 400 });
+  if (file.size > 8 * 1024 * 1024) {
+    return NextResponse.json({ error: "Keep the image under 8 MB." }, { status: 400 });
   }
 
-  const directory = path.join(process.cwd(), "public", "uploads");
-  await mkdir(directory, { recursive: true });
+  const bytes = Buffer.from(await file.arrayBuffer());
   const name = `${Date.now()}-${randomBytes(4).toString("hex")}.${extension}`;
-  await writeFile(path.join(directory, name), Buffer.from(await file.arrayBuffer()));
+  await Promise.all(
+    uploadDirectories().map(async (directory) => {
+      await mkdir(directory, { recursive: true });
+      await writeFile(path.join(directory, name), bytes);
+    }),
+  );
   return NextResponse.json({ url: `/uploads/${name}` });
 }

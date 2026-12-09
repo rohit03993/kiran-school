@@ -6,7 +6,7 @@ import type { Field } from "@/lib/admin-sections";
 type Value = Record<string, unknown>;
 
 function itemTitle(item: Value, fallback: string, index: number) {
-  const named = item?.name || item?.title || item?.value || item?.label;
+  const named = item?.name || item?.title || item?.value || item?.label || item?.alt;
   return typeof named === "string" && named.trim() ? named.trim() : `${fallback} ${index + 1}`;
 }
 
@@ -163,7 +163,11 @@ const largestPhoto = 12 * 1024 * 1024;
 const longestSide = 1600;
 
 function preparePhoto(file: File) {
-  if (!["image/jpeg", "image/png", "image/webp"].includes(file.type)) {
+  const kind = file.type || "";
+  if (kind === "image/heic" || kind === "image/heif" || /\.heic$/i.test(file.name)) {
+    return Promise.reject(new Error("This is an iPhone HEIC photo. Save it as a JPG, then upload that JPG."));
+  }
+  if (!["image/jpeg", "image/png", "image/webp"].includes(kind)) {
     return Promise.reject(new Error("Use a JPG, PNG, or WebP image."));
   }
   if (file.size > largestPhoto) {
@@ -219,10 +223,13 @@ function ImageField({
 }) {
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
+  const [preview, setPreview] = useState("");
 
   async function upload(file: File) {
     setBusy(true);
     setError("");
+    const local = URL.createObjectURL(file);
+    setPreview(local);
     try {
       const ready = await preparePhoto(file);
       const body = new FormData();
@@ -230,43 +237,59 @@ function ImageField({
       const response = await fetch("/api/admin/upload", { method: "POST", body });
       const payload = (await response.json().catch(() => null)) as { url?: string; error?: string } | null;
       if (!response.ok || !payload?.url) {
+        setPreview("");
         setError(payload?.error || "Upload failed.");
         return;
       }
+      const check = await fetch(payload.url, { method: "GET", cache: "no-store" });
+      if (!check.ok) {
+        setError("The photo was sent, but the website could not open it. Press Save, then upload it once more.");
+        return;
+      }
+      setPreview("");
       onChange(payload.url);
     } catch (reason) {
+      setPreview("");
       setError(reason instanceof Error ? reason.message : "Upload failed.");
     } finally {
       setBusy(false);
     }
   }
 
+  const shown = preview || value;
+
   return (
     <div>
       <p className="text-sm font-semibold text-ink">{label}</p>
       <div className="mt-2 flex flex-col gap-3 sm:flex-row sm:items-center">
-        {value ? (
+        {shown ? (
           // eslint-disable-next-line @next/next/no-img-element
-          <img src={value} alt="" className="h-20 w-28 rounded-xl object-cover" />
+          <img
+            src={shown}
+            alt=""
+            className="h-36 w-full max-w-xs rounded-2xl object-cover ring-1 ring-black/10"
+            onError={() => setError("This photo is not opening. Upload it again, then press Save.")}
+          />
         ) : (
-          <div className="grid h-20 w-28 place-items-center rounded-xl bg-mist text-xs text-ink/50">No photo</div>
+          <div className="grid h-36 w-full max-w-xs place-items-center rounded-2xl bg-mist text-sm text-ink/50">No photo yet</div>
         )}
         <label className="inline-flex cursor-pointer rounded-full bg-maroon px-4 py-2 text-sm font-semibold text-white">
-          {busy ? "Uploading…" : "Upload photo"}
+          {busy ? "Uploading…" : shown ? "Change photo" : "Upload photo"}
           <input
             type="file"
-            accept="image/jpeg,image/png,image/webp"
+            accept="image/jpeg,image/png,image/webp,.jpg,.jpeg,.png,.webp"
             className="sr-only"
             onChange={(event) => {
               const file = event.target.files?.[0];
+              event.target.value = "";
               if (file) upload(file);
             }}
           />
         </label>
       </div>
       {hint ? <p className="mt-2 text-xs leading-5 text-ink/55">{hint}</p> : null}
-      <p className="mt-2 text-xs text-ink/60">JPG, PNG, or WebP, under 12 MB. A very large photo is reduced before it is saved.</p>
-      {error ? <p className="mt-2 text-sm text-maroon">{error}</p> : null}
+      <p className="mt-2 text-xs text-ink/60">Use a JPG, PNG, or WebP under 12 MB. A very large photo is made smaller before it is saved.</p>
+      {error ? <p className="mt-2 text-sm font-medium text-maroon">{error}</p> : null}
     </div>
   );
 }
