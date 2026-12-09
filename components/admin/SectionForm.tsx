@@ -225,19 +225,24 @@ function FieldControl({
   }
 
   const long = field.type === "textarea";
+  if (long) {
+    return (
+      <div>
+        {label}
+        {"hint" in field && field.hint ? <span className="mt-1 block text-xs leading-5 text-ink/55">{field.hint}</span> : null}
+        <TextEditor value={String(value ?? "")} onChange={(next) => onChange(path, next)} />
+      </div>
+    );
+  }
   return (
     <label className="block">
       {label}
       {"hint" in field && field.hint ? <span className="mt-1 block text-xs leading-5 text-ink/55">{field.hint}</span> : null}
-      {long ? (
-        <TextEditor value={String(value ?? "")} onChange={(next) => onChange(path, next)} />
-      ) : (
-        <input
-          className="mt-2 w-full rounded-2xl border border-black/10 px-4 py-3 text-sm"
-          value={String(value ?? "")}
-          onChange={(event) => onChange(path, event.target.value)}
-        />
-      )}
+      <input
+        className="mt-2 w-full rounded-2xl border border-black/10 px-4 py-3 text-sm"
+        value={String(value ?? "")}
+        onChange={(event) => onChange(path, event.target.value)}
+      />
     </label>
   );
 }

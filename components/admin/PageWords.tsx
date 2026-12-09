@@ -30,7 +30,7 @@ export function PageWords({ items, index }: { items: PageItem[]; index: number }
             kicker,
             title,
             text,
-            paragraphs: /<(strong|a |br)\b/i.test(paragraphs)
+            paragraphs: /<[a-z]/i.test(paragraphs)
               ? [paragraphs]
               : paragraphs
                   .split(/\n\s*\n/)

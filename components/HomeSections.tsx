@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { directors, principals, type Guide, type School, type Stat } from "@/lib/data";
 import { EnquiryForm } from "./EnquiryForm";
-import { RichText } from "./RichText";
+import { RichHeading, RichText } from "./RichText";
 import { plainText } from "@/lib/rich-text";
 import { StatCard } from "./StatCard";
 import { ArrowIcon, Container, GoldBar, OutlineLink } from "./ui";
@@ -23,10 +23,10 @@ export function Intro({ heading, body }: { heading: string; body: string }) {
       <Container className="grid items-center gap-6 py-10 lg:grid-cols-[auto_1.15fr_0.85fr] lg:gap-8 lg:py-16">
         <ColumnMark />
         <div>
-          <h2 className="text-[2rem] font-bold leading-[1.05] tracking-tight text-maroon sm:text-5xl"><RichText value={heading} /></h2>
+          <RichHeading as="h2" value={heading} className="text-[2rem] font-bold leading-[1.05] tracking-tight text-maroon sm:text-5xl" />
           <GoldBar className="mt-5" />
         </div>
-        <p className="text-base leading-7 text-ink/80"><RichText value={body} /></p>
+        <div className="text-base leading-7 text-ink/80"><RichText value={body} /></div>
       </Container>
     </section>
   );
@@ -64,7 +64,7 @@ function BenefitCard({ title, body, tone }: { title: string; body: string; tone:
       className={`h-full rounded-[28px] px-5 py-6 transition duration-300 ease-out hover:-translate-x-0.5 hover:-translate-y-0.5 motion-reduce:transition-none motion-reduce:hover:translate-x-0 motion-reduce:hover:translate-y-0 sm:rounded-[36px] sm:px-7 sm:py-8 ${style.card}`}
     >
       <h3 className="text-[1.35rem] font-bold leading-tight tracking-tight"><RichText value={title} /></h3>
-      <p className={`mt-3 text-[15px] leading-6 ${style.body}`}><RichText value={body} /></p>
+      <div className={`mt-3 text-[15px] leading-6 ${style.body}`}><RichText value={body} /></div>
     </article>
   );
 }
@@ -162,7 +162,7 @@ export function NetworkBand({ title, text, schools }: { title: string; text: str
       <Container>
         <h2 className="text-center text-[2rem] font-bold tracking-tight text-maroon sm:text-5xl lg:text-6xl">{title}</h2>
         <GoldBar align="center" className="mt-4" />
-        <p className="mx-auto mt-3 max-w-xl text-center text-base text-ink/70 sm:text-lg"><RichText value={text} /></p>
+        <div className="mx-auto mt-3 max-w-xl text-center text-base text-ink/70 sm:text-lg"><RichText value={text} /></div>
       </Container>
 
       <div className="relative mx-auto mt-6 h-[540px] max-w-[420px] lg:hidden">
@@ -269,12 +269,12 @@ export function Collaborations({
       <Container>
         <h2 className="text-center text-[1.85rem] font-bold leading-tight tracking-tight text-maroon sm:text-5xl">{title}</h2>
         <GoldBar align="center" className="mt-4" />
-        <p className="mx-auto mt-3 max-w-xl text-center text-ink/70"><RichText value={text} /></p>
+        <div className="mx-auto mt-3 max-w-xl text-center text-ink/70"><RichText value={text} /></div>
         <div className="mt-8 grid gap-4 sm:grid-cols-3">
           {shown.map((item) => (
             <article key={item.name} className="rounded-[24px] border border-[#E5BD65] bg-white px-5 py-6 text-center">
               <h3 className="font-display text-[1.65rem] font-bold tracking-tight text-maroon">{item.name}</h3>
-              {item.note ? <p className="mt-2 text-sm leading-6 text-ink/75"><RichText value={item.note} /></p> : null}
+              {item.note ? <div className="mt-2 text-sm leading-6 text-ink/75"><RichText value={item.note} /></div> : null}
             </article>
           ))}
         </div>
@@ -391,7 +391,7 @@ export function JoinBand({
         <div>
           <h2 className="max-w-xl text-[1.85rem] font-bold leading-tight tracking-tight text-[#E5BD65] lg:text-[3.15rem]">{title}</h2>
           <GoldBar className="mt-4" />
-          <p className="mt-4 max-w-xl text-sm leading-7 text-white/90 sm:text-base"><RichText value={prose || plainText(body)} /></p>
+          <div className="mt-4 max-w-xl text-sm leading-7 text-white/90 sm:text-base"><RichText value={prose || plainText(body)} /></div>
           {lines.length > 0 ? (
             <div className="mt-5 flex flex-wrap gap-2">
               {lines.map((line) => (

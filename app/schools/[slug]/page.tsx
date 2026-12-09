@@ -46,7 +46,7 @@ export default async function SchoolPage({ params }: { params: Promise<{ slug: s
       <section className="bg-white py-14">
         <Container className="grid gap-10 lg:grid-cols-[1.2fr_0.8fr]">
           <div>
-            <p className="text-lg leading-8 text-ink/80"><RichText value={school.blurb} /></p>
+            <div className="text-lg leading-8 text-ink/80"><RichText value={school.blurb} /></div>
             <dl className="mt-8 grid gap-4 sm:grid-cols-2">
               <div className="rounded-2xl bg-mist p-5">
                 <dt className="text-xs font-semibold uppercase tracking-[0.14em] text-maroon">Grades</dt>

@@ -16,7 +16,7 @@ export default async function ContactPage() {
         <Container className="grid gap-10 lg:grid-cols-[0.8fr_1.2fr]">
           <div className="rounded-[28px] bg-maroon p-8 text-white">
             <h2 className="text-2xl font-semibold">{site.contact.asideTitle}</h2>
-            <p className="mt-4 text-white/80"><RichText value={site.contact.asideText} /></p>
+            <div className="mt-4 text-white/80"><RichText value={site.contact.asideText} /></div>
             <dl className="mt-8 space-y-4">
               <div>
                 <dt className="text-xs uppercase tracking-[0.14em] text-white/60">Email</dt>

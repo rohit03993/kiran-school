@@ -34,8 +34,8 @@ export default async function InsightPage({ params }: { params: Promise<{ slug: 
           </p>
           <h1 className="mt-3 text-4xl font-bold tracking-tight sm:text-5xl">{item.title}</h1>
           <div className="mt-8 space-y-5 text-lg leading-8 text-ink/80">
-            {item.body.filter(Boolean).map((paragraph) => (
-              <p key={paragraph}><RichText value={paragraph} /></p>
+            {item.body.filter(Boolean).map((paragraph, index) => (
+              <div key={`${index}-${paragraph.slice(0, 24)}`}><RichText value={paragraph} /></div>
             ))}
           </div>
         </Container>

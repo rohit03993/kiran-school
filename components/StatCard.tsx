@@ -79,7 +79,7 @@ export function StatCard({ stat }: { stat: Stat }) {
                     </li>
                   ))}
                 </ul>
-                <p className="hidden text-sm leading-5 text-white/85 lg:block"><RichText value={stat.back} /></p>
+                <div className="hidden text-sm leading-5 text-white/85 lg:block"><RichText value={stat.back} /></div>
               </div>
             </div>
           ) : (
@@ -96,7 +96,7 @@ export function StatCard({ stat }: { stat: Stat }) {
               <div className="absolute inset-0 bg-gradient-to-t from-maroon via-maroon/55 to-maroon/15" />
               <div className="relative z-10 flex h-full flex-col justify-end p-4 lg:p-6">
                 <span className="mb-2 h-0.5 w-8 bg-gold lg:mb-3 lg:w-10" />
-                <p className="text-sm font-medium leading-5 text-white lg:text-xl lg:leading-8"><RichText value={stat.back} /></p>
+                <div className="text-sm font-medium leading-5 text-white lg:text-xl lg:leading-8"><RichText value={stat.back} /></div>
               </div>
             </>
           )}

@@ -41,8 +41,8 @@ export default async function GroupInfoPage({ params }: { params: Promise<{ slug
               ))}
             </div>
           ) : null}
-          {page.paragraphs.filter(Boolean).map((paragraph) => (
-            <p key={paragraph}><RichText value={paragraph} /></p>
+          {page.paragraphs.filter(Boolean).map((paragraph, index) => (
+            <div key={`${index}-${paragraph.slice(0, 24)}`}><RichText value={paragraph} /></div>
           ))}
         </Container>
       </section>

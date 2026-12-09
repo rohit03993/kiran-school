@@ -17,7 +17,7 @@ export default async function NetworkEffectPage() {
             <article key={item.title} className="rounded-[28px] bg-mist p-7">
               <p className="text-sm font-semibold tracking-[0.14em] text-maroon">0{index + 1}</p>
               <h2 className="mt-4 text-2xl font-semibold tracking-tight">{item.title}</h2>
-              <p className="mt-3 leading-7 text-ink/75"><RichText value={item.body} /></p>
+              <div className="mt-3 leading-7 text-ink/75"><RichText value={item.body} /></div>
             </article>
           ))}
         </Container>

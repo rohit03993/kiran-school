@@ -16,7 +16,7 @@ export default async function CollaborationsPage() {
           {site.collaborations.items.map((partner) => (
             <article key={partner.name} className="rounded-[28px] border border-black/5 p-7">
               <h2 className="text-2xl font-semibold tracking-tight text-maroon">{partner.name}</h2>
-              <p className="mt-3 text-ink/75"><RichText value={partner.note} /></p>
+              <div className="mt-3 text-ink/75"><RichText value={partner.note} /></div>
             </article>
           ))}
         </Container>
