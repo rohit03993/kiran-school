@@ -61,11 +61,14 @@ function draw(parts: RichPart[], prefix: string) {
         </a>
       );
     }
-    const Tag = part.kind === "quote" ? "blockquote" : part.kind;
-    return (
-      <Tag key={key} style={part.align ? { textAlign: part.align } : undefined}>
-        {draw(part.parts, key)}
-      </Tag>
-    );
+    if (part.kind === "p" || part.kind === "h3" || part.kind === "h4" || part.kind === "quote") {
+      const Tag = part.kind === "quote" ? "blockquote" : part.kind;
+      return (
+        <Tag key={key} style={part.align ? { textAlign: part.align } : undefined}>
+          {draw(part.parts, key)}
+        </Tag>
+      );
+    }
+    return null;
   });
 }

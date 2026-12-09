@@ -96,11 +96,14 @@ function toHtml(parts: RichPart[]): string {
         const items = part.items.map((item) => `<li>${toHtml(item)}</li>`).join("");
         return items ? `<${part.kind}>${items}</${part.kind}>` : "";
       }
-      const tag = part.kind === "quote" ? "blockquote" : part.kind;
-      const inner = toHtml(part.parts);
-      if (!inner) return "";
-      const style = part.align && part.align !== "left" ? ` style="text-align:${part.align}"` : "";
-      return `<${tag}${style}>${inner}</${tag}>`;
+      if (part.kind === "p" || part.kind === "h3" || part.kind === "h4" || part.kind === "quote") {
+        const tag = part.kind === "quote" ? "blockquote" : part.kind;
+        const inner = toHtml(part.parts);
+        if (!inner) return "";
+        const style = part.align && part.align !== "left" ? ` style="text-align:${part.align}"` : "";
+        return `<${tag}${style}>${inner}</${tag}>`;
+      }
+      return "";
     })
     .join("");
 }
@@ -270,7 +273,8 @@ export function plainText(source: string) {
         if (part.kind === "br" || part.kind === "hr") return "\n";
         if (part.kind === "ul" || part.kind === "ol") return part.items.map((item) => walk(item)).join("\n");
         if (part.kind === "p" || part.kind === "h3" || part.kind === "h4" || part.kind === "quote") return `${walk(part.parts)}\n`;
-        return walk(part.parts);
+        if (part.kind === "strong" || part.kind === "em" || part.kind === "u" || part.kind === "s" || part.kind === "link") return walk(part.parts);
+        return "";
       })
       .join("");
   return walk(richParts(source)).replace(/\n+$/g, "");
