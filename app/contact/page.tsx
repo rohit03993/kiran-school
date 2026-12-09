@@ -28,7 +28,7 @@ export default async function ContactPage() {
             </dl>
           </div>
           <div className="rounded-[28px] bg-mist p-6 sm:p-8">
-            <EnquiryForm tone="plain" emailTo={site.brand.email} />
+            <EnquiryForm tone="plain" emailTo={site.brand.email} schools={site.schools.items.map((school) => school.name)} />
           </div>
         </Container>
       </section>

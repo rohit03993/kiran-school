@@ -12,8 +12,8 @@ export async function POST(request: Request) {
   const email = body?.email?.trim() ?? "";
   const type = body?.type?.trim() ?? "";
   const message = body?.message?.trim() ?? "";
-  if (!name || !email || !type || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-    return NextResponse.json({ error: "Check the name, email, and enquiry type." }, { status: 400 });
+  if (!name || !type || (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))) {
+    return NextResponse.json({ error: "Check the name and the enquiry type." }, { status: 400 });
   }
   try {
     await getPrisma().enquiry.create({ data: { name, email, type, message } });

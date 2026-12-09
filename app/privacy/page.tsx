@@ -24,8 +24,8 @@ const sections = [
   {
     title: "What the website asks for",
     paragraphs: [
-      "You can read the site without giving your name. The enquiry form asks for four things: your name, your email, the type of enquiry, and your message. The types are Admissions, Campus visit, Careers, and General.",
-      "Those four things are saved for the school office so someone can reply. They are not shown on the public website.",
+      "You can read the site without giving your name. The enquiry form first asks what the note is about: Admissions, a campus visit, careers, or a general question. An admission note asks for the student, the parent, a mobile number, the class, the city, and the school. The other notes ask for a name, a mobile number, and the details that match that question.",
+      "Those answers are saved for the school office so someone can reply. They are not shown on the public website.",
       "After the form is saved, you may choose to open the same note in your own email app. That copy goes only to the address you send it to. The office email is drk3samainpuri@gmail.com.",
     ],
   },

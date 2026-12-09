@@ -28,7 +28,8 @@ export function EnquiryList({ initial }: { initial: Item[] }) {
             <div>
               <h2 className="text-xl font-semibold">{item.name}</h2>
               <p className="text-sm text-maroon">
-                {item.type} · {item.email}
+                {item.type}
+                {item.email ? ` · ${item.email}` : ""}
               </p>
             </div>
             <button
@@ -42,7 +43,7 @@ export function EnquiryList({ initial }: { initial: Item[] }) {
               Delete
             </button>
           </div>
-          {item.message ? <p className="mt-3 leading-6 text-ink/80">{item.message}</p> : null}
+          {item.message ? <p className="mt-3 whitespace-pre-line leading-6 text-ink/80">{item.message}</p> : null}
           <p className="mt-3 text-xs text-ink/50">{new Date(item.createdAt).toLocaleString()}</p>
         </article>
       ))}

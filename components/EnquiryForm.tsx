@@ -1,60 +1,106 @@
 "use client";
 
-import { FormEvent, useState } from "react";
+import { FormEvent, useState, type ReactNode } from "react";
 import { enquiryTypes } from "@/lib/data";
+
+const classes = ["Nursery", "LKG", "UKG", ...Array.from({ length: 12 }, (_, index) => `Class ${index + 1}`)];
+
+function digits(value: string) {
+  return value.replace(/\D/g, "");
+}
 
 export function EnquiryForm({
   tone = "panel",
   id = "enquiry",
   emailTo,
   initialType = "",
+  schools = [],
 }: {
   tone?: "panel" | "plain";
   id?: string;
   emailTo: string;
   initialType?: string;
+  schools?: string[];
 }) {
-  const [name, setName] = useState("");
-  const [email, setEmail] = useState("");
   const [type, setType] = useState(initialType);
+  const [studentName, setStudentName] = useState("");
+  const [name, setName] = useState("");
+  const [mobile, setMobile] = useState("");
+  const [email, setEmail] = useState("");
+  const [className, setClassName] = useState("");
+  const [city, setCity] = useState("");
+  const [school, setSchool] = useState("");
+  const [visitDate, setVisitDate] = useState("");
+  const [role, setRole] = useState("");
   const [message, setMessage] = useState("");
   const [error, setError] = useState("");
-  const [sent, setSent] = useState(false);
+  const [sent, setSent] = useState("");
+
+  function choose(next: string) {
+    setType(next);
+    setError("");
+  }
 
   async function onSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    if (!name.trim() || !email.trim() || !type) {
-      setError("Add your name, email, and the type of enquiry.");
+    const person = name.trim();
+    const phone = mobile.trim();
+    if (!type) {
+      setError("Choose what this enquiry is about.");
       return;
     }
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-      setError("Enter an email address that looks complete.");
+    if (digits(phone).length < 10) {
+      setError("Enter a mobile number with at least 10 digits.");
       return;
     }
+    const lines: string[] = [];
+    if (type === "Admissions") {
+      if (!studentName.trim() || !person || !className || !city.trim() || !school) {
+        setError("Add the student, the parent, the class, the city, and the school.");
+        return;
+      }
+      lines.push(`Student: ${studentName.trim()}`, `Parent: ${person}`, `Mobile: ${phone}`, `Class: ${className}`, `City: ${city.trim()}`, `School: ${school}`);
+    } else if (type === "Campus visit") {
+      if (!person || !school || !visitDate) {
+        setError("Add your name, the school, and the day you would like to visit.");
+        return;
+      }
+      lines.push(`Name: ${person}`, `Mobile: ${phone}`, `School: ${school}`, `Preferred day: ${visitDate}`);
+    } else if (type === "Careers") {
+      if (!person || !role.trim() || !school || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
+        setError("Add your name, email, the post you want, and the school.");
+        return;
+      }
+      lines.push(`Name: ${person}`, `Mobile: ${phone}`, `Email: ${email.trim()}`, `Post: ${role.trim()}`, `School: ${school}`);
+    } else {
+      if (!person || !message.trim() || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
+        setError("Add your name, email, and your question.");
+        return;
+      }
+      lines.push(`Name: ${person}`, `Mobile: ${phone}`, `Email: ${email.trim()}`);
+    }
+    if (message.trim()) lines.push("", message.trim());
+    const note = lines.join("\n");
     setError("");
-    await fetch("/api/enquiry", {
+    const response = await fetch("/api/enquiry", {
       method: "POST",
       headers: { "content-type": "application/json" },
-      body: JSON.stringify({ name, email, type, message }),
+      body: JSON.stringify({ name: person, email: email.trim(), type, message: note }),
     });
-    setSent(true);
+    if (!response.ok) {
+      setError("The form could not be sent. Please try again.");
+      return;
+    }
+    setSent(note);
   }
 
   if (sent) {
-    const mailto = `mailto:${emailTo}?subject=${encodeURIComponent(
-      `${type} from ${name}`,
-    )}&body=${encodeURIComponent(`${message}\n\n${name}\n${email}`)}`;
-
+    const mailto = `mailto:${emailTo}?subject=${encodeURIComponent(`${type} enquiry`)}&body=${encodeURIComponent(sent)}`;
     return (
       <div className="rounded-3xl bg-white p-6 text-ink" id={id}>
         <h3 className="text-xl font-semibold">Enquiry received</h3>
-        <p className="mt-2 text-sm leading-6 text-ink/75">
-          A copy is saved for the admin. You can also open your email app and send it directly.
-        </p>
-        <a
-          href={mailto}
-          className="mt-5 inline-flex rounded-full bg-gold px-5 py-2.5 text-sm font-semibold uppercase tracking-[0.12em] text-maroon"
-        >
+        <p className="mt-2 text-sm leading-6 text-ink/75">The office has this note. You can also open it in your email app.</p>
+        <a href={mailto} className="mt-5 inline-flex rounded-full bg-gold px-5 py-2.5 text-sm font-semibold text-maroon">
           Email this enquiry
         </a>
       </div>
@@ -62,73 +108,138 @@ export function EnquiryForm({
   }
 
   const label = tone === "panel" ? "text-white" : "text-ink";
-  const field =
-    "mt-1 w-full rounded-2xl border border-black/10 bg-white px-4 py-3 text-ink outline-none";
+  const field = "mt-1 w-full rounded-2xl border border-black/10 bg-white px-4 py-3 text-ink outline-none";
+  const askSchool = type === "Admissions" || type === "Campus visit" || type === "Careers";
 
   return (
     <form id={id} onSubmit={onSubmit} className="grid scroll-mt-32 gap-4" noValidate>
-      <label className={`text-sm font-medium ${label}`}>
-        Name
-        <input
-          className={field}
-          name="name"
-          autoComplete="name"
-          placeholder="Enter your name"
-          value={name}
-          onChange={(event) => setName(event.target.value)}
-        />
-      </label>
-      <label className={`text-sm font-medium ${label}`}>
-        Type of enquiry
-        <select
-          className={field}
-          name="type"
-          value={type}
-          onChange={(event) => setType(event.target.value)}
-        >
-          <option value="">Choose</option>
+      <fieldset>
+        <legend className={`text-sm font-semibold ${label}`}>What is this about?</legend>
+        <div className="mt-2 grid grid-cols-2 gap-2">
           {enquiryTypes.map((item) => (
-            <option key={item} value={item}>
+            <button
+              key={item}
+              type="button"
+              aria-pressed={type === item}
+              className={`rounded-2xl px-3 py-3 text-sm font-semibold ${type === item ? "bg-maroon text-white" : "bg-white text-maroon ring-1 ring-black/10"}`}
+              onClick={() => choose(item)}
+            >
               {item}
-            </option>
+            </button>
           ))}
-        </select>
-      </label>
-      <label className={`text-sm font-medium ${label}`}>
-        Email
-        <input
-          className={field}
-          type="email"
-          name="email"
-          autoComplete="email"
-          placeholder="Enter your email"
-          value={email}
-          onChange={(event) => setEmail(event.target.value)}
-        />
-      </label>
-      {tone === "plain" ? (
-        <label className={`text-sm font-medium ${label}`}>
-          Message
-          <textarea
-            className={`${field} min-h-32 resize-y`}
-            name="message"
-            placeholder="Which class are you asking about?"
-            value={message}
-            onChange={(event) => setMessage(event.target.value)}
-          />
-        </label>
+        </div>
+      </fieldset>
+
+      {type === "Admissions" ? (
+        <>
+          <Field label="Student name" className={label}>
+            <input className={field} value={studentName} autoComplete="name" onChange={(event) => setStudentName(event.target.value)} />
+          </Field>
+          <Field label="Parent name" className={label}>
+            <input className={field} value={name} autoComplete="name" onChange={(event) => setName(event.target.value)} />
+          </Field>
+          <Field label="Parent mobile number" className={label}>
+            <input className={field} value={mobile} inputMode="tel" autoComplete="tel" placeholder="+91" onChange={(event) => setMobile(event.target.value)} />
+          </Field>
+          <Field label="Class" className={label}>
+            <select className={field} value={className} onChange={(event) => setClassName(event.target.value)}>
+              <option value="">Choose a class</option>
+              {classes.map((item) => (
+                <option key={item} value={item}>
+                  {item}
+                </option>
+              ))}
+            </select>
+          </Field>
+          <Field label="City" className={label}>
+            <input className={field} value={city} autoComplete="address-level2" onChange={(event) => setCity(event.target.value)} />
+          </Field>
+        </>
       ) : null}
+
+      {type === "Campus visit" ? (
+        <>
+          <Field label="Your name" className={label}>
+            <input className={field} value={name} autoComplete="name" onChange={(event) => setName(event.target.value)} />
+          </Field>
+          <Field label="Mobile number" className={label}>
+            <input className={field} value={mobile} inputMode="tel" autoComplete="tel" placeholder="+91" onChange={(event) => setMobile(event.target.value)} />
+          </Field>
+          <Field label="Day you would like to visit" className={label}>
+            <input className={field} type="date" value={visitDate} onChange={(event) => setVisitDate(event.target.value)} />
+          </Field>
+        </>
+      ) : null}
+
+      {type === "Careers" ? (
+        <>
+          <Field label="Your name" className={label}>
+            <input className={field} value={name} autoComplete="name" onChange={(event) => setName(event.target.value)} />
+          </Field>
+          <Field label="Mobile number" className={label}>
+            <input className={field} value={mobile} inputMode="tel" autoComplete="tel" placeholder="+91" onChange={(event) => setMobile(event.target.value)} />
+          </Field>
+          <Field label="Email" className={label}>
+            <input className={field} type="email" value={email} autoComplete="email" onChange={(event) => setEmail(event.target.value)} />
+          </Field>
+          <Field label="Post you want" className={label}>
+            <input className={field} value={role} placeholder="For example, mathematics teacher" onChange={(event) => setRole(event.target.value)} />
+          </Field>
+        </>
+      ) : null}
+
+      {type === "General" ? (
+        <>
+          <Field label="Your name" className={label}>
+            <input className={field} value={name} autoComplete="name" onChange={(event) => setName(event.target.value)} />
+          </Field>
+          <Field label="Mobile number" className={label}>
+            <input className={field} value={mobile} inputMode="tel" autoComplete="tel" placeholder="+91" onChange={(event) => setMobile(event.target.value)} />
+          </Field>
+          <Field label="Email" className={label}>
+            <input className={field} type="email" value={email} autoComplete="email" onChange={(event) => setEmail(event.target.value)} />
+          </Field>
+        </>
+      ) : null}
+
+      {askSchool ? (
+        <Field label="Which school?" className={label}>
+          <select className={field} value={school} onChange={(event) => setSchool(event.target.value)}>
+            <option value="">Choose a school</option>
+            {schools.map((item) => (
+              <option key={item} value={item}>
+                {item}
+              </option>
+            ))}
+          </select>
+        </Field>
+      ) : null}
+
+      {type ? (
+        <Field label={type === "General" ? "Your question" : "Message"} className={label}>
+          <textarea className={`${field} min-h-28 resize-y`} value={message} onChange={(event) => setMessage(event.target.value)} />
+        </Field>
+      ) : null}
+
       {error ? (
         <p className={`text-sm font-medium ${tone === "panel" ? "text-gold" : "text-maroon"}`} role="alert">
           {error}
         </p>
       ) : null}
-      <button
-        type="submit"
-        className="justify-self-start rounded-full bg-gold px-7 py-3 text-sm font-semibold uppercase tracking-[0.12em] text-maroon"
-      >
-        Submit
-      </button>
+      {type ? (
+        <button type="submit" className="justify-self-start rounded-full bg-gold px-7 py-3 text-sm font-semibold text-maroon">
+          Submit
+        </button>
+      ) : null}
     </form>
+  );
+}
+
+function Field({ label, className, children }: { label: string; className: string; children: ReactNode }) {
+  return (
+    <label className={`text-sm font-medium ${className}`}>
+      {label}
+      {children}
+    </label>
   );
 }

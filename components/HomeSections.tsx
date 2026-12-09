@@ -366,7 +366,19 @@ function admissionContacts(body: string) {
   return { prose: prose.join(" "), lines };
 }
 
-export function JoinBand({ title, body, emailTo, image }: { title: string; body: string; emailTo: string; image?: string }) {
+export function JoinBand({
+  title,
+  body,
+  emailTo,
+  image,
+  schools = [],
+}: {
+  title: string;
+  body: string;
+  emailTo: string;
+  image?: string;
+  schools?: { name: string }[];
+}) {
   const { prose, lines } = admissionContacts(body);
 
   return (
@@ -394,9 +406,9 @@ export function JoinBand({ title, body, emailTo, image }: { title: string; body:
         </div>
         <div className="rounded-[24px] bg-[#FFF5E3] p-5 text-[#30002F] sm:p-6">
           <h3 className="font-display text-[1.55rem] font-bold leading-none tracking-tight">Apply for a class</h3>
-          <p className="mt-2 text-sm leading-6 text-[#30002F]/75">Name the class and the school in the message.</p>
-          <div className="mt-4 [&_button]:w-full sm:[&_button]:w-auto">
-            <EnquiryForm emailTo={emailTo} tone="plain" id="admission-enquiry" initialType="Admissions" />
+          <p className="mt-2 text-sm leading-6 text-[#30002F]/75">Choose the class and the school, then send the form.</p>
+          <div className="mt-4">
+            <EnquiryForm emailTo={emailTo} tone="plain" id="admission-enquiry" initialType="Admissions" schools={schools.map((school) => school.name)} />
           </div>
         </div>
       </Container>

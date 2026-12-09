@@ -33,7 +33,7 @@ export default async function HomePage() {
         text={site.toppers.text}
         groups={site.toppers.groups}
       />
-      <JoinBand {...site.join} emailTo={site.brand.email} />
+      <JoinBand {...site.join} emailTo={site.brand.email} schools={site.schools.items} />
       <News homeLead={site.insights.homeLead} homeAccent={site.insights.homeAccent} items={site.insights.items} />
     </main>
   );

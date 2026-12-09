@@ -2,7 +2,15 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import { notFound } from "next/navigation";
 import { Container, Pill } from "@/components/ui";
+import type { School } from "@/lib/data";
 import { getSite } from "@/lib/site";
+
+function findSchool(items: School[], slug: string) {
+  const exact = items.find((item) => item.slug === slug);
+  if (exact) return exact;
+  if (slug !== "adarsh-rashtriya-aavasiya-vidyalay") return undefined;
+  return items.find((item) => item.slug.toLowerCase() === "up-board" || /aavasiya/i.test(item.name));
+}
 
 export async function generateMetadata({
   params,
@@ -11,14 +19,14 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { slug } = await params;
   const { site } = await getSite();
-  const school = site.schools.items.find((item) => item.slug === slug);
+  const school = findSchool(site.schools.items, slug);
   return { title: school?.name ?? "School" };
 }
 
 export default async function SchoolPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const { site } = await getSite();
-  const school = site.schools.items.find((item) => item.slug === slug);
+  const school = findSchool(site.schools.items, slug);
   if (!school) notFound();
 
   return (
