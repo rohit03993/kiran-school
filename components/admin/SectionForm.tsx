@@ -35,11 +35,13 @@ function FieldControl({
   value,
   path,
   onChange,
+  prominent = false,
 }: {
   field: Field;
   value: unknown;
   path: (string | number)[];
   onChange: (path: (string | number)[], next: unknown) => void;
+  prominent?: boolean;
 }) {
   const label = <span className="text-sm font-semibold text-ink">{field.label}</span>;
 
@@ -81,46 +83,74 @@ function FieldControl({
 
   if (field.type === "image") {
     return (
-      <ImageField label={field.label} hint={field.hint} value={String(value ?? "")} onChange={(next) => onChange(path, next)} />
+      <ImageField
+        label={field.label}
+        hint={field.hint}
+        value={String(value ?? "")}
+        prominent={prominent}
+        onChange={(next) => onChange(path, next)}
+      />
     );
   }
 
   if (field.type === "list") {
     const items = Array.isArray(value) ? (value as Value[]) : [];
+    const photos = field.fields.filter((child) => child.type === "image");
+    const details = field.fields.filter((child) => child.type !== "image");
     return (
-      <div className="rounded-[24px] border border-black/10 p-4">
-        <div className="flex items-center justify-between gap-3">
+      <div className="rounded-[28px] bg-[#F3EEF5] p-3 sm:p-4">
+        <div className="flex flex-col gap-3 px-1 sm:flex-row sm:items-start sm:justify-between">
           <div>
-            <p className="font-semibold text-maroon">{field.label}</p>
-            {field.hint ? <p className="mt-1 text-xs leading-5 text-ink/55">{field.hint}</p> : null}
+            <p className="text-lg font-bold text-maroon">{field.label}</p>
+            <p className="mt-1 text-sm text-ink/60">
+              {items.length} on this list
+            </p>
+            {field.hint ? <p className="mt-1 max-w-xl text-sm leading-6 text-ink/70">{field.hint}</p> : null}
           </div>
           <button
             type="button"
-            className="shrink-0 rounded-full bg-white px-4 py-2 text-sm font-semibold text-maroon ring-1 ring-maroon/20"
-            onClick={() => onChange(path, [...items, blankItem(field.fields)])}
+            className="shrink-0 rounded-full bg-gold px-5 py-2.5 text-sm font-semibold text-maroon"
+            onClick={() => {
+              const next = blankItem(field.fields);
+              if (field.itemLabel === "School" && typeof next.slug === "string") next.slug = `new-school-${items.length + 1}`;
+              onChange(path, [...items, next]);
+            }}
           >
             Add {field.itemLabel.toLowerCase()}
           </button>
         </div>
         <div className="mt-4 space-y-4">
+          {items.length === 0 ? (
+            <p className="rounded-2xl bg-white px-4 py-6 text-sm text-ink/60">Nothing here yet. Press Add {field.itemLabel.toLowerCase()}.</p>
+          ) : null}
           {items.map((item, index) => (
-            <div key={index} className="rounded-2xl bg-mist p-4">
-              <div className="mb-3 flex items-center justify-between gap-3">
-                <p className="text-sm font-semibold text-maroon">{itemTitle(item, field.itemLabel, index)}</p>
-                <button
-                  type="button"
-                  className="shrink-0 text-sm font-semibold text-maroon"
-                  onClick={() => {
-                    const title = itemTitle(item, field.itemLabel, index);
-                    if (!window.confirm(`Remove “${title}”? It is removed from the site after you press Save.`)) return;
-                    onChange(path, items.filter((_, itemIndex) => itemIndex !== index));
-                  }}
-                >
-                  Remove
-                </button>
-              </div>
-              <div className="grid gap-4">
-                {field.fields.map((child) => (
+            <div key={index} className="overflow-hidden rounded-[28px] bg-white shadow-card">
+              {photos.map((child) => (
+                <FieldControl
+                  key={child.name}
+                  field={child}
+                  value={item?.[child.name]}
+                  path={[...path, index, child.name]}
+                  onChange={onChange}
+                  prominent
+                />
+              ))}
+              <div className="grid gap-4 p-4">
+                <div className="flex items-center justify-between gap-3">
+                  <p className="text-base font-bold text-maroon">{itemTitle(item, field.itemLabel, index)}</p>
+                  <button
+                    type="button"
+                    className="shrink-0 rounded-full px-3 py-1.5 text-sm font-semibold text-maroon ring-1 ring-maroon/20"
+                    onClick={() => {
+                      const title = itemTitle(item, field.itemLabel, index);
+                      if (!window.confirm(`Remove “${title}”? It is removed from the site after you press Save.`)) return;
+                      onChange(path, items.filter((_, itemIndex) => itemIndex !== index));
+                    }}
+                  >
+                    Remove
+                  </button>
+                </div>
+                {details.map((child) => (
                   <FieldControl
                     key={child.name}
                     field={child}
@@ -215,11 +245,13 @@ function ImageField({
   hint,
   value,
   onChange,
+  prominent = false,
 }: {
   label: string;
   hint?: string;
   value: string;
   onChange: (next: string) => void;
+  prominent?: boolean;
 }) {
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
@@ -258,6 +290,48 @@ function ImageField({
 
   const shown = preview || value;
 
+  const picker = (
+    <label className={`inline-flex cursor-pointer rounded-full px-4 py-2 text-sm font-semibold ${prominent ? "bg-gold text-maroon shadow-card" : "bg-maroon text-white"}`}>
+      {busy ? "Uploading…" : shown ? "Change photo" : "Upload photo"}
+      <input
+        type="file"
+        accept="image/jpeg,image/png,image/webp,.jpg,.jpeg,.png,.webp"
+        className="sr-only"
+        onChange={(event) => {
+          const file = event.target.files?.[0];
+          event.target.value = "";
+          if (file) upload(file);
+        }}
+      />
+    </label>
+  );
+
+  if (prominent) {
+    return (
+      <div>
+        <div className="relative bg-maroon">
+          {shown ? (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img
+              src={shown}
+              alt=""
+              className="h-56 w-full object-cover sm:h-64"
+              onError={() => setError("This photo is not opening. Upload it again, then press Save.")}
+            />
+          ) : (
+            <div className="grid h-56 place-items-center text-sm text-white/80 sm:h-64">No photo yet</div>
+          )}
+          <div className="absolute right-3 top-3">{picker}</div>
+        </div>
+        <div className="px-4 pt-3">
+          <p className="text-sm font-semibold text-ink">{label}</p>
+          {hint ? <p className="mt-1 text-xs leading-5 text-ink/55">{hint}</p> : null}
+          {error ? <p className="mt-2 text-sm font-medium text-maroon">{error}</p> : null}
+        </div>
+      </div>
+    );
+  }
+
   return (
     <div>
       <p className="text-sm font-semibold text-ink">{label}</p>
@@ -273,19 +347,7 @@ function ImageField({
         ) : (
           <div className="grid h-36 w-full max-w-xs place-items-center rounded-2xl bg-mist text-sm text-ink/50">No photo yet</div>
         )}
-        <label className="inline-flex cursor-pointer rounded-full bg-maroon px-4 py-2 text-sm font-semibold text-white">
-          {busy ? "Uploading…" : shown ? "Change photo" : "Upload photo"}
-          <input
-            type="file"
-            accept="image/jpeg,image/png,image/webp,.jpg,.jpeg,.png,.webp"
-            className="sr-only"
-            onChange={(event) => {
-              const file = event.target.files?.[0];
-              event.target.value = "";
-              if (file) upload(file);
-            }}
-          />
-        </label>
+        {picker}
       </div>
       {hint ? <p className="mt-2 text-xs leading-5 text-ink/55">{hint}</p> : null}
       <p className="mt-2 text-xs text-ink/60">Use a JPG, PNG, or WebP under 12 MB. A very large photo is made smaller before it is saved.</p>
@@ -327,6 +389,29 @@ export function SectionForm({
     setStatus(response.ok ? "Saved." : payload?.error || "Could not save.");
   }
 
+  function SaveBar() {
+    return (
+    <div className="flex flex-wrap items-center gap-4 rounded-full border border-black/10 bg-white px-3 py-3 shadow-card">
+      <button type="submit" className="rounded-full bg-gold px-6 py-3 text-sm font-semibold uppercase tracking-[0.12em] text-maroon" disabled={saving}>
+        {saving ? "Saving…" : "Save"}
+      </button>
+      {status === "Saved." ? (
+        <p className="text-sm font-medium text-maroon">
+          Saved.{" "}
+          <a className="underline" href={viewHref} target="_blank" rel="noreferrer">
+            Open this part of the website
+          </a>{" "}
+          and refresh the page.
+        </p>
+      ) : status ? (
+        <p className="text-sm font-medium text-maroon">{status}</p>
+      ) : (
+        <p className="text-sm text-ink/60">Nothing is public until you press Save.</p>
+      )}
+    </div>
+    );
+  }
+
   return (
     <form
       className="grid gap-5"
@@ -335,27 +420,11 @@ export function SectionForm({
         save();
       }}
     >
+      <SaveBar />
       {fields.map((field) => (
         <FieldControl key={field.name} field={field} value={value[field.name]} path={[field.name]} onChange={onChange} />
       ))}
-      <div className="sticky bottom-4 flex flex-wrap items-center gap-4 rounded-full border border-black/10 bg-white px-3 py-3 shadow-card">
-        <button type="submit" className="rounded-full bg-gold px-6 py-3 text-sm font-semibold uppercase tracking-[0.12em] text-maroon" disabled={saving}>
-          {saving ? "Saving…" : "Save"}
-        </button>
-        {status === "Saved." ? (
-          <p className="text-sm font-medium text-maroon">
-            Saved.{" "}
-            <a className="underline" href={viewHref} target="_blank" rel="noreferrer">
-              Open this part of the website
-            </a>{" "}
-            and refresh the page.
-          </p>
-        ) : status ? (
-          <p className="text-sm font-medium text-maroon">{status}</p>
-        ) : (
-          <p className="text-sm text-ink/60">Nothing is public until you press Save.</p>
-        )}
-      </div>
+      <SaveBar />
     </form>
   );
 }

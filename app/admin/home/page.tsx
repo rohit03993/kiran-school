@@ -28,7 +28,7 @@ const parts: { id: string; title: string; note: string; keys: SectionKey[] }[] =
   {
     id: "schools",
     title: "4. Schools",
-    note: "The school names and photos, then the line above the four circles. One photo is used on the slider, the circles, and the school page.",
+    note: "Change the heading, then each school photo. Add school puts another card in the row. One photo is used on the large pictures, the circles, and the school page.",
     keys: ["schools", "network"],
   },
   {
