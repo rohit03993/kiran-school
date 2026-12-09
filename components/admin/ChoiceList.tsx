@@ -42,6 +42,7 @@ export function PartFrame({
   note,
   prev,
   next,
+  wide = false,
   children,
 }: {
   backHref: string;
@@ -50,10 +51,11 @@ export function PartFrame({
   note: string;
   prev?: { href: string; title: string };
   next?: { href: string; title: string };
+  wide?: boolean;
   children: React.ReactNode;
 }) {
   return (
-    <div className="mx-auto max-w-3xl">
+    <div className={`mx-auto ${wide ? "max-w-5xl" : "max-w-3xl"}`}>
       <Link href={backHref} className="text-sm font-semibold text-maroon">
         {backLabel}
       </Link>

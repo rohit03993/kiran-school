@@ -298,7 +298,7 @@ function preparePhoto(file: File) {
   });
 }
 
-function ImageField({
+export function ImageField({
   label,
   hint,
   value,

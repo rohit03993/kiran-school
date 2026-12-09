@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { AdmissionsEditor } from "@/components/admin/AdmissionsEditor";
 import { ChoiceList, PartFrame } from "@/components/admin/ChoiceList";
 import { HashJump } from "@/components/admin/HashJump";
 import { SectionForm } from "@/components/admin/SectionForm";
@@ -60,7 +61,7 @@ const parts: { id: string; title: string; note: string; keys: SectionKey[] }[] =
   {
     id: "admissions",
     title: "Admissions",
-    note: "The heading, the background photo, and the phone numbers.",
+    note: "The left side is the heading and the phone buttons. The right side is the apply form.",
     keys: ["join"],
   },
   {
@@ -99,10 +100,12 @@ export default async function HomeEditorPage({ searchParams }: { searchParams: P
       backLabel="← All parts of the home page"
       title={current.title}
       note={current.note}
+      wide={current.id === "admissions"}
       prev={prev ? { href: `/admin/home?part=${prev.id}`, title: prev.title } : undefined}
       next={next ? { href: `/admin/home?part=${next.id}`, title: next.title } : undefined}
     >
       {current.keys.map((key) => {
+        if (key === "join") return <AdmissionsEditor key={key} initial={site.join} />;
         const definition = findSection(key);
         if (!definition) return null;
         return (

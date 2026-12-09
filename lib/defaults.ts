@@ -77,8 +77,12 @@ export const defaultSite = {
   },
   join: {
     title: "Admissions for 2026–27",
+    lead: "",
     body: "Ask about a class for the next session. Mainpuri: +91 94584 73347 or +91 83958 82403. ICSE desk: +91 74172 21513. Please name the class and the school.",
     image: "/gallery/campus-building.jpg",
+    phones: [] as { label: string; number: string }[],
+    formTitle: "Apply for a class",
+    formText: "Choose the class and the school, then send the form.",
   },
   insights: {
     homeLead: "News from",

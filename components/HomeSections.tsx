@@ -2,8 +2,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { directors, principals, type Guide, type School, type Stat } from "@/lib/data";
 import { EnquiryForm } from "./EnquiryForm";
+import { admissionView } from "@/lib/admission-band";
 import { RichHeading, RichText } from "./RichText";
-import { plainText } from "@/lib/rich-text";
 import { StatCard } from "./StatCard";
 import { ArrowIcon, Container, GoldBar, OutlineLink } from "./ui";
 
@@ -352,36 +352,28 @@ export function Team({
   );
 }
 
-function admissionContacts(body: string) {
-  const sentences = body.split(/(?<=\.)\s+/);
-  const prose: string[] = [];
-  const lines: { label: string; number: string }[] = [];
-  for (const sentence of sentences) {
-    const numbers = sentence.match(/\+\d[\d\s]{8,}\d/g);
-    if (!numbers) {
-      prose.push(sentence);
-      continue;
-    }
-    const label = sentence.split(/\+\d/)[0].replace(/[:\s]+$/, "").replace(/\s+or$/i, "") || "Call";
-    numbers.forEach((number) => lines.push({ label, number: number.replace(/\s+/g, " ").trim() }));
-  }
-  return { prose: prose.join(" "), lines };
-}
-
 export function JoinBand({
   title,
+  lead = "",
   body,
   emailTo,
   image,
+  phones = [],
+  formTitle = "Apply for a class",
+  formText = "Choose the class and the school, then send the form.",
   schools = [],
 }: {
   title: string;
+  lead?: string;
   body: string;
   emailTo: string;
   image?: string;
+  phones?: { label: string; number: string }[];
+  formTitle?: string;
+  formText?: string;
   schools?: { name: string }[];
 }) {
-  const { prose, lines } = admissionContacts(plainText(body));
+  const { prose, lines } = admissionView(body, phones);
 
   return (
     <section id="admissions" className="relative z-40 min-h-[340px] scroll-mt-24 overflow-hidden">
@@ -391,12 +383,13 @@ export function JoinBand({
         <div>
           <h2 className="max-w-xl text-[1.85rem] font-bold leading-tight tracking-tight text-[#E5BD65] lg:text-[3.15rem]">{title}</h2>
           <GoldBar className="mt-4" />
-          <div className="mt-4 max-w-xl text-sm leading-7 text-white/90 sm:text-base"><RichText value={prose || plainText(body)} /></div>
+          {lead ? <p className="mt-4 max-w-xl text-base leading-7 text-white/90">{lead}</p> : null}
+          {prose ? <div className="mt-4 max-w-xl text-sm leading-7 text-white/90 sm:text-base"><RichText value={prose} /></div> : null}
           {lines.length > 0 ? (
             <div className="mt-5 flex flex-wrap gap-2">
-              {lines.map((line) => (
+              {lines.map((line, index) => (
                 <a
-                  key={line.number}
+                  key={`${line.label}-${line.number}-${index}`}
                   href={`tel:${line.number.replace(/[^\d+]/g, "")}`}
                   className="rounded-full border border-[#E5BD65]/70 px-3 py-1.5 text-sm text-white"
                 >
@@ -407,8 +400,8 @@ export function JoinBand({
           ) : null}
         </div>
         <div className="rounded-[24px] bg-[#FFF5E3] p-5 text-[#30002F] sm:p-6">
-          <h3 className="font-display text-[1.55rem] font-bold leading-none tracking-tight">Apply for a class</h3>
-          <p className="mt-2 text-sm leading-6 text-[#30002F]/75">Choose the class and the school, then send the form.</p>
+          <h3 className="font-display text-[1.55rem] font-bold leading-none tracking-tight">{formTitle}</h3>
+          <p className="mt-2 text-sm leading-6 text-[#30002F]/75">{formText}</p>
           <div className="mt-4">
             <EnquiryForm emailTo={emailTo} tone="plain" id="admission-enquiry" initialType="Admissions" schools={schools.map((school) => school.name)} />
           </div>
