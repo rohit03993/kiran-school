@@ -25,7 +25,7 @@ export const adminGuide: AdminGuideGroup[] = [
       { href: "/admin/jobs", label: "Jobs", note: "The teaching posts." },
       { href: "/admin/contact", label: "Contact", note: "The words around the contact form." },
       { href: "/admin/edge", label: "Academics", note: "The academics page." },
-      { href: "/admin/enquiries", label: "Messages", note: "Forms sent by parents." },
+      { href: "/admin/enquiries", label: "Leads", note: "Forms parents send. Each card shows the class, the school, and the phone." },
       { href: "/admin/accounts", label: "Accounts", note: "Change the password, or add another person who can sign in." },
     ],
   },
