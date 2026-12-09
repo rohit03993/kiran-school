@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import { notFound } from "next/navigation";
+import { RichText } from "@/components/RichText";
 import { Container } from "@/components/ui";
 import { getSite } from "@/lib/site";
 
@@ -34,7 +35,7 @@ export default async function InsightPage({ params }: { params: Promise<{ slug: 
           <h1 className="mt-3 text-4xl font-bold tracking-tight sm:text-5xl">{item.title}</h1>
           <div className="mt-8 space-y-5 text-lg leading-8 text-ink/80">
             {item.body.filter(Boolean).map((paragraph) => (
-              <p key={paragraph}>{paragraph}</p>
+              <p key={paragraph}><RichText value={paragraph} /></p>
             ))}
           </div>
         </Container>

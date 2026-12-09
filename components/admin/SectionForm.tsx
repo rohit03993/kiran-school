@@ -2,12 +2,15 @@
 
 import { useState } from "react";
 import type { Field } from "@/lib/admin-sections";
+import { plainText } from "@/lib/rich-text";
+import { TextEditor } from "./TextEditor";
 
 type Value = Record<string, unknown>;
 
 function itemTitle(item: Value, fallback: string, index: number) {
   const named = item?.name || item?.title || item?.value || item?.label || item?.alt;
-  return typeof named === "string" && named.trim() ? named.trim() : `${fallback} ${index + 1}`;
+  const title = typeof named === "string" ? plainText(named).replace(/\s+/g, " ").trim() : "";
+  return title || `${fallback} ${index + 1}`;
 }
 
 function blankItem(fields: Field[]): Value {
@@ -227,11 +230,7 @@ function FieldControl({
       {label}
       {"hint" in field && field.hint ? <span className="mt-1 block text-xs leading-5 text-ink/55">{field.hint}</span> : null}
       {long ? (
-        <textarea
-          className="mt-2 min-h-28 w-full rounded-2xl border border-black/10 px-4 py-3 text-sm"
-          value={String(value ?? "")}
-          onChange={(event) => onChange(path, event.target.value)}
-        />
+        <TextEditor value={String(value ?? "")} onChange={(next) => onChange(path, next)} />
       ) : (
         <input
           className="mt-2 w-full rounded-2xl border border-black/10 px-4 py-3 text-sm"

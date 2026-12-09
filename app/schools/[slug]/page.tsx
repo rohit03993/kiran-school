@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import { notFound } from "next/navigation";
+import { RichText } from "@/components/RichText";
 import { Container, Pill } from "@/components/ui";
 import type { School } from "@/lib/data";
 import { getSite } from "@/lib/site";
@@ -45,7 +46,7 @@ export default async function SchoolPage({ params }: { params: Promise<{ slug: s
       <section className="bg-white py-14">
         <Container className="grid gap-10 lg:grid-cols-[1.2fr_0.8fr]">
           <div>
-            <p className="text-lg leading-8 text-ink/80">{school.blurb}</p>
+            <p className="text-lg leading-8 text-ink/80"><RichText value={school.blurb} /></p>
             <dl className="mt-8 grid gap-4 sm:grid-cols-2">
               <div className="rounded-2xl bg-mist p-5">
                 <dt className="text-xs font-semibold uppercase tracking-[0.14em] text-maroon">Grades</dt>

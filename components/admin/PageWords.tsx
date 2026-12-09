@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { TextEditor } from "./TextEditor";
 
 type PageItem = {
   slug: string;
@@ -29,10 +30,12 @@ export function PageWords({ items, index }: { items: PageItem[]; index: number }
             kicker,
             title,
             text,
-            paragraphs: paragraphs
-              .split(/\n\s*\n/)
-              .map((paragraph) => paragraph.trim())
-              .filter(Boolean),
+            paragraphs: /<(strong|a |br)\b/i.test(paragraphs)
+              ? [paragraphs]
+              : paragraphs
+                  .split(/\n\s*\n/)
+                  .map((paragraph) => paragraph.trim())
+                  .filter(Boolean),
           }
         : item,
     );
@@ -62,15 +65,14 @@ export function PageWords({ items, index }: { items: PageItem[]; index: number }
         <span className="text-sm font-semibold text-ink">Heading</span>
         <input className="mt-2 w-full rounded-2xl border border-black/10 px-4 py-3 text-sm" value={title} onChange={(event) => setTitle(event.target.value)} />
       </label>
-      <label className="mt-5 block">
+      <div className="mt-5">
         <span className="text-sm font-semibold text-ink">First sentence</span>
-        <textarea className="mt-2 min-h-24 w-full rounded-2xl border border-black/10 px-4 py-3 text-sm" value={text} onChange={(event) => setText(event.target.value)} />
-      </label>
-      <label className="mt-5 block">
+        <TextEditor value={text} onChange={setText} />
+      </div>
+      <div className="mt-5">
         <span className="text-sm font-semibold text-ink">The rest of the page</span>
-        <span className="mt-1 block text-xs text-ink/55">Leave a blank line between paragraphs.</span>
-        <textarea className="mt-2 min-h-64 w-full rounded-2xl border border-black/10 px-4 py-3 text-sm" value={paragraphs} onChange={(event) => setParagraphs(event.target.value)} />
-      </label>
+        <TextEditor value={paragraphs} onChange={setParagraphs} />
+      </div>
       {page.slug === "gallery" ? (
         <p className="mt-5 text-sm text-ink/70">
           The pictures on this page are changed under{" "}

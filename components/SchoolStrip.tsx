@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
 import type { School } from "@/lib/data";
+import { RichText } from "./RichText";
 import { ArrowIcon, GoldBar } from "./ui";
 
 export function SchoolStrip({
@@ -30,7 +31,7 @@ export function SchoolStrip({
       <div className="mx-auto max-w-[1200px] px-5 pb-6 sm:px-8 lg:pb-8">
         <h2 className="text-center text-[2rem] font-bold tracking-tight text-maroon sm:text-left sm:text-5xl">{title}</h2>
         <GoldBar className="mx-auto mt-4 sm:mx-0" />
-        <p className="mt-4 max-w-xl text-center text-ink/70 sm:text-left">{text}</p>
+        <p className="mt-4 max-w-xl text-center text-ink/70 sm:text-left"><RichText value={text} /></p>
       </div>
       <div className="mx-auto grid max-w-[1200px] grid-cols-1 gap-4 px-5 sm:px-8 md:grid-cols-2">
         {visible.map((school, itemIndex) => (

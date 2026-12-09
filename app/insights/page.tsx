@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { PageHero } from "@/components/PageHero";
+import { RichText } from "@/components/RichText";
 import { Container } from "@/components/ui";
 import { getSite } from "@/lib/site";
 
@@ -24,7 +25,7 @@ export default async function InsightsPage() {
                   {item.campus} · {item.date}
                 </p>
                 <h2 className="mt-2 text-2xl font-semibold tracking-tight group-hover:text-maroon">{item.title}</h2>
-                <p className="mt-2 text-ink/70">{item.excerpt}</p>
+                <p className="mt-2 text-ink/70"><RichText value={item.excerpt} /></p>
               </div>
             </Link>
           ))}

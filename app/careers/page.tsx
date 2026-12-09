@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { PageHero } from "@/components/PageHero";
+import { RichText } from "@/components/RichText";
 import { Container } from "@/components/ui";
 import { getSite } from "@/lib/site";
 
@@ -17,7 +18,7 @@ export default async function CareersPage() {
             <article key={job.title} className="grid gap-4 py-6 lg:grid-cols-[1.4fr_0.8fr_auto] lg:items-center">
               <div>
                 <h2 className="text-2xl font-semibold tracking-tight">{job.title}</h2>
-                <p className="mt-2 text-ink/75">{job.summary}</p>
+                <p className="mt-2 text-ink/75"><RichText value={job.summary} /></p>
               </div>
               <p className="text-sm font-medium text-maroon">
                 {job.campus}

@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { useState } from "react";
 import { topperGroups, topperSession, type TopperGroup } from "@/lib/toppers";
+import { RichText } from "./RichText";
 import { Container, GoldBar } from "./ui";
 
 export function Toppers({
@@ -36,7 +37,7 @@ export function Toppers({
             </p>
             <h2 className="mt-2 text-[1.85rem] font-bold leading-tight tracking-tight text-maroon sm:text-5xl">{title}</h2>
             <GoldBar className="mt-4" />
-            <p className="mt-4 max-w-2xl text-sm leading-7 text-[#333333]/80 sm:text-base">{text}</p>
+            <p className="mt-4 max-w-2xl text-sm leading-7 text-[#333333]/80 sm:text-base"><RichText value={text} /></p>
           </>
         ) : (
           <p className="text-sm font-semibold uppercase tracking-[0.14em] text-[#8C6418]">Session {session}</p>

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { PageHero } from "@/components/PageHero";
+import { RichText } from "@/components/RichText";
 import { Container } from "@/components/ui";
 import { getSite } from "@/lib/site";
 
@@ -15,7 +16,7 @@ export default async function CollaborationsPage() {
           {site.collaborations.items.map((partner) => (
             <article key={partner.name} className="rounded-[28px] border border-black/5 p-7">
               <h2 className="text-2xl font-semibold tracking-tight text-maroon">{partner.name}</h2>
-              <p className="mt-3 text-ink/75">{partner.note}</p>
+              <p className="mt-3 text-ink/75"><RichText value={partner.note} /></p>
             </article>
           ))}
         </Container>

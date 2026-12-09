@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import { notFound } from "next/navigation";
 import { PageHero } from "@/components/PageHero";
+import { RichText } from "@/components/RichText";
 import { Toppers } from "@/components/Toppers";
 import { Container } from "@/components/ui";
 import { groupPages } from "@/lib/group-pages";
@@ -41,7 +42,7 @@ export default async function GroupInfoPage({ params }: { params: Promise<{ slug
             </div>
           ) : null}
           {page.paragraphs.filter(Boolean).map((paragraph) => (
-            <p key={paragraph}>{paragraph}</p>
+            <p key={paragraph}><RichText value={paragraph} /></p>
           ))}
         </Container>
       </section>
