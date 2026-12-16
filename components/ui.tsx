@@ -73,10 +73,18 @@ export function ArrowIcon({ className = "h-4 w-4" }: { className?: string }) {
   );
 }
 
-export function Logo({ decorative = false, className = "" }: { decorative?: boolean; className?: string }) {
+export function Logo({
+  decorative = false,
+  className = "",
+  src = "/logo.png",
+}: {
+  decorative?: boolean;
+  className?: string;
+  src?: string;
+}) {
   return (
     <img
-      src="/logo.png"
+      src={src || "/logo.png"}
       alt={decorative ? "" : "Saujiyans Group of Institutions"}
       className={className || "h-14 w-14 rounded-full object-cover sm:h-16 sm:w-16 lg:h-[76px] lg:w-[76px]"}
     />

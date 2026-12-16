@@ -198,7 +198,7 @@ function StatIcon({ kind }: { kind: "cal" | "legacy" | "students" | "educators" 
 
 const figureKinds = ["cal", "legacy", "students", "educators"] as const;
 
-function Masthead({ photos, figures }: { photos: HeaderPhoto[]; figures: BannerFigure[] }) {
+function Masthead({ photos, figures, logo }: { photos: HeaderPhoto[]; figures: BannerFigure[]; logo: string }) {
   const [shot, setShot] = useState(0);
 
   useEffect(() => {
@@ -243,7 +243,7 @@ function Masthead({ photos, figures }: { photos: HeaderPhoto[]; figures: BannerF
       </svg>
       <div className="relative z-10 flex h-full items-center justify-center pr-[300px]">
         <Link href="/" className="shrink-0">
-          <Logo decorative className="h-[138px] w-[138px] rounded-full object-cover" />
+          <Logo decorative src={logo} className="h-[138px] w-[138px] rounded-full object-cover" />
         </Link>
         <svg viewBox="0 0 8 160" className="mx-2.5 h-[118px] w-[8px] shrink-0" aria-hidden="true">
           <defs>
@@ -345,7 +345,7 @@ function MenuLink({
   );
 }
 
-export function Header({ menu = defaultMenu }: { menu?: SiteMenu }) {
+export function Header({ menu = defaultMenu, logo = "/logo.png" }: { menu?: SiteMenu; logo?: string }) {
   const deskNav: MenuItem[] = (menu.items ?? []).filter((item) => item.label?.trim());
   const pathname = usePathname();
   const headerRef = useRef<HTMLElement>(null);
@@ -414,7 +414,7 @@ export function Header({ menu = defaultMenu }: { menu?: SiteMenu }) {
 
       <div data-mobile-bar className={`relative z-10 flex items-center bg-[#30002F] px-2 lg:hidden ${scrolled ? "h-20 gap-1.5" : "h-[100px] gap-2"}`}>
         <Link href="/" className="flex min-w-0 flex-1 items-center gap-1.5">
-          <Logo decorative className={`shrink-0 rounded-full object-cover ${scrolled ? "h-14 w-14" : "h-[78px] w-[78px]"}`} />
+          <Logo decorative src={logo} className={`shrink-0 rounded-full object-cover ${scrolled ? "h-14 w-14" : "h-[78px] w-[78px]"}`} />
           <span className="flex min-w-0 flex-1 flex-col justify-center text-center text-[#E5BD65]">
             <span className={`block whitespace-nowrap bg-gradient-to-b from-[#FFF8DC] via-[#F0D48A] to-[#A97828] bg-clip-text text-center font-display font-bold leading-none tracking-[0.02em] text-transparent ${scrolled ? "text-[length:min(1.9rem,calc((100vw-7.6rem)/6.2))]" : "text-[length:min(2.7rem,calc((100vw-8.7rem)/6.05))]"}`}>
               SAUJIYANS
@@ -447,7 +447,7 @@ export function Header({ menu = defaultMenu }: { menu?: SiteMenu }) {
       <div ref={frameRef} className="will-change-transform">
       <div ref={brandRef}>
         <div className="hidden lg:block">
-          <Masthead photos={menu.photos ?? []} figures={menu.figures ?? []} />
+          <Masthead photos={menu.photos ?? []} figures={menu.figures ?? []} logo={logo} />
         </div>
         <OfferStrip items={menu.top ?? []} onNavigate={() => setOpen(false)} />
       </div>

@@ -16,6 +16,11 @@ import { defaultMenu } from "./site-menu";
 import { topperGroups, topperSession } from "./toppers";
 
 export const defaultSite = {
+  settings: {
+    logo: "/logo.png",
+    favicon: "/logo.png",
+    homeTitle: "Saujiyans Group of Institutions",
+  },
   brand,
   hero: {
     line1: "Bringing",

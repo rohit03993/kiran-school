@@ -61,10 +61,12 @@ export function Footer({
   brand = defaultBrand,
   exploreLinks = explore,
   schoolLinks = schools,
+  logo = "/logo.png",
 }: {
   brand?: typeof defaultBrand;
   exploreLinks?: FooterLinkItem[];
   schoolLinks?: FooterLinkItem[];
+  logo?: string;
 }) {
   const year = new Date().getFullYear();
   const numbers = phones(brand.phone);
@@ -75,7 +77,7 @@ export function Footer({
       <div className="mx-auto grid max-w-[1100px] gap-8 px-4 py-8 sm:px-8 lg:grid-cols-[1.2fr_0.7fr_0.9fr] lg:py-12">
         <div>
           <div className="flex items-center gap-3">
-            <Logo className="h-14 w-14 rounded-full object-cover ring-2 ring-[#E5BD65]" />
+            <Logo src={logo} className="h-14 w-14 rounded-full object-cover ring-2 ring-[#E5BD65]" />
             <div className="min-w-0">
               <p className="font-display text-[1.35rem] font-bold leading-none tracking-[0.05em] text-[#E5BD65]">SAUJIYANS</p>
               <p className="mt-1 text-[10px] font-semibold uppercase tracking-[0.16em] text-[#F6E7C1]">Group of Institutions</p>

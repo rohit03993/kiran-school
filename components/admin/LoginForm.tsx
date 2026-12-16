@@ -3,7 +3,7 @@
 import { FormEvent, useState } from "react";
 import { Logo } from "@/components/ui";
 
-export function LoginForm() {
+export function LoginForm({ logo = "/logo.png" }: { logo?: string }) {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
@@ -30,7 +30,7 @@ export function LoginForm() {
   return (
     <main className="grid min-h-screen place-items-center bg-mist px-5">
       <form onSubmit={onSubmit} className="w-full max-w-md rounded-[28px] bg-white p-8 shadow-card">
-        <Logo />
+        <Logo src={logo} />
         <h1 className="mt-6 text-3xl font-bold tracking-tight text-maroon">Admin sign in</h1>
         <p className="mt-2 text-sm text-ink/70">Edit the site section by section. This page is not part of the public menu.</p>
         <label className="mt-6 block text-sm font-semibold">

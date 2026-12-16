@@ -28,14 +28,20 @@ const condensed = Oswald({
   weight: ["500", "600", "700"],
 });
 
-export const metadata: Metadata = {
-  title: {
-    default: "Dr. Kiran Saujiya Schools",
-    template: "%s · Dr. Kiran Saujiya Schools",
-  },
-  description:
-    "Dr. Kiran Saujiya Schools. Learning from the early years to Class 12, with CBSE, ICSE, and the Uttar Pradesh Board.",
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const { site } = await getSite();
+  const title = site.settings.homeTitle.trim() || "Saujiyans Group of Institutions";
+  const icon = site.settings.favicon || site.settings.logo || "/logo.png";
+  return {
+    title: {
+      default: title,
+      template: `%s · ${title}`,
+    },
+    description:
+      "Dr. Kiran Saujiya Schools. Learning from the early years to Class 12, with CBSE, ICSE, and the Uttar Pradesh Board.",
+    icons: { icon, apple: icon },
+  };
+}
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
   const path = (await headers()).get("x-pathname") ?? "";
@@ -49,9 +55,9 @@ export default async function RootLayout({ children }: { children: React.ReactNo
           children
         ) : (
           <>
-            <Header menu={site.menu} />
+            <Header menu={site.menu} logo={site.settings.logo || "/logo.png"} />
             {children}
-            <Footer brand={site.brand} exploreLinks={site.menu.footer} schoolLinks={site.menu.footerSchools} />
+            <Footer brand={site.brand} exploreLinks={site.menu.footer} schoolLinks={site.menu.footerSchools} logo={site.settings.logo || "/logo.png"} />
           </>
         )}
       </body>

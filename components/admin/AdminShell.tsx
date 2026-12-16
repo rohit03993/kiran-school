@@ -20,11 +20,13 @@ export function AdminShell({
   dbReady,
   pathname,
   leads = 0,
+  logo = "/logo.png",
 }: {
   children: React.ReactNode;
   dbReady: boolean;
   pathname: string;
   leads?: number;
+  logo?: string;
 }) {
   const onMenuPage = pathname.startsWith("/admin/pages/");
 
@@ -32,7 +34,7 @@ export function AdminShell({
     <div className="min-h-screen bg-mist lg:grid lg:grid-cols-[248px_1fr]">
       <aside className="bg-[#30002F] text-white lg:sticky lg:top-0 lg:flex lg:h-screen lg:flex-col">
         <Link href="/admin" className="flex items-center gap-3 px-4 py-4" aria-label="Admin home">
-          <Logo className="h-11 w-11 rounded-full object-cover ring-2 ring-[#E5BD65]" />
+          <Logo src={logo} className="h-11 w-11 rounded-full object-cover ring-2 ring-[#E5BD65]" />
           <span>
             <span className="block text-sm font-semibold leading-tight">Admin</span>
             <span className="block text-[11px] text-white/60">Saujiyans Group</span>

@@ -1,6 +1,6 @@
 export type Field =
   | { type: "text" | "textarea"; name: string; label: string; hint?: string }
-  | { type: "image"; name: string; label: string; hint?: string }
+  | { type: "image"; name: string; label: string; hint?: string; keep?: boolean }
   | { type: "lines"; name: string; label: string; hint?: string }
   | { type: "select"; name: string; label: string; options: string[]; optionLabels?: Record<string, string>; hint?: string }
   | { type: "list"; name: string; label: string; itemLabel: string; fields: Field[]; hint?: string };
@@ -20,6 +20,35 @@ const slideFields: Field[] = [
 ];
 
 export const adminSections: AdminSection[] = [
+  {
+    key: "settings",
+    label: "Site settings",
+    hint: "The round seal, the small picture in the browser tab, and the words in the home tab.",
+    group: "Other pages",
+    view: "/",
+    fields: [
+      {
+        type: "image",
+        name: "logo",
+        label: "Logo",
+        hint: "The round seal in the top bar, the footer, and the admin sign-in page. A square PNG keeps the gold edge clear.",
+        keep: true,
+      },
+      {
+        type: "image",
+        name: "favicon",
+        label: "Favicon",
+        hint: "The small picture beside the page name in the browser tab. The same seal, saved as a PNG, works well.",
+        keep: true,
+      },
+      {
+        type: "text",
+        name: "homeTitle",
+        label: "Home page title",
+        hint: "The words in the browser tab on the home page. Other pages put their own name in front of this line.",
+      },
+    ],
+  },
   {
     key: "brand",
     label: "Footer contact",

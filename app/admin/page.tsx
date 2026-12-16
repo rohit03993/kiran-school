@@ -7,7 +7,9 @@ import { getPrisma } from "@/lib/prisma";
 export const metadata: Metadata = { title: "Admin", robots: { index: false, follow: false } };
 
 export default async function AdminHomePage() {
-  const [home, other] = adminGuide;
+  const settings = adminGuide.find((group) => group.title === "Settings");
+  const home = adminGuide.find((group) => group.title === "Home page");
+  const other = adminGuide.find((group) => group.title === "Menu and other pages");
   let leads: { id: number; name: string; type: string; message: string; createdAt: string }[] = [];
   let total = 0;
   try {
@@ -56,11 +58,32 @@ export default async function AdminHomePage() {
         )}
       </section>
 
+      {settings ? (
+        <section className="mt-6">
+          <h2 className="text-sm font-semibold uppercase tracking-[0.12em] text-maroon">Settings</h2>
+          <ul className="mt-3 overflow-hidden rounded-[28px] bg-white shadow-card">
+            {settings.steps.map((step) => (
+              <li key={step.href}>
+                <Link href={step.href} className="block px-4 py-4 hover:bg-[#FFF8EA]">
+                  <span className="flex items-center gap-3">
+                    <span className="text-lg font-semibold text-maroon">{step.label}</span>
+                    <span className="ml-auto text-xl leading-none text-maroon/40" aria-hidden>
+                      ›
+                    </span>
+                  </span>
+                  <span className="mt-1 block text-sm text-ink/60">{step.note}</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ) : null}
+
       <div className="mt-8 grid gap-8 lg:grid-cols-2">
         <section>
           <h2 className="text-sm font-semibold uppercase tracking-[0.12em] text-maroon">Home page</h2>
           <ol className="mt-3 overflow-hidden rounded-[28px] bg-white shadow-card">
-            {home.steps.map((step, index) => (
+            {home?.steps.map((step, index) => (
               <li key={step.href} className="border-t border-black/5 first:border-t-0">
                 <Link href={step.href} className="block px-4 py-4 hover:bg-[#FFF8EA]">
                   <span className="flex items-center gap-4">
@@ -79,7 +102,7 @@ export default async function AdminHomePage() {
         <section>
           <h2 className="text-sm font-semibold uppercase tracking-[0.12em] text-maroon">Menu and office</h2>
           <ul className="mt-3 overflow-hidden rounded-[28px] bg-white shadow-card">
-            {other.steps.map((step) => (
+            {other?.steps.map((step) => (
               <li key={step.href} className="border-t border-black/5 first:border-t-0">
                 <Link href={step.href} className="block px-4 py-4 hover:bg-[#FFF8EA]">
                   <span className="flex items-center gap-3">

@@ -11,6 +11,12 @@ export type AdminGuideGroup = {
 
 export const adminGuide: AdminGuideGroup[] = [
   {
+    title: "Settings",
+    steps: [
+      { href: "/admin/settings", label: "Site settings", note: "Upload the logo and the tab icon, and set the home page title." },
+    ],
+  },
+  {
     title: "Home page",
     steps: [
       { href: "/admin/home", label: "Home page", note: "Pick one part. Only that part opens." },

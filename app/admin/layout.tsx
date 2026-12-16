@@ -6,7 +6,7 @@ import { getSite } from "@/lib/site";
 export default async function AdminLayout({ children }: { children: React.ReactNode }) {
   const path = (await headers()).get("x-pathname") ?? "";
   if (path.startsWith("/admin/login")) return children;
-  const { dbReady } = await getSite();
+  const { site, dbReady } = await getSite();
   let leads = 0;
   if (dbReady) {
     try {
@@ -16,7 +16,7 @@ export default async function AdminLayout({ children }: { children: React.ReactN
     }
   }
   return (
-    <AdminShell dbReady={dbReady} pathname={path} leads={leads}>
+    <AdminShell dbReady={dbReady} pathname={path} leads={leads} logo={site.settings.logo || "/logo.png"}>
       {children}
     </AdminShell>
   );

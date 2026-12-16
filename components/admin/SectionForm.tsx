@@ -215,6 +215,7 @@ function FieldControl({
         hint={field.hint}
         value={String(value ?? "")}
         prominent={prominent}
+        keepOriginal={Boolean(field.keep)}
         onChange={(next) => onChange(path, next)}
       />
     );
@@ -249,6 +250,20 @@ function FieldControl({
 
 const largestPhoto = 12 * 1024 * 1024;
 const longestSide = 1600;
+
+function checkedOriginal(file: File) {
+  const kind = file.type || "";
+  if (kind === "image/heic" || kind === "image/heif" || /\.heic$/i.test(file.name)) {
+    throw new Error("This is an iPhone HEIC photo. Save it as a JPG, then upload that JPG.");
+  }
+  if (!["image/jpeg", "image/png", "image/webp"].includes(kind)) {
+    throw new Error("Use a JPG, PNG, or WebP image.");
+  }
+  if (file.size > largestPhoto) {
+    throw new Error("Choose a photo under 12 MB. A 1 GB photo cannot be saved.");
+  }
+  return file;
+}
 
 function preparePhoto(file: File) {
   const kind = file.type || "";
@@ -304,12 +319,14 @@ export function ImageField({
   value,
   onChange,
   prominent = false,
+  keepOriginal = false,
 }: {
   label: string;
   hint?: string;
   value: string;
   onChange: (next: string) => void;
   prominent?: boolean;
+  keepOriginal?: boolean;
 }) {
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
@@ -321,7 +338,7 @@ export function ImageField({
     const local = URL.createObjectURL(file);
     setPreview(local);
     try {
-      const ready = await preparePhoto(file);
+      const ready = keepOriginal ? checkedOriginal(file) : await preparePhoto(file);
       const body = new FormData();
       body.set("file", ready);
       const response = await fetch("/api/admin/upload", { method: "POST", body });
@@ -350,7 +367,7 @@ export function ImageField({
 
   const picker = (
     <label className={`inline-flex cursor-pointer rounded-full px-4 py-2 text-sm font-semibold ${prominent ? "bg-gold text-maroon shadow-card" : "bg-maroon text-white"}`}>
-      {busy ? "Uploading…" : shown ? "Change photo" : "Upload photo"}
+      {busy ? "Uploading…" : shown ? (keepOriginal ? "Change image" : "Change photo") : keepOriginal ? "Upload image" : "Upload photo"}
       <input
         type="file"
         accept="image/jpeg,image/png,image/webp,.jpg,.jpeg,.png,.webp"
@@ -399,7 +416,7 @@ export function ImageField({
           <img
             src={shown}
             alt=""
-            className="h-36 w-full max-w-xs rounded-2xl object-cover ring-1 ring-black/10"
+            className={keepOriginal ? "h-28 w-28 rounded-full object-cover ring-2 ring-[#E5BD65]" : "h-36 w-full max-w-xs rounded-2xl object-cover ring-1 ring-black/10"}
             onError={() => setError("This photo is not opening. Upload it again, then press Save.")}
           />
         ) : (
@@ -408,7 +425,11 @@ export function ImageField({
         {picker}
       </div>
       {hint ? <p className="mt-2 text-xs leading-5 text-ink/55">{hint}</p> : null}
-      <p className="mt-2 text-xs text-ink/60">Use a JPG, PNG, or WebP under 12 MB. A very large photo is made smaller before it is saved.</p>
+      <p className="mt-2 text-xs text-ink/60">
+        {keepOriginal
+          ? "Use a JPG, PNG, or WebP under 12 MB. The picture is saved as you upload it."
+          : "Use a JPG, PNG, or WebP under 12 MB. A very large photo is made smaller before it is saved."}
+      </p>
       {error ? <p className="mt-2 text-sm font-medium text-maroon">{error}</p> : null}
     </div>
   );
