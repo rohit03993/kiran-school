@@ -49,31 +49,32 @@ export default async function AdminSchoolsPage({
   ];
 
   return (
-    <div className="mx-auto max-w-5xl">
+    <div className="mx-auto max-w-6xl">
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
-          <h1 className="text-3xl font-bold tracking-tight text-maroon">Schools</h1>
+          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-maroon/55">Daily work</p>
+          <h1 className="mt-2 text-3xl font-bold tracking-tight text-maroon">Schools</h1>
           <p className="mt-2 max-w-2xl text-ink/70">Open one school. Change its photo, logo, principal, phone, and words.</p>
         </div>
         <AddSchoolButton initial={schools} />
       </div>
 
-      <ul className="mt-6 grid gap-3 sm:grid-cols-2">
+      <ul className="mt-6 grid gap-4 sm:grid-cols-2">
         {schools.items.map((school) => (
           <li key={school.slug}>
-            <Link href={`/admin/schools?school=${encodeURIComponent(school.slug)}`} className="flex overflow-hidden rounded-[28px] bg-white shadow-card hover:bg-[#FFF8EA]">
+            <Link href={`/admin/schools?school=${encodeURIComponent(school.slug)}`} className="group block overflow-hidden rounded-[28px] bg-white shadow-card ring-1 ring-black/5 hover:ring-[#E5BD65]">
               {school.image ? (
                 // eslint-disable-next-line @next/next/no-img-element
-                <img src={school.image} alt="" className="h-28 w-28 shrink-0 object-cover sm:h-32 sm:w-36" />
+                <img src={school.image} alt="" className="h-40 w-full object-cover" />
               ) : (
-                <span className="grid h-28 w-28 shrink-0 place-items-center bg-mist text-xs text-ink/40 sm:h-32 sm:w-36">No photo</span>
+                <span className="grid h-40 w-full place-items-center bg-mist text-sm text-ink/40">No photo</span>
               )}
-              <span className="flex min-w-0 flex-1 flex-col justify-center px-4 py-3">
+              <span className="block px-5 py-4">
                 <span className="text-xs font-semibold uppercase tracking-[0.12em] text-maroon/60">
                   {school.board} · {school.city}
                 </span>
-                <span className="mt-1 text-lg font-bold text-maroon">{school.name}</span>
-                <span className="mt-1 text-sm font-semibold text-maroon">Edit this school ›</span>
+                <span className="mt-1 block text-lg font-bold text-maroon">{school.name}</span>
+                <span className="mt-3 inline-flex rounded-full bg-[#FFF6DE] px-3 py-1.5 text-sm font-semibold text-maroon">Edit this school</span>
               </span>
             </Link>
           </li>

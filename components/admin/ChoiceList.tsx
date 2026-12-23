@@ -10,22 +10,20 @@ export function ChoiceList({
   items: { href: string; title: string; note: string }[];
 }) {
   return (
-    <div className="mx-auto max-w-3xl">
-      <h1 className="text-3xl font-bold tracking-tight text-maroon">{title}</h1>
+    <div className="mx-auto max-w-5xl">
+      <p className="text-xs font-semibold uppercase tracking-[0.18em] text-maroon/55">Choose one part</p>
+      <h1 className="mt-2 text-3xl font-bold tracking-tight text-maroon">{title}</h1>
       <p className="mt-2 max-w-2xl text-ink/70">{intro}</p>
-      <ol className="mt-6 overflow-hidden rounded-[28px] bg-white shadow-card">
+      <ol className="mt-6 grid gap-3 sm:grid-cols-2">
         {items.map((item, index) => (
-          <li key={item.href} className="border-t border-black/5 first:border-t-0">
-            <Link href={item.href} className="flex items-center gap-4 px-4 py-4 hover:bg-[#FFF8EA] sm:px-6">
-              <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-[#FFF6DE] text-sm font-bold text-maroon">
+          <li key={item.href}>
+            <Link href={item.href} className="flex h-full items-start gap-4 rounded-[28px] bg-white p-5 shadow-card ring-1 ring-black/5 hover:ring-[#E5BD65]">
+              <span className="grid h-10 w-10 shrink-0 place-items-center rounded-2xl bg-[#30002F] text-sm font-bold text-[#E5BD65]">
                 {index + 1}
               </span>
               <span className="min-w-0">
                 <span className="block text-lg font-semibold text-maroon">{item.title}</span>
-                <span className="mt-0.5 block text-sm leading-5 text-ink/60">{item.note}</span>
-              </span>
-              <span className="ml-auto text-xl leading-none text-maroon/40" aria-hidden>
-                ›
+                <span className="mt-1 block text-sm leading-6 text-ink/60">{item.note}</span>
               </span>
             </Link>
           </li>
@@ -65,7 +63,7 @@ export function PartFrame({
       </div>
       <h1 className="mt-4 text-3xl font-bold tracking-tight text-maroon">{title}</h1>
       <p className="mt-2 text-ink/70">{note}</p>
-      <div className="mt-6 rounded-[28px] bg-white p-5 shadow-card sm:p-8">{children}</div>
+      <div className="mt-6 rounded-[28px] bg-white p-5 shadow-card ring-1 ring-black/5 sm:p-8">{children}</div>
     </div>
   );
 }

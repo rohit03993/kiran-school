@@ -8,7 +8,7 @@ export function SaveBar({
   viewHref?: string;
 }) {
   return (
-    <div className="mt-2 flex flex-wrap items-center gap-3 rounded-[24px] border border-black/10 bg-white px-3 py-3 shadow-card">
+    <div className="mt-2 flex flex-wrap items-center gap-3 rounded-[24px] bg-[#30002F] px-3 py-3 shadow-card">
       <button
         type="submit"
         className="rounded-full bg-gold px-6 py-3 text-sm font-semibold uppercase tracking-[0.12em] text-maroon disabled:opacity-60"
@@ -17,7 +17,7 @@ export function SaveBar({
         {saving ? "Saving…" : "Save"}
       </button>
       {status === "Saved." ? (
-        <p className="text-sm font-medium text-maroon">
+        <p className="text-sm font-medium text-white">
           Saved.
           {viewHref ? (
             <>
@@ -31,9 +31,9 @@ export function SaveBar({
           )}
         </p>
       ) : status ? (
-        <p className="text-sm font-medium text-maroon">{status}</p>
+        <p className="text-sm font-medium text-white">{status}</p>
       ) : (
-        <p className="text-sm text-ink/60">Nothing is public until you press Save.</p>
+        <p className="text-sm text-white/70">Nothing is public until you press Save.</p>
       )}
     </div>
   );

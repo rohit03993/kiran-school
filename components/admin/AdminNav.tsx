@@ -8,8 +8,8 @@ import { SignOut } from "./SignOut";
 
 function navClass(active: boolean) {
   return active
-    ? "flex items-center justify-between gap-2 rounded-xl bg-white px-3 py-2.5 text-sm font-semibold text-maroon shadow-sm"
-    : "flex items-center justify-between gap-2 rounded-xl px-3 py-2.5 text-sm text-white/90 hover:bg-white/10";
+    ? "flex items-center justify-between gap-2 rounded-2xl bg-white px-3 py-2.5 text-sm font-semibold text-maroon shadow-sm"
+    : "flex items-center justify-between gap-2 rounded-2xl px-3 py-2.5 text-sm text-white/85 hover:bg-white/10";
 }
 
 function isActive(pathname: string, href: string) {
@@ -37,8 +37,8 @@ export function AdminNav({
         Home
       </Link>
       {adminGuide.map((group) => (
-        <div key={group.title} className="mt-4">
-          <p className="px-3 pb-1 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#E5BD65]">{group.title}</p>
+        <div key={group.title} className="mt-5">
+          <p className="px-3 pb-2 text-[11px] font-semibold uppercase tracking-[0.16em] text-[#E5BD65]">{group.title}</p>
           {group.steps.map((step) => (
             <Link key={step.href} href={step.href} className={navClass(isActive(pathname, step.href))} onClick={() => setOpen(false)}>
               <span>{step.label}</span>
@@ -56,7 +56,7 @@ export function AdminNav({
 
   return (
     <>
-      <div className="sticky top-0 z-40 flex items-center justify-between gap-3 bg-[#30002F] px-4 py-3 text-white lg:hidden">
+      <div className="sticky top-0 z-40 flex items-center justify-between gap-3 border-b border-white/10 bg-[#2A041F] px-4 py-3 text-white lg:hidden">
         <Link href="/admin" className="flex items-center gap-3" aria-label="Admin home">
           <Logo src={logo} className="h-10 w-10 rounded-full object-cover ring-2 ring-[#E5BD65]" />
           <span>
@@ -74,19 +74,20 @@ export function AdminNav({
         </button>
       </div>
       {open ? (
-        <div className="bg-[#30002F] px-3 pb-4 text-white lg:hidden">
+        <div className="bg-[#2A041F] px-3 pb-4 text-white lg:hidden">
           <nav className="space-y-0.5">{links}</nav>
           <div className="mt-3 space-y-0.5 border-t border-white/10 pt-3">
             <Link href="/" className={navClass(false)} onClick={() => setOpen(false)}>
               View website
             </Link>
-            <SignOut className="block w-full rounded-xl px-3 py-2.5 text-left text-sm font-semibold text-[#E5BD65] hover:bg-white/10" />
+            <SignOut className="block w-full rounded-2xl px-3 py-2.5 text-left text-sm font-semibold text-[#E5BD65] hover:bg-white/10" />
           </div>
         </div>
       ) : null}
 
-      <aside className="hidden bg-[#30002F] text-white lg:sticky lg:top-0 lg:flex lg:h-screen lg:flex-col">
-        <Link href="/admin" className="flex items-center gap-3 px-4 py-4" aria-label="Admin home">
+      <aside className="hidden bg-[#2A041F] text-white lg:sticky lg:top-0 lg:flex lg:h-screen lg:flex-col">
+        <div className="h-1 bg-gradient-to-r from-[#8C6418] via-[#E5BD65] to-[#8C6418]" />
+        <Link href="/admin" className="flex items-center gap-3 px-5 py-5" aria-label="Admin home">
           <Logo src={logo} className="h-11 w-11 rounded-full object-cover ring-2 ring-[#E5BD65]" />
           <span>
             <span className="block text-sm font-semibold leading-tight">Admin</span>
@@ -98,7 +99,7 @@ export function AdminNav({
           <Link href="/" className={navClass(false)}>
             View website
           </Link>
-          <SignOut className="block w-full rounded-xl px-3 py-2.5 text-left text-sm font-semibold text-[#E5BD65] hover:bg-white/10" />
+          <SignOut className="block w-full rounded-2xl px-3 py-2.5 text-left text-sm font-semibold text-[#E5BD65] hover:bg-white/10" />
         </div>
       </aside>
     </>
