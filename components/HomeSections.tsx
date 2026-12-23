@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { directors, principals, type Guide, type School, type Stat } from "@/lib/data";
-import { EnquiryForm } from "./EnquiryForm";
+import { EnquiryForm, type FormLabels } from "./EnquiryForm";
 import { admissionView } from "@/lib/admission-band";
 import { RichHeading, RichText } from "./RichText";
 import { StatCard } from "./StatCard";
@@ -362,6 +362,7 @@ export function JoinBand({
   formTitle = "Apply for a class",
   formText = "Choose the class and the school, then send the form.",
   schools = [],
+  labels,
 }: {
   title: string;
   lead?: string;
@@ -372,6 +373,7 @@ export function JoinBand({
   formTitle?: string;
   formText?: string;
   schools?: { name: string }[];
+  labels?: FormLabels;
 }) {
   const { prose, lines } = admissionView(body, phones);
 
@@ -403,7 +405,7 @@ export function JoinBand({
           <h3 className="font-display text-[1.55rem] font-bold leading-none tracking-tight">{formTitle}</h3>
           <p className="mt-2 text-sm leading-6 text-[#30002F]/75">{formText}</p>
           <div className="mt-4">
-            <EnquiryForm emailTo={emailTo} tone="plain" id="admission-enquiry" initialType="Admissions" schools={schools.map((school) => school.name)} />
+            <EnquiryForm emailTo={emailTo} tone="plain" id="admission-enquiry" initialType="Admissions" schools={schools.map((school) => school.name)} labels={labels} />
           </div>
         </div>
       </Container>

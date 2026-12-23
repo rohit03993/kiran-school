@@ -23,7 +23,7 @@ export const adminSections: AdminSection[] = [
   {
     key: "settings",
     label: "Site settings",
-    hint: "The round seal, the small picture in the browser tab, and the words in the home tab.",
+    hint: "The round seal, the small picture in the browser tab, the words in the home tab, and the gold ribbon under the name.",
     group: "Other pages",
     view: "/",
     fields: [
@@ -46,6 +46,12 @@ export const adminSections: AdminSection[] = [
         name: "homeTitle",
         label: "Home page title",
         hint: "The words in the browser tab on the home page. Other pages put their own name in front of this line.",
+      },
+      {
+        type: "text",
+        name: "ribbon",
+        label: "Gold ribbon",
+        hint: "The gold line under the school name on a large screen. For example: A legacy of quality education, since 1995.",
       },
     ],
   },
@@ -74,6 +80,7 @@ export const adminSections: AdminSection[] = [
       { type: "text", name: "line2", label: "Second word" },
       { type: "text", name: "line3", label: "Third word", hint: "This word is shown in italic." },
       { type: "text", name: "accent", label: "Last word" },
+      { type: "text", name: "applyLabel", label: "Gold Apply button", hint: "The gold button under the banner. For example: Apply for 2027–28." },
       { type: "list", name: "slides", label: "Banner photos", itemLabel: "Photo", hint: "These play one after another in the large picture.", fields: slideFields },
     ],
   },
@@ -296,13 +303,13 @@ export const adminSections: AdminSection[] = [
   {
     key: "leaders",
     label: "Leaders",
-    hint: "The three names on the home page, and the full notes on the leadership page.",
+    hint: "The leaders on the home page, and the full notes on the leadership page.",
     group: "People",
     view: "/#leadership",
     fields: [
       { type: "text", name: "kicker", label: "Small label on the leadership page" },
       { type: "text", name: "title", label: "Heading on the leadership page" },
-      { type: "textarea", name: "text", label: "Sentence on the leadership page" },
+      { type: "textarea", name: "text", label: "Sentence on the leadership page", hint: "This is the line under the heading. For example: The leaders are above. Each school principal is listed once below." },
       {
         type: "list",
         name: "items",
@@ -532,6 +539,36 @@ adminSections.push(
     ],
   },
 );
+
+adminSections.push({
+  key: "form",
+  label: "Enquiry form",
+  hint: "The question names on the apply form, on the home page and on the contact page.",
+  group: "Other pages",
+  view: "/contact",
+  fields: [
+    { type: "text", name: "about", label: "First question" },
+    { type: "text", name: "studentName", label: "Student name" },
+    { type: "text", name: "parentName", label: "Parent name" },
+    { type: "text", name: "parentMobile", label: "Parent mobile number" },
+    { type: "text", name: "className", label: "Class" },
+    { type: "text", name: "chooseClass", label: "Empty class choice" },
+    { type: "text", name: "city", label: "City" },
+    { type: "text", name: "yourName", label: "Your name" },
+    { type: "text", name: "mobile", label: "Mobile number" },
+    { type: "text", name: "visitDay", label: "Visit day" },
+    { type: "text", name: "email", label: "Email" },
+    { type: "text", name: "post", label: "Post you want" },
+    { type: "text", name: "school", label: "Which school?" },
+    { type: "text", name: "chooseSchool", label: "Empty school choice" },
+    { type: "text", name: "question", label: "Your question" },
+    { type: "text", name: "message", label: "Message" },
+    { type: "text", name: "submit", label: "Submit button" },
+    { type: "text", name: "receivedTitle", label: "Thank-you heading" },
+    { type: "text", name: "receivedText", label: "Thank-you sentence" },
+    { type: "text", name: "emailButton", label: "Email button" },
+  ],
+});
 
 export function findSection(key: string) {
   return adminSections.find((section) => section.key === key);

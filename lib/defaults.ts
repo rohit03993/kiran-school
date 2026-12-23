@@ -20,6 +20,7 @@ export const defaultSite = {
     logo: "/logo.png",
     favicon: "/logo.png",
     homeTitle: "Saujiyans Group of Institutions",
+    ribbon: "A legacy of quality education, since 1995",
   },
   brand,
   hero: {
@@ -27,6 +28,7 @@ export const defaultSite = {
     line2: "the",
     line3: "Future",
     accent: "Forward",
+    applyLabel: "Apply for 2027–28",
     slides: heroSlides,
   },
   intro: {
@@ -100,7 +102,7 @@ export const defaultSite = {
   leaders: {
     kicker: "Leadership",
     title: "Who guides the teaching",
-    text: "The Director, the Managing Director, and the Vice Chairperson look after the group. The four principals are listed below them.",
+    text: "The leaders are above. Each school principal is listed once below.",
     items: leaders,
     directors,
     principals,
@@ -144,6 +146,28 @@ export const defaultSite = {
     text: "Admission, a visit, or a teaching post. The note is kept for the office and can also open an email.",
     asideTitle: "Mainpuri office",
     asideText: "Ashok Nagar, Kurawali Road, Mainpuri, Uttar Pradesh 205001. ICSE desk: +91 74172 21513, drksaicsemainpuri23@gmail.com.",
+  },
+  form: {
+    about: "What is this about?",
+    studentName: "Student name",
+    parentName: "Parent name",
+    parentMobile: "Parent mobile number",
+    className: "Class",
+    chooseClass: "Choose a class",
+    city: "City",
+    yourName: "Your name",
+    mobile: "Mobile number",
+    visitDay: "Day you would like to visit",
+    email: "Email",
+    post: "Post you want",
+    school: "Which school?",
+    chooseSchool: "Choose a school",
+    question: "Your question",
+    message: "Message",
+    submit: "Submit",
+    receivedTitle: "Enquiry received",
+    receivedText: "The office has this note. You can also open it in your email app.",
+    emailButton: "Email this enquiry",
   },
 };
 

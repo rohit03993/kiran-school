@@ -2,8 +2,11 @@
 
 import { FormEvent, useState, type ReactNode } from "react";
 import { enquiryTypes } from "@/lib/data";
+import { defaultSite } from "@/lib/defaults";
 
 const classes = ["Nursery", "LKG", "UKG", ...Array.from({ length: 12 }, (_, index) => `Class ${index + 1}`)];
+
+export type FormLabels = typeof defaultSite.form;
 
 function digits(value: string) {
   return value.replace(/\D/g, "");
@@ -15,13 +18,16 @@ export function EnquiryForm({
   emailTo,
   initialType = "",
   schools = [],
+  labels = defaultSite.form,
 }: {
   tone?: "panel" | "plain";
   id?: string;
   emailTo: string;
   initialType?: string;
   schools?: string[];
+  labels?: FormLabels;
 }) {
+  const words = { ...defaultSite.form, ...labels };
   const [type, setType] = useState(initialType);
   const [studentName, setStudentName] = useState("");
   const [name, setName] = useState("");
@@ -98,10 +104,10 @@ export function EnquiryForm({
     const mailto = `mailto:${emailTo}?subject=${encodeURIComponent(`${type} enquiry`)}&body=${encodeURIComponent(sent)}`;
     return (
       <div className="rounded-3xl bg-white p-6 text-ink" id={id}>
-        <h3 className="text-xl font-semibold">Enquiry received</h3>
-        <p className="mt-2 text-sm leading-6 text-ink/75">The office has this note. You can also open it in your email app.</p>
+        <h3 className="text-xl font-semibold">{words.receivedTitle}</h3>
+        <p className="mt-2 text-sm leading-6 text-ink/75">{words.receivedText}</p>
         <a href={mailto} className="mt-5 inline-flex rounded-full bg-gold px-5 py-2.5 text-sm font-semibold text-maroon">
-          Email this enquiry
+          {words.emailButton}
         </a>
       </div>
     );
@@ -114,7 +120,7 @@ export function EnquiryForm({
   return (
     <form id={id} onSubmit={onSubmit} className="grid scroll-mt-32 gap-4" noValidate>
       <fieldset>
-        <legend className={`text-sm font-semibold ${label}`}>What is this about?</legend>
+        <legend className={`text-sm font-semibold ${label}`}>{words.about}</legend>
         <div className="mt-2 grid grid-cols-2 gap-2">
           {enquiryTypes.map((item) => (
             <button
@@ -132,18 +138,18 @@ export function EnquiryForm({
 
       {type === "Admissions" ? (
         <>
-          <Field label="Student name" className={label}>
+          <Field label={words.studentName} className={label}>
             <input className={field} value={studentName} autoComplete="name" onChange={(event) => setStudentName(event.target.value)} />
           </Field>
-          <Field label="Parent name" className={label}>
+          <Field label={words.parentName} className={label}>
             <input className={field} value={name} autoComplete="name" onChange={(event) => setName(event.target.value)} />
           </Field>
-          <Field label="Parent mobile number" className={label}>
+          <Field label={words.parentMobile} className={label}>
             <input className={field} value={mobile} inputMode="tel" autoComplete="tel" placeholder="+91" onChange={(event) => setMobile(event.target.value)} />
           </Field>
-          <Field label="Class" className={label}>
+          <Field label={words.className} className={label}>
             <select className={field} value={className} onChange={(event) => setClassName(event.target.value)}>
-              <option value="">Choose a class</option>
+              <option value="">{words.chooseClass}</option>
               {classes.map((item) => (
                 <option key={item} value={item}>
                   {item}
@@ -151,7 +157,7 @@ export function EnquiryForm({
               ))}
             </select>
           </Field>
-          <Field label="City" className={label}>
+          <Field label={words.city} className={label}>
             <input className={field} value={city} autoComplete="address-level2" onChange={(event) => setCity(event.target.value)} />
           </Field>
         </>
@@ -159,13 +165,13 @@ export function EnquiryForm({
 
       {type === "Campus visit" ? (
         <>
-          <Field label="Your name" className={label}>
+          <Field label={words.yourName} className={label}>
             <input className={field} value={name} autoComplete="name" onChange={(event) => setName(event.target.value)} />
           </Field>
-          <Field label="Mobile number" className={label}>
+          <Field label={words.mobile} className={label}>
             <input className={field} value={mobile} inputMode="tel" autoComplete="tel" placeholder="+91" onChange={(event) => setMobile(event.target.value)} />
           </Field>
-          <Field label="Day you would like to visit" className={label}>
+          <Field label={words.visitDay} className={label}>
             <input className={field} type="date" value={visitDate} onChange={(event) => setVisitDate(event.target.value)} />
           </Field>
         </>
@@ -173,16 +179,16 @@ export function EnquiryForm({
 
       {type === "Careers" ? (
         <>
-          <Field label="Your name" className={label}>
+          <Field label={words.yourName} className={label}>
             <input className={field} value={name} autoComplete="name" onChange={(event) => setName(event.target.value)} />
           </Field>
-          <Field label="Mobile number" className={label}>
+          <Field label={words.mobile} className={label}>
             <input className={field} value={mobile} inputMode="tel" autoComplete="tel" placeholder="+91" onChange={(event) => setMobile(event.target.value)} />
           </Field>
-          <Field label="Email" className={label}>
+          <Field label={words.email} className={label}>
             <input className={field} type="email" value={email} autoComplete="email" onChange={(event) => setEmail(event.target.value)} />
           </Field>
-          <Field label="Post you want" className={label}>
+          <Field label={words.post} className={label}>
             <input className={field} value={role} placeholder="For example, mathematics teacher" onChange={(event) => setRole(event.target.value)} />
           </Field>
         </>
@@ -190,22 +196,22 @@ export function EnquiryForm({
 
       {type === "General" ? (
         <>
-          <Field label="Your name" className={label}>
+          <Field label={words.yourName} className={label}>
             <input className={field} value={name} autoComplete="name" onChange={(event) => setName(event.target.value)} />
           </Field>
-          <Field label="Mobile number" className={label}>
+          <Field label={words.mobile} className={label}>
             <input className={field} value={mobile} inputMode="tel" autoComplete="tel" placeholder="+91" onChange={(event) => setMobile(event.target.value)} />
           </Field>
-          <Field label="Email" className={label}>
+          <Field label={words.email} className={label}>
             <input className={field} type="email" value={email} autoComplete="email" onChange={(event) => setEmail(event.target.value)} />
           </Field>
         </>
       ) : null}
 
       {askSchool ? (
-        <Field label="Which school?" className={label}>
+        <Field label={words.school} className={label}>
           <select className={field} value={school} onChange={(event) => setSchool(event.target.value)}>
-            <option value="">Choose a school</option>
+            <option value="">{words.chooseSchool}</option>
             {schools.map((item) => (
               <option key={item} value={item}>
                 {item}
@@ -216,7 +222,7 @@ export function EnquiryForm({
       ) : null}
 
       {type ? (
-        <Field label={type === "General" ? "Your question" : "Message"} className={label}>
+        <Field label={type === "General" ? words.question : words.message} className={label}>
           <textarea className={`${field} min-h-28 resize-y`} value={message} onChange={(event) => setMessage(event.target.value)} />
         </Field>
       ) : null}
@@ -228,7 +234,7 @@ export function EnquiryForm({
       ) : null}
       {type ? (
         <button type="submit" className="justify-self-start rounded-full bg-gold px-7 py-3 text-sm font-semibold text-maroon">
-          Submit
+          {words.submit}
         </button>
       ) : null}
     </form>

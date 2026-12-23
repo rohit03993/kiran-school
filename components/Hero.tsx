@@ -7,13 +7,13 @@ import { ArrowIcon } from "./ui";
 
 type Slide = { src: string; alt: string };
 
-function ApplyLink() {
+function ApplyLink({ label }: { label: string }) {
   return (
     <Link
       href="#admissions"
       className="inline-flex items-center gap-3 rounded-full border border-gold bg-gold py-1.5 pl-6 pr-1.5 text-sm font-semibold uppercase tracking-[0.14em] text-maroon transition hover:bg-[#C4A046]"
     >
-      Apply for 2026–27
+      {label}
       <span className="grid h-9 w-9 place-items-center rounded-full bg-maroon text-gold">
         <ArrowIcon className="h-3.5 w-3.5" />
       </span>
@@ -31,13 +31,16 @@ export function Hero({
   accent,
   line3,
   slides,
+  applyLabel = "Apply for 2027–28",
 }: {
   line1: string;
   line2: string;
   accent: string;
   line3: string;
   slides: Slide[];
+  applyLabel?: string;
 }) {
+  const button = applyLabel.trim() || "Apply for 2027–28";
   const mediaRef = useRef<HTMLDivElement>(null);
   const [index, setIndex] = useState(0);
 
@@ -126,7 +129,7 @@ export function Hero({
   }
 
   return (
-    <section id="home" className="relative flex flex-col scroll-mt-24 pb-8 lg:block lg:h-[170vh] lg:pb-0">
+    <section id="home" className="relative flex flex-col scroll-mt-24 pb-4 lg:block lg:h-[170vh] lg:pb-0">
       <div
         className="pointer-events-none absolute inset-0"
         style={{
@@ -147,7 +150,7 @@ export function Hero({
           ) : null}
         </h1>
         <div className="mt-8 lg:pl-[70px]">
-          <ApplyLink />
+          <ApplyLink label={button} />
         </div>
       </div>
 
@@ -201,8 +204,8 @@ export function Hero({
           </button>
         </div>
       </div>
-      <div className="relative z-10 order-2 mt-5 flex justify-center px-4 lg:hidden">
-        <ApplyLink />
+      <div className="relative z-10 order-2 mt-5 flex justify-center px-4 pb-1 lg:hidden">
+        <ApplyLink label={button} />
       </div>
     </section>
   );

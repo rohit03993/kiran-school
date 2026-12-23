@@ -10,7 +10,7 @@ export default async function LeadershipPage() {
   const { site } = await getSite();
   return (
     <main id="content">
-      <PageHero kicker={site.leaders.kicker} title={site.leaders.title} text="The three leaders are above. Each school principal is listed once below." />
+      <PageHero kicker={site.leaders.kicker} title={site.leaders.title} text={site.leaders.text} />
       <section className="bg-white py-16">
         <Container>
           <div className="flex flex-wrap justify-center gap-4">

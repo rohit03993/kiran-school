@@ -3,6 +3,7 @@ import { Cinzel, Oswald, Plus_Jakarta_Sans } from "next/font/google";
 import { headers } from "next/headers";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
+import { PhoneFigures } from "@/components/PhoneFigures";
 import { getSite } from "@/lib/site";
 import "./globals.css";
 
@@ -46,6 +47,7 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
   const path = (await headers()).get("x-pathname") ?? "";
   const admin = path.startsWith("/admin");
+  const home = path === "/" || path === "";
   const { site } = await getSite();
 
   return (
@@ -55,7 +57,12 @@ export default async function RootLayout({ children }: { children: React.ReactNo
           children
         ) : (
           <>
-            <Header menu={site.menu} logo={site.settings.logo || "/logo.png"} />
+            <Header menu={site.menu} logo={site.settings.logo || "/logo.png"} ribbon={site.settings.ribbon || "A legacy of quality education, since 1995"} />
+            {home ? null : (
+              <div className="lg:hidden pt-[var(--site-header)]">
+                <PhoneFigures figures={site.menu.figures} />
+              </div>
+            )}
             {children}
             <Footer brand={site.brand} exploreLinks={site.menu.footer} schoolLinks={site.menu.footerSchools} logo={site.settings.logo || "/logo.png"} />
           </>

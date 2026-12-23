@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import type { BannerFigure, HeaderPhoto, MenuItem, SiteMenu, TopLink } from "@/lib/site-menu";
 import { defaultMenu } from "@/lib/site-menu";
+import { CountFigure, useFigureCycle } from "./CountFigure";
 import { Logo } from "./ui";
 
 function NavIcon({ name }: { name: string }) {
@@ -198,8 +199,9 @@ function StatIcon({ kind }: { kind: "cal" | "legacy" | "students" | "educators" 
 
 const figureKinds = ["cal", "legacy", "students", "educators"] as const;
 
-function Masthead({ photos, figures, logo }: { photos: HeaderPhoto[]; figures: BannerFigure[]; logo: string }) {
+function Masthead({ photos, figures, logo, ribbon }: { photos: HeaderPhoto[]; figures: BannerFigure[]; logo: string; ribbon: string }) {
   const [shot, setShot] = useState(0);
+  const active = useFigureCycle(figures.length);
 
   useEffect(() => {
     const timer = window.setInterval(() => {
@@ -271,14 +273,19 @@ function Masthead({ photos, figures, logo }: { photos: HeaderPhoto[]; figures: B
               <span className="h-px w-8 bg-[#E5BD65] xl:w-14 2xl:w-16" />
             </span>
             <span className="mt-1.5 inline-flex h-6 min-w-[16rem] items-center justify-center bg-gradient-to-b from-[#F8E3A4] to-[#C4963A] px-5 font-display text-[10px] font-bold uppercase tracking-[0.12em] text-[#2A041F] xl:h-7 xl:min-w-[22rem] xl:text-[12px] 2xl:min-w-[28rem] 2xl:text-[13px] [clip-path:polygon(12px_0,calc(100%-12px)_0,100%_50%,calc(100%-12px)_100%,12px_100%,0_50%)]">
-              A legacy of quality education, since 1995
+              {ribbon}
             </span>
           </Link>
-          <div className="flex shrink-0 items-center rounded-2xl border border-[#E5BD65] bg-[#1A0616]/45 px-2 py-1.5 text-[#E5BD65] xl:px-3 xl:py-2">
+          <div className="flex shrink-0 items-stretch gap-1 rounded-2xl border border-[#E5BD65] bg-[#1A0616]/45 p-1.5 text-[#E5BD65] xl:gap-1.5 xl:p-2">
             {figures.map((stat, index) => (
-              <div key={`${stat.value}-${index}`} className="flex w-[56px] flex-col items-center text-center xl:w-[72px] 2xl:w-[80px]">
+              <div
+                key={`${stat.value}-${index}`}
+                className={`figure-live flex w-[62px] flex-col items-center justify-center rounded-xl px-1 py-1.5 text-center xl:w-[78px] 2xl:w-[86px] ${
+                  active === index ? "is-on bg-[#E5BD65]/18" : ""
+                }`}
+              >
                 <StatIcon kind={stat.kind && figureKinds.includes(stat.kind) ? stat.kind : figureKinds[index % figureKinds.length]} />
-                <span className="mt-1 font-display text-[14px] font-bold leading-none xl:text-[18px] 2xl:text-[20px]">{stat.value}</span>
+                <CountFigure value={stat.value} className="mt-1 font-display text-[15px] font-bold leading-none xl:text-[19px] 2xl:text-[21px]" />
                 <span className="mt-1 max-w-[76px] font-condensed text-[10px] font-medium leading-tight text-[#F3DC96] xl:text-[11px]">
                   {stat.label}
                 </span>
@@ -345,7 +352,7 @@ function MenuLink({
   );
 }
 
-export function Header({ menu = defaultMenu, logo = "/logo.png" }: { menu?: SiteMenu; logo?: string }) {
+export function Header({ menu = defaultMenu, logo = "/logo.png", ribbon = "A legacy of quality education, since 1995" }: { menu?: SiteMenu; logo?: string; ribbon?: string }) {
   const deskNav: MenuItem[] = (menu.items ?? []).filter((item) => item.label?.trim());
   const pathname = usePathname();
   const headerRef = useRef<HTMLElement>(null);
@@ -447,7 +454,7 @@ export function Header({ menu = defaultMenu, logo = "/logo.png" }: { menu?: Site
       <div ref={frameRef} className="will-change-transform">
       <div ref={brandRef}>
         <div className="hidden lg:block">
-          <Masthead photos={menu.photos ?? []} figures={menu.figures ?? []} logo={logo} />
+          <Masthead photos={menu.photos ?? []} figures={menu.figures ?? []} logo={logo} ribbon={ribbon} />
         </div>
         <OfferStrip items={menu.top ?? []} onNavigate={() => setOpen(false)} />
       </div>

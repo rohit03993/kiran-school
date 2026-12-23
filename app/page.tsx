@@ -1,4 +1,5 @@
 import { Hero } from "@/components/Hero";
+import { PhoneFigures } from "@/components/PhoneFigures";
 import {
   Benefits,
   Collaborations,
@@ -19,6 +20,7 @@ export default async function HomePage() {
   return (
     <main id="content">
       <Hero {...site.hero} />
+      <PhoneFigures figures={site.menu.figures} />
       <Intro {...site.intro} />
       <Stats {...site.stats} />
       <SchoolStrip schools={site.schools.items} title={site.schools.title} text={site.schools.text} />
@@ -33,7 +35,7 @@ export default async function HomePage() {
         text={site.toppers.text}
         groups={site.toppers.groups}
       />
-      <JoinBand {...site.join} emailTo={site.brand.email} schools={site.schools.items} />
+      <JoinBand {...site.join} emailTo={site.brand.email} schools={site.schools.items} labels={site.form} />
       <News homeLead={site.insights.homeLead} homeAccent={site.insights.homeAccent} items={site.insights.items} />
     </main>
   );

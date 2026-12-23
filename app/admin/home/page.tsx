@@ -13,7 +13,7 @@ const parts: { id: string; title: string; note: string; keys: SectionKey[] }[] =
   {
     id: "banner",
     title: "Banner",
-    note: "The large words and the photos that change. On a phone only the photos show.",
+    note: "The large words, the gold Apply button, and the photos that change. On a phone the large words are hidden.",
     keys: ["hero"],
   },
   {

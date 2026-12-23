@@ -13,13 +13,14 @@ export const adminGuide: AdminGuideGroup[] = [
   {
     title: "Settings",
     steps: [
-      { href: "/admin/settings", label: "Site settings", note: "Upload the logo and the tab icon, and set the home page title." },
+      { href: "/admin/settings", label: "Site settings", note: "Upload the logo and the tab icon, set the home page title, and change the gold ribbon." },
+      { href: "/admin/form", label: "Enquiry form", note: "The question names on the apply form." },
     ],
   },
   {
     title: "Home page",
     steps: [
-      { href: "/admin/home", label: "Home page", note: "Pick one part. Only that part opens." },
+      { href: "/admin/home", label: "Home page", note: "Pick one part. Only that part opens. The gold Apply button is under Banner." },
     ],
   },
   {
