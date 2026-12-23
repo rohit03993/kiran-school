@@ -325,7 +325,7 @@ export const adminSections: AdminSection[] = [
       {
         type: "list",
         name: "directors",
-        label: "Three leaders on the home page",
+        label: "Leaders on the home page",
         itemLabel: "Leader",
         hint: "These are the large photo cards. Upload a photo, or leave the photo empty to show initials.",
         fields: [

@@ -245,6 +245,12 @@ export const directors: Guide[] = [
     imageAlt: "Dr. Kiran Saujiya, Vice Chairperson",
     focus: "object-[center_30%]",
   },
+  {
+    name: "Mr. Tejasvi Ashok Saujiya",
+    role: "Chief Technical & Strategic Advisor",
+    place: "Saujiyans Group",
+    imageAlt: "Mr. Tejasvi Ashok Saujiya, Chief Technical and Strategic Advisor",
+  },
 ];
 
 export const principals: Guide[] = [

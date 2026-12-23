@@ -74,7 +74,7 @@ export function Footer({
   return (
     <footer id="contact" className="relative z-40 scroll-mt-24 bg-[#2A041F] text-white">
       <div className="h-1 bg-gradient-to-r from-[#8C6418] via-[#E5BD65] to-[#8C6418]" />
-      <div className="mx-auto grid max-w-[1100px] gap-8 px-4 py-8 sm:px-8 lg:grid-cols-[1.2fr_0.7fr_0.9fr] lg:py-12">
+      <div className="mx-auto max-w-[1100px] px-4 py-7 sm:px-8 lg:grid lg:grid-cols-[1.2fr_0.7fr_0.9fr] lg:gap-8 lg:py-12">
         <div>
           <div className="flex items-center gap-3">
             <Logo src={logo} className="h-14 w-14 rounded-full object-cover ring-2 ring-[#E5BD65]" />
@@ -85,33 +85,37 @@ export function Footer({
           </div>
           <p className="mt-4 text-sm leading-6 text-white/75">{brand.legal}</p>
 
-          <dl className="mt-5 space-y-3 text-sm">
-            <div>
-              <dt className="font-condensed text-[12px] font-bold uppercase tracking-[0.14em] text-[#E5BD65]">Address</dt>
-              <dd className="mt-0.5 max-w-sm leading-6 text-white/90">{brand.address}</dd>
+          <div className="mt-5 grid gap-2.5">
+            <div className="rounded-2xl border border-white/10 bg-white/5 px-3.5 py-3">
+              <p className="font-condensed text-[12px] font-bold uppercase tracking-[0.14em] text-[#E5BD65]">Address</p>
+              <p className="mt-1 text-sm leading-6 text-white/90">{brand.address}</p>
             </div>
-            <div>
-              <dt className="font-condensed text-[12px] font-bold uppercase tracking-[0.14em] text-[#E5BD65]">Phone</dt>
-              <dd className="mt-0.5 flex flex-col">
+            <div className="rounded-2xl border border-white/10 bg-white/5 px-3.5 py-3">
+              <p className="font-condensed text-[12px] font-bold uppercase tracking-[0.14em] text-[#E5BD65]">Phone</p>
+              <div className="mt-2 flex flex-col gap-2">
                 {numbers.map((number) => (
-                  <a key={number} href={`tel:${number.replace(/[^\d+]/g, "")}`} className="leading-7 text-white/90 hover:text-[#E5BD65]">
+                  <a
+                    key={number}
+                    href={`tel:${number.replace(/[^\d+]/g, "")}`}
+                    className="rounded-full border border-[#E5BD65]/50 px-3 py-2 text-sm font-semibold text-white hover:text-[#E5BD65]"
+                  >
                     {number}
                   </a>
                 ))}
-              </dd>
+              </div>
             </div>
-            <div>
-              <dt className="font-condensed text-[12px] font-bold uppercase tracking-[0.14em] text-[#E5BD65]">Email</dt>
-              <dd className="mt-0.5">
-                <a className="break-all leading-7 text-white/90 hover:text-[#E5BD65]" href={`mailto:${brand.email}`}>
-                  {brand.email}
-                </a>
-              </dd>
+            <div className="rounded-2xl border border-white/10 bg-white/5 px-3.5 py-3">
+              <p className="font-condensed text-[12px] font-bold uppercase tracking-[0.14em] text-[#E5BD65]">Email</p>
+              <a className="mt-1 block break-all text-sm leading-6 text-white/90 hover:text-[#E5BD65]" href={`mailto:${brand.email}`}>
+                {brand.email}
+              </a>
             </div>
-          </dl>
+          </div>
         </div>
-        <Column title="Explore" links={exploreLinks} />
-        <Column title="Schools" links={schoolLinks} />
+        <div className="mt-7 grid grid-cols-2 gap-5 lg:contents">
+          <Column title="Explore" links={exploreLinks} />
+          <Column title="Schools" links={schoolLinks} />
+        </div>
       </div>
 
       <div className="border-t border-white/10">

@@ -1,9 +1,11 @@
 import Image from "next/image";
 import Link from "next/link";
 import { directors, principals, type Guide, type School, type Stat } from "@/lib/data";
+import { orderLeaders, titledLeaderName } from "@/lib/leader-order";
 import { EnquiryForm, type FormLabels } from "./EnquiryForm";
 import { admissionView } from "@/lib/admission-band";
 import { RichHeading, RichText } from "./RichText";
+import { ScrollRow } from "./ScrollRow";
 import { StatCard } from "./StatCard";
 import { ArrowIcon, Container, GoldBar, OutlineLink } from "./ui";
 
@@ -298,19 +300,36 @@ function initials(name: string) {
     .slice(0, 2);
 }
 
-export function GuideCard({ person }: { person: Guide }) {
+export function GuideCard({
+  person,
+  compact = false,
+  displayName,
+}: {
+  person: Guide;
+  compact?: boolean;
+  displayName?: string;
+}) {
+  const name = displayName || person.name;
   return (
-    <article className="w-[250px] shrink-0 rounded-[24px] border border-[#D4AF37] bg-white p-4 shadow-[0_12px_28px_rgba(48,0,47,0.08)]">
-      <div className="relative mx-auto h-36 w-36 overflow-hidden rounded-full border-[3px] border-[#D4AF37] bg-[#30002F]">
+    <article
+      className={`rounded-[24px] border border-[#D4AF37] bg-white shadow-[0_12px_28px_rgba(48,0,47,0.08)] ${
+        compact ? "w-full p-3 text-center lg:p-4" : "w-[250px] shrink-0 p-4"
+      }`}
+    >
+      <div
+        className={`relative mx-auto overflow-hidden rounded-full border-[3px] border-[#D4AF37] bg-[#30002F] ${
+          compact ? "h-[88px] w-[88px] lg:h-28 lg:w-28" : "h-36 w-36"
+        }`}
+      >
         {person.image ? (
-          <Image src={person.image} alt={person.imageAlt || person.name} fill sizes="144px" className={`object-cover ${person.focus || "object-top"}`} />
+          <Image src={person.image} alt={person.imageAlt || name} fill sizes={compact ? "112px" : "144px"} className={`object-cover ${person.focus || "object-top"}`} />
         ) : (
-          <span className="grid h-full place-items-center font-display text-3xl font-bold text-[#D4AF37]">{initials(person.name)}</span>
+          <span className={`grid h-full place-items-center font-display font-bold text-[#D4AF37] ${compact ? "text-2xl" : "text-3xl"}`}>{initials(person.name)}</span>
         )}
       </div>
-      <p className="mt-4 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#8C6418]">{person.role}</p>
-      <h3 className="mt-1 text-xl font-bold leading-tight text-[#30002F]">{person.name}</h3>
-      <p className="mt-1 text-sm leading-5 text-[#333333]/75">{person.place}</p>
+      <p className={`font-semibold uppercase tracking-[0.14em] text-[#8C6418] ${compact ? "mt-3 text-[10px] leading-4 lg:text-[11px]" : "mt-4 text-[11px]"}`}>{person.role}</p>
+      <h3 className={`font-bold leading-tight text-[#30002F] ${compact ? "mt-1 text-[15px] lg:text-lg" : "mt-1 text-xl"}`}>{name}</h3>
+      <p className={`leading-5 text-[#333333]/75 ${compact ? "mt-1 text-[12px] lg:text-sm" : "mt-1 text-sm"}`}>{person.place}</p>
     </article>
   );
 }
@@ -331,17 +350,19 @@ export function Team({
       <Container>
         <h2 className="text-[1.85rem] font-bold leading-tight tracking-tight text-maroon sm:text-5xl">{title}</h2>
         <GoldBar className="mt-4" />
-        <div className="mt-8 flex flex-wrap justify-center gap-4">
-          {leaders.map((person) => (
-            <GuideCard key={`${person.role}-${person.name}`} person={person} />
+        <div className="mt-8 grid grid-cols-2 gap-3 lg:grid-cols-4 lg:gap-4">
+          {orderLeaders(leaders).map((person) => (
+            <GuideCard key={`${person.role}-${person.name}`} person={person} compact displayName={titledLeaderName(person.name)} />
           ))}
         </div>
         <h3 className="mt-10 text-center text-lg font-bold tracking-tight text-[#30002F]">Principals of the four schools</h3>
-        <div className="mt-5 flex justify-center gap-4 overflow-x-auto pb-2 [scrollbar-width:thin]">
-          {heads.map((person) => (
-            <GuideCard key={`${person.name}-${person.place}`} person={person} />
-          ))}
-        </div>
+        <ScrollRow className="mt-5">
+          <div className="flex w-max gap-4 pb-1">
+            {heads.map((person) => (
+              <GuideCard key={`${person.name}-${person.place}`} person={person} />
+            ))}
+          </div>
+        </ScrollRow>
       </Container>
       <Container>
         <div className="mt-8">
