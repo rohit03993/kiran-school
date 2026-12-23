@@ -86,7 +86,7 @@ export function Toppers({
                       alt={`${student.name}, ${student.section}`}
                       fill
                       sizes={featured ? "(min-width: 640px) 180px, 90vw" : "(min-width: 1024px) 180px, 45vw"}
-                      className="object-cover object-top"
+                      className="photo-fit photo-fit-desk object-top"
                     />
                   ) : null}
                   {highest ? (

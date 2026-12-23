@@ -156,7 +156,7 @@ export function Hero({
 
       <div
         ref={mediaRef}
-        className="relative z-20 order-1 mx-4 mt-[calc(var(--site-header)+0.7rem)] h-[36svh] max-h-[260px] min-h-[200px] overflow-hidden rounded-[24px] bg-ink sm:mx-6 sm:h-[320px] sm:max-h-[360px] sm:rounded-[32px] lg:order-none lg:mx-0 lg:mt-0 lg:h-auto lg:max-h-none lg:min-h-0 lg:rounded-[40px]"
+        className="relative z-20 order-1 mx-4 mt-[calc(var(--site-header)+0.7rem)] aspect-[4/3] overflow-hidden rounded-[24px] bg-[#1A120C] sm:mx-6 sm:rounded-[32px] lg:order-none lg:mx-0 lg:mt-0 lg:aspect-auto lg:rounded-[40px]"
       >
         {slides.map((slide, slideIndex) => (
           <Image
@@ -167,7 +167,7 @@ export function Hero({
             priority={slideIndex === 0}
             sizes="80vw"
             quality={90}
-            className={`object-cover transition-opacity duration-700 ${
+            className={`object-cover object-center transition-opacity duration-700 ${
               slideIndex === index ? "opacity-100" : "opacity-0"
             }`}
             aria-hidden={slideIndex === index ? undefined : true}

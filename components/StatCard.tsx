@@ -30,7 +30,7 @@ export function StatCard({ stat }: { stat: Stat }) {
               alt={stat.imageAlt ?? ""}
               fill
               sizes="(min-width: 1280px) 280px, 50vw"
-              className={`object-cover ${stat.tone === "maroon" ? "object-bottom" : "object-center"}`}
+              className={`photo-fit photo-fit-desk ${stat.tone === "maroon" ? "object-bottom" : "object-center"}`}
             />
           ) : null}
           {stat.tone === "photo" ? (
@@ -61,7 +61,7 @@ export function StatCard({ stat }: { stat: Stat }) {
                     alt=""
                     fill
                     sizes="(min-width: 1280px) 280px, 50vw"
-                    className="object-cover object-[center_28%]"
+                    className="photo-fit photo-fit-desk object-[center_28%]"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-maroon via-maroon/20 to-transparent" />
                 </div>
@@ -90,7 +90,7 @@ export function StatCard({ stat }: { stat: Stat }) {
                   alt=""
                   fill
                   sizes="(min-width: 1280px) 280px, 50vw"
-                  className="object-cover"
+                  className="photo-fit photo-fit-desk"
                 />
               ) : null}
               <div className="absolute inset-0 bg-gradient-to-t from-maroon via-maroon/55 to-maroon/15" />

@@ -1,7 +1,10 @@
 "use client";
 
 import { useState } from "react";
+import { ImageField } from "./SectionForm";
 import { TextEditor } from "./TextEditor";
+
+type PagePhoto = { src: string; alt: string };
 
 type PageItem = {
   slug: string;
@@ -9,6 +12,7 @@ type PageItem = {
   title: string;
   text: string;
   paragraphs: string[];
+  photos?: PagePhoto[];
 };
 
 export function PageWords({ items, index }: { items: PageItem[]; index: number }) {
@@ -17,6 +21,7 @@ export function PageWords({ items, index }: { items: PageItem[]; index: number }
   const [title, setTitle] = useState(page.title);
   const [text, setText] = useState(page.text);
   const [paragraphs, setParagraphs] = useState((page.paragraphs ?? []).join("\n\n"));
+  const [photos, setPhotos] = useState<PagePhoto[]>(page.photos ?? []);
   const [status, setStatus] = useState("");
   const [saving, setSaving] = useState(false);
 
@@ -30,6 +35,7 @@ export function PageWords({ items, index }: { items: PageItem[]; index: number }
             kicker,
             title,
             text,
+            photos,
             paragraphs: /<[a-z]/i.test(paragraphs)
               ? [paragraphs]
               : paragraphs
@@ -73,6 +79,47 @@ export function PageWords({ items, index }: { items: PageItem[]; index: number }
         <span className="text-sm font-semibold text-ink">The rest of the page</span>
         <TextEditor value={paragraphs} onChange={setParagraphs} />
       </div>
+      {page.slug !== "gallery" ? (
+        <div className="mt-5">
+          <p className="text-sm font-semibold text-ink">Photographs on this page</p>
+          <p className="mt-1 text-xs text-ink/55">On a phone the full picture stays visible. The office can replace a demo photo.</p>
+          <div className="mt-3 space-y-4">
+            {photos.map((photo, photoIndex) => (
+              <div key={`${photo.src}-${photoIndex}`} className="rounded-2xl bg-mist p-3">
+                <ImageField
+                  label={`Photo ${photoIndex + 1}`}
+                  value={photo.src}
+                  onChange={(src) => setPhotos((current) => current.map((item, index) => (index === photoIndex ? { ...item, src } : item)))}
+                />
+                <label className="mt-3 block">
+                  <span className="text-sm font-semibold text-ink">What is in the photo</span>
+                  <input
+                    className="mt-2 w-full rounded-2xl border border-black/10 px-4 py-3 text-sm"
+                    value={photo.alt}
+                    onChange={(event) =>
+                      setPhotos((current) => current.map((item, index) => (index === photoIndex ? { ...item, alt: event.target.value } : item)))
+                    }
+                  />
+                </label>
+                <button
+                  type="button"
+                  className="mt-3 text-sm font-semibold text-maroon underline"
+                  onClick={() => setPhotos((current) => current.filter((_, index) => index !== photoIndex))}
+                >
+                  Remove this photo
+                </button>
+              </div>
+            ))}
+          </div>
+          <button
+            type="button"
+            className="mt-3 rounded-full bg-gold px-4 py-2 text-sm font-semibold text-maroon"
+            onClick={() => setPhotos((current) => [...current, { src: "", alt: "" }])}
+          >
+            Add photo
+          </button>
+        </div>
+      ) : null}
       {page.slug === "gallery" ? (
         <p className="mt-5 text-sm text-ink/70">
           The pictures on this page are changed under{" "}

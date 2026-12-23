@@ -221,6 +221,10 @@ function FieldControl({
     );
   }
 
+  if (field.type === "video") {
+    return <VideoField label={field.label} hint={field.hint} value={String(value ?? "")} onChange={(next) => onChange(path, next)} />;
+  }
+
   if (field.type === "list") {
     return <ItemList field={field} value={value} path={path} onChange={onChange} />;
   }
@@ -430,6 +434,73 @@ export function ImageField({
           ? "Use a JPG, PNG, or WebP under 12 MB. The picture is saved as you upload it."
           : "Use a JPG, PNG, or WebP under 12 MB. A very large photo is made smaller before it is saved."}
       </p>
+      {error ? <p className="mt-2 text-sm font-medium text-maroon">{error}</p> : null}
+    </div>
+  );
+}
+
+function VideoField({
+  label,
+  hint,
+  value,
+  onChange,
+}: {
+  label: string;
+  hint?: string;
+  value: string;
+  onChange: (next: string) => void;
+}) {
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState("");
+
+  async function upload(file: File) {
+    setBusy(true);
+    setError("");
+    try {
+      if (!["video/mp4", "video/webm"].includes(file.type)) {
+        throw new Error("Use an MP4 or WebM video.");
+      }
+      if (file.size > 40 * 1024 * 1024) {
+        throw new Error("Keep the video under 40 MB.");
+      }
+      const body = new FormData();
+      body.set("file", file);
+      const response = await fetch("/api/admin/upload", { method: "POST", body });
+      const payload = (await response.json().catch(() => null)) as { url?: string; error?: string } | null;
+      if (!response.ok || !payload?.url) {
+        throw new Error(payload?.error || "Upload failed.");
+      }
+      onChange(payload.url);
+    } catch (reason) {
+      setError(reason instanceof Error ? reason.message : "Upload failed.");
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  return (
+    <div>
+      <p className="text-sm font-semibold text-ink">{label}</p>
+      {value ? (
+        <video className="mt-2 w-full max-w-xl rounded-2xl bg-black" src={value} controls playsInline />
+      ) : (
+        <div className="mt-2 grid h-36 w-full max-w-xl place-items-center rounded-2xl bg-mist text-sm text-ink/50">No video yet</div>
+      )}
+      <label className="mt-3 inline-flex cursor-pointer rounded-full bg-maroon px-4 py-2 text-sm font-semibold text-white">
+        {busy ? "Uploading…" : value ? "Change video" : "Upload video"}
+        <input
+          type="file"
+          accept="video/mp4,video/webm,.mp4,.webm"
+          className="sr-only"
+          onChange={(event) => {
+            const file = event.target.files?.[0];
+            event.target.value = "";
+            if (file) upload(file);
+          }}
+        />
+      </label>
+      {hint ? <p className="mt-2 text-xs leading-5 text-ink/55">{hint}</p> : null}
+      <p className="mt-2 text-xs text-ink/60">Use an MP4 or WebM under 40 MB.</p>
       {error ? <p className="mt-2 text-sm font-medium text-maroon">{error}</p> : null}
     </div>
   );

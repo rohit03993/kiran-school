@@ -62,11 +62,17 @@ export function Footer({
   exploreLinks = explore,
   schoolLinks = schools,
   logo = "/logo.png",
+  facebook = "",
+  instagram = "",
+  youtube = "",
 }: {
   brand?: typeof defaultBrand;
   exploreLinks?: FooterLinkItem[];
   schoolLinks?: FooterLinkItem[];
   logo?: string;
+  facebook?: string;
+  instagram?: string;
+  youtube?: string;
 }) {
   const year = new Date().getFullYear();
   const numbers = phones(brand.phone);
@@ -77,7 +83,7 @@ export function Footer({
       <div className="mx-auto max-w-[1100px] px-4 py-7 sm:px-8 lg:grid lg:grid-cols-[1.2fr_0.7fr_0.9fr] lg:gap-8 lg:py-12">
         <div>
           <div className="flex items-center gap-3">
-            <Logo src={logo} className="h-14 w-14 rounded-full object-cover ring-2 ring-[#E5BD65]" />
+            <Logo src={logo} className="h-14 w-14 rounded-full object-contain ring-2 ring-[#E5BD65]" />
             <div className="min-w-0">
               <p className="font-display text-[1.35rem] font-bold leading-none tracking-[0.05em] text-[#E5BD65]">SAUJIYANS</p>
               <p className="mt-1 text-[10px] font-semibold uppercase tracking-[0.16em] text-[#F6E7C1]">Group of Institutions</p>
@@ -111,6 +117,25 @@ export function Footer({
               </a>
             </div>
           </div>
+          {[facebook, instagram, youtube].some((link) => link.trim()) ? (
+            <div className="mt-4 flex flex-wrap gap-2">
+              {facebook.trim() ? (
+                <a href={facebook} target="_blank" rel="noreferrer" className="rounded-full border border-[#E5BD65]/50 px-3 py-2 text-sm font-semibold text-white">
+                  Facebook
+                </a>
+              ) : null}
+              {instagram.trim() ? (
+                <a href={instagram} target="_blank" rel="noreferrer" className="rounded-full border border-[#E5BD65]/50 px-3 py-2 text-sm font-semibold text-white">
+                  Instagram
+                </a>
+              ) : null}
+              {youtube.trim() ? (
+                <a href={youtube} target="_blank" rel="noreferrer" className="rounded-full border border-[#E5BD65]/50 px-3 py-2 text-sm font-semibold text-white">
+                  YouTube
+                </a>
+              ) : null}
+            </div>
+          ) : null}
         </div>
         <div className="mt-7 grid grid-cols-2 gap-5 lg:contents">
           <Column title="Explore" links={exploreLinks} />

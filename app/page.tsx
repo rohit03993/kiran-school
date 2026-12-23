@@ -1,4 +1,5 @@
 import { Hero } from "@/components/Hero";
+import { HomeVideo } from "@/components/HomeVideo";
 import { PhoneFigures } from "@/components/PhoneFigures";
 import {
   Benefits,
@@ -10,7 +11,6 @@ import {
   Stats,
   Team,
 } from "@/components/HomeSections";
-import { SchoolStrip } from "@/components/SchoolStrip";
 import { Toppers } from "@/components/Toppers";
 import { getSite } from "@/lib/site";
 
@@ -21,9 +21,9 @@ export default async function HomePage() {
     <main id="content">
       <Hero {...site.hero} />
       <PhoneFigures figures={site.menu.figures} />
+      <HomeVideo video={site.hero.video} title={site.hero.videoTitle} text={site.hero.videoText} />
       <Intro {...site.intro} />
       <Stats {...site.stats} />
-      <SchoolStrip schools={site.schools.items} title={site.schools.title} text={site.schools.text} />
       <Benefits {...site.benefits} />
       <NetworkBand title={site.network.title} text={site.network.text} schools={site.schools.items} />
       <Collaborations title={site.collaborations.title} text={site.collaborations.text} partners={site.collaborations.items} />

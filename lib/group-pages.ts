@@ -3,6 +3,7 @@ export type GroupPage = {
   kicker: string;
   text: string;
   paragraphs: string[];
+  photos?: { src: string; alt: string }[];
   groups?: { heading: string; lines: string[] }[];
 };
 
@@ -77,6 +78,82 @@ export const groupPages: Record<string, GroupPage> = {
       "Adarsh Rashtriya Aavasiya Vidyalay is the UP Board residential school on the same road.",
       "Hostel fees, rooms, and rules are given by the office for the school you name. " + desk,
     ],
+    photos: [
+      { src: "/gallery/campus-building.jpg", alt: "Mainpuri campus building beside the hostel schools" },
+      { src: "/header/building-2.jpg", alt: "ICSE school building, where hostel stay is listed" },
+    ],
+  },
+  sports: {
+    kicker: "Campus life",
+    title: "Sports",
+    text: "Games and sport sit beside the syllabus, so a student practises fitness, teamwork, and fair play.",
+    paragraphs: [
+      "The campuses list sports and games as part of school life. Named teams and the weekly games timetable are kept at the campus.",
+      "Demo note: the office can add the sports ground photographs and the games list in Admin.",
+      desk,
+    ],
+    photos: [
+      { src: "/gallery/campus-building.jpg", alt: "School campus used for outdoor activity" },
+      { src: "/gallery/science-class.jpg", alt: "Students on campus" },
+    ],
+  },
+  skills: {
+    kicker: "Academics",
+    title: "Skill development",
+    text: "Students practise speech, computer work, laboratory skill, and the habits of a responsible learner.",
+    paragraphs: [
+      "Skill work sits inside the school day: reading aloud, laboratory practice, computer lessons, and activity that asks a child to finish a task.",
+      "Parents also follow homework and messages on the StuCare app.",
+      "Demo note: the office can add skill-class photographs in Admin.",
+    ],
+    photos: [
+      { src: "/gallery/computer-lab.jpg", alt: "Students working in the computer lab" },
+      { src: "/gallery/biology-lab.jpg", alt: "Students practising laboratory skill" },
+    ],
+  },
+  library: {
+    kicker: "Campus life",
+    title: "Library",
+    text: "The library is part of the school day. Students read, borrow books, and use the quiet room for study.",
+    paragraphs: [
+      "The ICSE school lists a library on campus. The UP Board school also lists a school library.",
+      "Demo note: opening hours, the borrowing rule, and the library photographs can be replaced by the office in Admin.",
+      desk,
+    ],
+    photos: [
+      { src: "/gallery/science-class.jpg", alt: "Students in a learning room" },
+      { src: "/gallery/computer-lab.jpg", alt: "Students using school learning resources" },
+    ],
+  },
+  transport: {
+    kicker: "Campus life",
+    title: "Transport",
+    text: "School buses bring students to campus. The ICSE school lists GPS buses.",
+    paragraphs: [
+      "Ask the admission desk for the route, the stop, and the transport fee for the school you name.",
+      "Demo note: route names and bus photographs can be added by the office in Admin.",
+      desk,
+    ],
+    photos: [
+      { src: "/gallery/campus-building.jpg", alt: "Campus gate used by school transport" },
+      { src: "/header/building-2.jpg", alt: "ICSE campus, where GPS buses are listed" },
+    ],
+  },
+  labs: {
+    kicker: "Campus life",
+    title: "Smart classes and laboratories",
+    text: "Science laboratories, computer rooms, and digital classrooms are used in the timetable.",
+    paragraphs: [
+      "The CBSE campus lists biology, chemistry, physics, and computer laboratories.",
+      "The ICSE school lists labs and smart classrooms. The UP Board school lists science, mathematics, and computer laboratories, and digital learning classrooms.",
+      desk,
+    ],
+    photos: [
+      { src: "/gallery/biology-lab.jpg", alt: "Students at the microscopes in the biology lab" },
+      { src: "/gallery/chemistry-lab.jpg", alt: "Students in a science practical" },
+      { src: "/gallery/computer-lab.jpg", alt: "Students working in the computer lab" },
+      { src: "/gallery/science-class.jpg", alt: "Students in the science laboratory" },
+    ],
   },
   curriculum: {
     kicker: "Academics",
@@ -87,6 +164,10 @@ export const groupPages: Record<string, GroupPage> = {
       "Secondary and senior secondary years follow CBSE preparation. The school describes international methods used with its own infrastructure and technology.",
       "A student follows the syllabus of the school they join: CBSE, ICSE, or the Uttar Pradesh Board.",
     ],
+    photos: [
+      { src: "/gallery/science-class.jpg", alt: "Students in class" },
+      { src: "/gallery/biology-lab.jpg", alt: "Students in the biology laboratory" },
+    ],
   },
   programs: {
     kicker: "Academics",
@@ -96,6 +177,10 @@ export const groupPages: Record<string, GroupPage> = {
       "Early years: PG, Nursery, LKG, and UKG. Primary: Classes 1 to 5. Middle: Classes 6 to 8.",
       "Secondary: Classes 9 and 10, with CBSE preparation. Senior secondary: Classes 11 and 12.",
       "ICSE Dr. Kiran Saujiya School teaches Nursery to Class 12 under CISCE affiliation UP-513.",
+    ],
+    photos: [
+      { src: "/gallery/campus-building.jpg", alt: "CBSE school building in Mainpuri" },
+      { src: "/header/building-2.jpg", alt: "ICSE school building in Mainpuri" },
     ],
   },
   subjects: {
@@ -181,7 +266,7 @@ export const groupPages: Record<string, GroupPage> = {
   dates: {
     kicker: "Admissions",
     title: "Important dates",
-    text: "Admission dates for 2026–27 are confirmed by the campus, not by a fixed public calendar on this page.",
+    text: "Admission dates for 2027–28 are confirmed by the campus, not by a fixed public calendar on this page.",
     paragraphs: [
       "Write or call and name the class. The office will say whether that class is open.",
       "School notices, including parent meetings, are also sent on Stucare.",
@@ -197,6 +282,12 @@ export const groupPages: Record<string, GroupPage> = {
       "The ICSE school lists labs, smart classrooms, a library, sports, a hostel, and GPS buses.",
       "Address of the Mainpuri campus: Ashok Nagar, Kurawali Road, Mainpuri, Uttar Pradesh 205001.",
     ],
+    photos: [
+      { src: "/gallery/biology-lab.jpg", alt: "Biology laboratory" },
+      { src: "/gallery/chemistry-lab.jpg", alt: "Chemistry laboratory" },
+      { src: "/gallery/computer-lab.jpg", alt: "Computer laboratory" },
+      { src: "/gallery/campus-building.jpg", alt: "Mainpuri campus building" },
+    ],
   },
   activities: {
     kicker: "Campus life",
@@ -206,6 +297,10 @@ export const groupPages: Record<string, GroupPage> = {
       "The academy describes learning by activity so that each child can take part, with mentoring beside the classroom.",
       "Named clubs and the weekly games timetable are kept at the campus. They are not printed as a fixed public list.",
       "Photographs of school life are shared with parents on Stucare.",
+    ],
+    photos: [
+      { src: "/gallery/science-class.jpg", alt: "Students taking part in a school activity" },
+      { src: "/gallery/computer-lab.jpg", alt: "Students in a campus activity room" },
     ],
   },
   wellness: {
@@ -244,7 +339,7 @@ export const groupPages: Record<string, GroupPage> = {
     text: "Photographs of the Mainpuri campus and of school events. The files are saved on this website.",
     paragraphs: [
       "The pictures show the CBSE building, the ICSE building, the computer lab, and the science laboratories.",
-      "A photograph of the Agra building is not on file yet. Ask the office if you need a picture for the press.",
+      "A demo photograph is used for Agra until the office uploads the Agra building picture.",
     ],
   },
   circulars: {
@@ -273,8 +368,12 @@ export const groupPages: Record<string, GroupPage> = {
     text: "The Mainpuri campus is at Ashok Nagar, Kurawali Road, Mainpuri, Uttar Pradesh 205001.",
     paragraphs: [
       "ICSE Dr. Kiran Saujiya School uses the same road, with entry from Gate No. 6.",
-      "The Agra CBSE school’s street address will be added when the office shares it.",
+      "Dr. Kiran Saujiya School Taj City Agra: Taj City, Agra. Admission desk: +91 74172 21513. The office can add the full street address in Admin.",
       "Office hours published for KSA Mainpuri: Monday to Saturday, on school working days. " + desk,
+    ],
+    photos: [
+      { src: "/gallery/campus-building.jpg", alt: "Mainpuri campus on Kurawali Road" },
+      { src: "/header/building-1.jpg", alt: "Demo photograph for the Agra campus" },
     ],
   },
 };

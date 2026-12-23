@@ -24,8 +24,8 @@ export const defaultMenu: SiteMenu = {
     { label: "State Board", href: "/schools/adarsh-rashtriya-aavasiya-vidyalay", icon: "columns" },
     { label: "Coaching", href: "/info/coaching", icon: "chart" },
     { label: "Hostel", href: "/info/hostel", icon: "bed" },
-    { label: "Skill Development", href: "/info/learning", icon: "gear" },
-    { label: "Sports", href: "/info/activities", icon: "trophy" },
+    { label: "Skill Development", href: "/info/skills", icon: "gear" },
+    { label: "Sports", href: "/info/sports", icon: "trophy" },
   ],
   items: [
     { label: "Home", href: "/#home" },
@@ -64,6 +64,7 @@ export const defaultMenu: SiteMenu = {
         { label: "School Toppers", href: "/info/achievements" },
         { label: "Academic Calendar", href: "/info/calendar" },
         { label: "Learning Resources (LMS)", href: "/info/learning" },
+        { label: "Skill Development", href: "/info/skills" },
       ],
     },
     {
@@ -83,6 +84,10 @@ export const defaultMenu: SiteMenu = {
       href: "/info/facilities",
       links: [
         { label: "Infrastructure & Facilities", href: "/info/facilities" },
+        { label: "Smart Classes and Laboratories", href: "/info/labs" },
+        { label: "Library", href: "/info/library" },
+        { label: "Transport", href: "/info/transport" },
+        { label: "Sports", href: "/info/sports" },
         { label: "Hostel Life", href: "/info/hostel" },
         { label: "Co-Curricular Activities", href: "/info/activities" },
         { label: "Clubs & Societies", href: "/info/activities" },

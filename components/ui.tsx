@@ -86,7 +86,7 @@ export function Logo({
     <img
       src={src || "/logo.png"}
       alt={decorative ? "" : "Saujiyans Group of Institutions"}
-      className={className || "h-14 w-14 rounded-full object-cover sm:h-16 sm:w-16 lg:h-[76px] lg:w-[76px]"}
+      className={className || "h-14 w-14 rounded-full object-contain sm:h-16 sm:w-16 lg:h-[76px] lg:w-[76px]"}
     />
   );
 }

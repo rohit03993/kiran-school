@@ -13,7 +13,7 @@ export async function generateMetadata({
   const { slug } = await params;
   const { site } = await getSite();
   const item = site.insights.items.find((entry) => entry.slug === slug);
-  return { title: item?.title ?? "Insight" };
+  return { title: item?.title ?? "Insight", description: item?.excerpt || "School news from Saujiyans Group of Institutions." };
 }
 
 export default async function InsightPage({ params }: { params: Promise<{ slug: string }> }) {
@@ -24,8 +24,8 @@ export default async function InsightPage({ params }: { params: Promise<{ slug: 
 
   return (
     <main id="content" className="lg:pt-[var(--site-header)]">
-      <div className="relative h-[42vh] min-h-[280px] bg-maroon">
-        <Image src={item.image} alt={item.imageAlt} fill priority sizes="100vw" className="object-cover" />
+      <div className="relative aspect-[4/3] bg-[#1A120C] lg:aspect-auto lg:h-[42vh] lg:min-h-[280px]">
+        <Image src={item.image} alt={item.imageAlt} fill priority sizes="100vw" className="object-cover object-center" />
       </div>
       <article className="bg-white py-14">
         <Container className="max-w-3xl">

@@ -1,7 +1,7 @@
 export const brand = {
-  name: "Dr. Kiran Saujiya",
-  legal: "Adarsh Rashtriya Group of Institutions",
-  email: "drk3samainpuri@gmail.com",
+  name: "Saujiyans Group of Institutions",
+  legal: "SMT. Susheela Yadav and Kitabi Devi Charitable Trust",
+  email: "info@saujiyansgroup.com",
   phone: "+91 94584 73347, +91 83958 82403",
   address: "Ashok Nagar, Kurawali Road, Mainpuri, Uttar Pradesh 205001",
 };
@@ -115,6 +115,16 @@ export type School = {
   image: string;
   imageAlt: string;
   facilities: string[];
+  logo?: string;
+  address?: string;
+  phone?: string;
+  email?: string;
+  website?: string;
+  principalName?: string;
+  principalPhoto?: string;
+  principalMessage?: string;
+  achievements?: string;
+  activities?: string;
 };
 
 export const schools: School[] = [
@@ -131,6 +141,16 @@ export const schools: School[] = [
     image: "/gallery/campus-building.jpg",
     imageAlt: "Dr. Kiran Saujiya CBSE school building in Mainpuri",
     facilities: ["Biology lab", "Chemistry lab", "Physics lab", "Computer lab", "Auditorium"],
+    logo: "/schools/demo-logo.png",
+    address: "Ashok Nagar, Kurawali Road, Mainpuri, Uttar Pradesh 205001",
+    phone: "+91 94584 73347, +91 83958 82403",
+    email: "drk3samainpuri@gmail.com",
+    website: "/schools/cbse-mainpuri",
+    principalName: "Demo Principal, CBSE Mainpuri",
+    principalPhoto: "/people/demo-principal-cbse.png",
+    principalMessage: "Demo message: the office can replace this principal note in Admin. The school asks students to study with discipline, care, and regular practice.",
+    achievements: "Session 2025–26 Class 10 toppers of this CBSE school are on the Achievements page. The highest published mark is 96%.",
+    activities: "Sport, laboratories, and school gatherings are part of the CBSE campus day. The office can add more photographs in Admin.",
   },
   {
     slug: "icse-mainpuri",
@@ -145,6 +165,16 @@ export const schools: School[] = [
     image: "/header/building-2.jpg",
     imageAlt: "ICSE Dr. Kiran Saujiya School building, Mainpuri",
     facilities: ["Science and computer labs", "Smart classrooms", "Library and auditorium", "Sports", "Hostel", "GPS transport"],
+    logo: "/schools/demo-logo.png",
+    address: "Ashok Nagar, Kurawali Road, Mainpuri, Uttar Pradesh 205001. Entry from Gate No. 6.",
+    phone: "+91 74172 21513",
+    email: "drksaicsemainpuri23@gmail.com",
+    website: "/schools/icse-mainpuri",
+    principalName: "Dr. Gowri S",
+    principalPhoto: "/people/demo-principal-icse.png",
+    principalMessage: "Demo message: the office can replace this principal note and photograph in Admin. The ICSE school follows the CISCE syllabus from Nursery onward.",
+    achievements: "Demo note: ICSE results and awards can be added here from Admin when the office shares the list.",
+    activities: "The ICSE campus lists labs, smart classrooms, a library, sports, a hostel, and GPS buses.",
   },
   {
     slug: "adarsh-rashtriya-aavasiya-vidyalay",
@@ -159,20 +189,40 @@ export const schools: School[] = [
     image: "/gallery/computer-lab.jpg",
     imageAlt: "Students in the computer laboratory. A separate photograph of the UP Board building is not on file yet.",
     facilities: ["UP Board curriculum", "Residential school", "With the CBSE and ICSE wings"],
+    logo: "/schools/demo-logo.png",
+    address: "Ashok Nagar, Kurawali Road, Mainpuri, Uttar Pradesh 205001",
+    phone: "+91 82180 71055",
+    email: "stateboard.mainpuri@saujiyansgroup.com",
+    website: "/schools/adarsh-rashtriya-aavasiya-vidyalay",
+    principalName: "Demo Principal, UP Board",
+    principalPhoto: "/people/demo-principal-up.png",
+    principalMessage: "Demo message: the office can replace this principal note in Admin. This residential school prepares students for the Uttar Pradesh Board.",
+    achievements: "Demo note: UP Board results and awards can be added here from Admin.",
+    activities: "Boarding, laboratories, and the residential day are part of this campus. The office can add photographs in Admin.",
   },
   {
     slug: "cbse-agra",
-    name: "Dr. Kiran Saujiya Sr. Sec. School",
+    name: "Dr. Kiran Saujiya School Taj City Agra",
     board: "CBSE",
     city: "Agra",
     state: "Uttar Pradesh",
     grades: "CBSE",
     students: "Enquire",
     blurb:
-      "CBSE senior secondary teaching in Agra. Students follow the CBSE syllabus. The street address and admission phone will be added when the office shares them.",
+      "Dr. Kiran Saujiya School, Taj City, Agra, is a CBSE co-educational school. Students follow the CBSE syllabus. Admission desk: +91 74172 21513.",
     image: "/gallery/science-class.jpg",
-    imageAlt: "Students in the science laboratory. A photograph of the Agra building is not on file yet.",
+    imageAlt: "Demo photograph for the Agra school. The office can replace this with the Agra building photo.",
     facilities: ["CBSE curriculum", "Co-educational"],
+    logo: "/schools/demo-logo.png",
+    address: "Taj City, Agra, Uttar Pradesh. Demo line: the office can add the full street address in Admin.",
+    phone: "+91 74172 21513",
+    email: "cbse.tajcityagra@saujiyansgroup.com",
+    website: "/schools/cbse-agra",
+    principalName: "Demo Principal, Agra",
+    principalPhoto: "/people/demo-principal-agra.png",
+    principalMessage: "Demo message: the office can replace this principal note in Admin. The Agra school follows the CBSE syllabus.",
+    achievements: "Demo note: Agra results and awards can be added here from Admin.",
+    activities: "Demo note: Agra sports, labs, and campus activities can be added here from Admin.",
   },
 ];
 
@@ -257,22 +307,30 @@ export const principals: Guide[] = [
   {
     name: "CBSE, Mainpuri",
     role: "Principal",
-    place: "Name and photograph are with the office",
+    place: "Demo Principal, CBSE Mainpuri",
+    image: "/people/demo-principal-cbse.png",
+    imageAlt: "Demo photograph for the CBSE Mainpuri principal",
   },
   {
     name: "ICSE, Mainpuri",
     role: "Principal",
-    place: "Name and photograph are with the office",
+    place: "Dr. Gowri S",
+    image: "/people/demo-principal-icse.png",
+    imageAlt: "Demo photograph for the ICSE Mainpuri principal",
   },
   {
     name: "UP Board, Mainpuri",
     role: "Principal",
-    place: "Name and photograph are with the office",
+    place: "Demo Principal, UP Board",
+    image: "/people/demo-principal-up.png",
+    imageAlt: "Demo photograph for the UP Board principal",
   },
   {
     name: "CBSE, Agra",
     role: "Principal",
-    place: "Name and photograph are with the office",
+    place: "Demo Principal, Agra",
+    image: "/people/demo-principal-agra.png",
+    imageAlt: "Demo photograph for the Agra principal",
   },
 ];
 
@@ -352,14 +410,14 @@ export const insights: Insight[] = [
   },
   {
     slug: "admissions-2026-27",
-    title: "Admissions open for 2026–27",
+    title: "Admissions open for 2027–28",
     date: "2026",
     campus: "Mainpuri and Agra",
     excerpt: "Ask the campus for a seat. The Mainpuri desks are open for CBSE and ICSE.",
     image: "/gallery/campus-building.jpg",
     imageAlt: "Dr. Kiran Saujiya CBSE school building in Mainpuri",
     body: [
-      "Admissions for the 2026–27 session are open.",
+      "Admissions for the 2027–28 session are open.",
       "Mainpuri CBSE: +91 94584 73347, +91 83958 82403, drk3samainpuri@gmail.com.",
       "Mainpuri ICSE: +91 74172 21513, drksaicsemainpuri23@gmail.com. For the UP Board college and the Agra CBSE school, use the same form and name the campus.",
     ],

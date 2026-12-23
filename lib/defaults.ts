@@ -20,7 +20,14 @@ export const defaultSite = {
     logo: "/logo.png",
     favicon: "/logo.png",
     homeTitle: "Saujiyans Group of Institutions",
+    homeDescription:
+      "Saujiyans Group of Institutions. CBSE, ICSE, and UP Board schools in Mainpuri and Agra, from the early years to Class 12.",
     ribbon: "A legacy of quality education, since 1995",
+    whatsapp: "919458473347",
+    callNumber: "+91 94584 73347",
+    facebook: "",
+    instagram: "",
+    youtube: "",
   },
   brand,
   hero: {
@@ -30,6 +37,9 @@ export const defaultSite = {
     accent: "Forward",
     applyLabel: "Apply for 2027–28",
     slides: heroSlides,
+    video: "/videos/home-demo.mp4",
+    videoTitle: "A short film of the campus",
+    videoText: "Demo video made from the school photographs. The office can upload the real campus film in Admin.",
   },
   intro: {
     heading: "Learning with discipline and care.",
@@ -54,7 +64,7 @@ export const defaultSite = {
   },
   network: {
     title: "A school for every stage",
-    text: "From the early years to the board examination. Open a card to read the classes and the board.",
+    text: "From the early years to the board examination. Open a school logo to read the classes, the board, and the city.",
   },
   edge: {
     kicker: "Academics",
@@ -83,7 +93,7 @@ export const defaultSite = {
     alt2: "Students in the biology laboratory",
   },
   join: {
-    title: "Admissions for 2026–27",
+    title: "Admissions for 2027–28",
     lead: "",
     body: "Ask about a class for the next session. Mainpuri: +91 94584 73347 or +91 83958 82403. ICSE desk: +91 74172 21513. Please name the class and the school.",
     image: "/gallery/campus-building.jpg",
@@ -123,6 +133,7 @@ export const defaultSite = {
       { src: "/gallery/biology-lab.jpg", alt: "Students at the microscopes in the biology lab" },
       { src: "/gallery/chemistry-lab.jpg", alt: "Students in a science practical" },
       { src: "/gallery/science-class.jpg", alt: "Students in the science laboratory" },
+      { src: "/header/building-1.jpg", alt: "Demo photograph for the Agra campus. The office can replace this picture." },
     ],
   },
   pages: {
@@ -132,6 +143,7 @@ export const defaultSite = {
       title: page.title,
       text: page.text,
       paragraphs: page.paragraphs,
+      photos: page.photos ?? [],
     })),
   },
   jobs: {

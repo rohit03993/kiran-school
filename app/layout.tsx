@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Cinzel, Oswald, Plus_Jakarta_Sans } from "next/font/google";
 import { headers } from "next/headers";
+import { ContactDock } from "@/components/ContactDock";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { PhoneFigures } from "@/components/PhoneFigures";
@@ -39,7 +40,8 @@ export async function generateMetadata(): Promise<Metadata> {
       template: `%s · ${title}`,
     },
     description:
-      "Dr. Kiran Saujiya Schools. Learning from the early years to Class 12, with CBSE, ICSE, and the Uttar Pradesh Board.",
+      site.settings.homeDescription?.trim() ||
+      "Saujiyans Group of Institutions. CBSE, ICSE, and UP Board schools in Mainpuri and Agra, from the early years to Class 12.",
     icons: { icon, apple: icon },
   };
 }
@@ -52,7 +54,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
 
   return (
     <html lang="en" className={`${sans.variable} ${display.variable} ${condensed.variable}`}>
-      <body className="font-sans antialiased">
+      <body className={`font-sans antialiased ${admin ? "" : "pb-24"}`}>
         {admin ? (
           children
         ) : (
@@ -64,7 +66,16 @@ export default async function RootLayout({ children }: { children: React.ReactNo
               </div>
             )}
             {children}
-            <Footer brand={site.brand} exploreLinks={site.menu.footer} schoolLinks={site.menu.footerSchools} logo={site.settings.logo || "/logo.png"} />
+            <Footer
+              brand={site.brand}
+              exploreLinks={site.menu.footer}
+              schoolLinks={site.menu.footerSchools}
+              logo={site.settings.logo || "/logo.png"}
+              facebook={site.settings.facebook}
+              instagram={site.settings.instagram}
+              youtube={site.settings.youtube}
+            />
+            <ContactDock whatsapp={site.settings.whatsapp} callNumber={site.settings.callNumber} />
           </>
         )}
       </body>

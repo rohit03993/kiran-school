@@ -1,6 +1,7 @@
 export type Field =
   | { type: "text" | "textarea"; name: string; label: string; hint?: string }
   | { type: "image"; name: string; label: string; hint?: string; keep?: boolean }
+  | { type: "video"; name: string; label: string; hint?: string }
   | { type: "lines"; name: string; label: string; hint?: string }
   | { type: "select"; name: string; label: string; options: string[]; optionLabels?: Record<string, string>; hint?: string }
   | { type: "list"; name: string; label: string; itemLabel: string; fields: Field[]; hint?: string };
@@ -48,6 +49,27 @@ export const adminSections: AdminSection[] = [
         hint: "The words in the browser tab on the home page. Other pages put their own name in front of this line.",
       },
       {
+        type: "textarea",
+        name: "homeDescription",
+        label: "Google description",
+        hint: "The short line Google can show under the website name.",
+      },
+      {
+        type: "text",
+        name: "whatsapp",
+        label: "WhatsApp number",
+        hint: "Digits only, with country code. For example 919458473347.",
+      },
+      {
+        type: "text",
+        name: "callNumber",
+        label: "Call Now number",
+        hint: "The number on the Call Now button. For example +91 94584 73347.",
+      },
+      { type: "text", name: "facebook", label: "Facebook link", hint: "Leave empty until the office shares the page. Starts with https://." },
+      { type: "text", name: "instagram", label: "Instagram link", hint: "Leave empty until the office shares the page. Starts with https://." },
+      { type: "text", name: "youtube", label: "YouTube link", hint: "Leave empty until the office shares the page. Starts with https://." },
+      {
         type: "text",
         name: "ribbon",
         label: "Gold ribbon",
@@ -82,6 +104,9 @@ export const adminSections: AdminSection[] = [
       { type: "text", name: "accent", label: "Last word" },
       { type: "text", name: "applyLabel", label: "Gold Apply button", hint: "The gold button under the banner. For example: Apply for 2027–28." },
       { type: "list", name: "slides", label: "Banner photos", itemLabel: "Photo", hint: "These play one after another in the large picture.", fields: slideFields },
+      { type: "video", name: "video", label: "Homepage video", hint: "The film under the banner. Use an MP4 or WebM file." },
+      { type: "text", name: "videoTitle", label: "Video heading" },
+      { type: "textarea", name: "videoText", label: "Video sentence" },
     ],
   },
   {
@@ -124,12 +149,12 @@ export const adminSections: AdminSection[] = [
   {
     key: "schools",
     label: "Schools and photos",
-    hint: "The heading “Where students study”, each school photo, and the words on that school’s page.",
+    hint: "Each school logo, photo, and the words on that school’s page. The home page shows the four logos in one school section.",
     group: "Home page",
-    view: "/#campuses",
+    view: "/#schools",
     fields: [
-      { type: "text", name: "title", label: "Heading on the home page", hint: "This is the line “Where students study”." },
-      { type: "textarea", name: "text", label: "Sentence under the heading" },
+      { type: "text", name: "title", label: "Old home heading", hint: "The home page no longer shows this line. The one school section uses the Campus map heading." },
+      { type: "textarea", name: "text", label: "Old home sentence", hint: "The home page no longer shows this sentence." },
       {
         type: "list",
         name: "items",
@@ -138,6 +163,7 @@ export const adminSections: AdminSection[] = [
         hint: "The photo is the large picture, the round campus picture, and the top of the school page. Press Add school for another card.",
         fields: [
           { type: "image", name: "image", label: "Photo", hint: "A wide photo of the building works best." },
+          { type: "image", name: "logo", label: "School logo", hint: "Shown on the homepage and on the school page. The office can replace the demo seal.", keep: true },
           { type: "text", name: "name", label: "School name" },
           { type: "text", name: "board", label: "Board", hint: "Shown on the photo, for example CBSE or ICSE." },
           { type: "text", name: "city", label: "City" },
@@ -146,6 +172,15 @@ export const adminSections: AdminSection[] = [
           { type: "text", name: "grades", label: "Classes", hint: "For example PG to Class 12." },
           { type: "text", name: "students", label: "Students" },
           { type: "textarea", name: "blurb", label: "Description on the school page" },
+          { type: "text", name: "address", label: "School address" },
+          { type: "text", name: "phone", label: "School phone" },
+          { type: "text", name: "email", label: "School email" },
+          { type: "text", name: "website", label: "School website", hint: "A page on this site starts with /. A separate school website starts with https://." },
+          { type: "text", name: "principalName", label: "Principal name" },
+          { type: "image", name: "principalPhoto", label: "Principal photograph" },
+          { type: "textarea", name: "principalMessage", label: "Principal message" },
+          { type: "textarea", name: "achievements", label: "Achievements and results" },
+          { type: "textarea", name: "activities", label: "Activities and awards" },
           { type: "text", name: "imageAlt", label: "What is in the photo" },
           { type: "lines", name: "facilities", label: "Facilities", hint: "One facility on each line, such as Library." },
         ],
@@ -179,7 +214,7 @@ export const adminSections: AdminSection[] = [
   {
     key: "network",
     label: "Campus map",
-    hint: "The heading and sentence above the four circles. The photos and names come from Schools and photos.",
+    hint: "The heading and sentence above the four school logos on the home page. The logos and names come from Schools and photos.",
     group: "Home page",
     view: "/#schools",
     fields: [
@@ -534,6 +569,17 @@ adminSections.push(
           { type: "text", name: "title", label: "Heading" },
           { type: "textarea", name: "text", label: "First sentence" },
           { type: "lines", name: "paragraphs", label: "Paragraphs", hint: "One paragraph on each line." },
+          {
+            type: "list",
+            name: "photos",
+            label: "Page photographs",
+            itemLabel: "Photograph",
+            hint: "Pictures shown on this page. On a phone the full picture stays visible.",
+            fields: [
+              { type: "image", name: "src", label: "Photo" },
+              { type: "text", name: "alt", label: "What is in the photo" },
+            ],
+          },
         ],
       },
     ],

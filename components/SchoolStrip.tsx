@@ -38,9 +38,9 @@ export function SchoolStrip({
           <Link
             key={school.slug}
             href={`/schools/${school.slug}`}
-            className={`group relative overflow-hidden rounded-[28px] bg-maroon ${itemIndex === 1 ? "hidden h-[520px] md:block" : "h-[min(78vw,380px)] md:h-[520px]"}`}
+            className={`group relative overflow-hidden rounded-[28px] bg-[#1A120C] ${itemIndex === 1 ? "hidden aspect-[4/3] md:block md:aspect-auto md:h-[520px]" : "aspect-[4/3] md:aspect-auto md:h-[520px]"}`}
           >
-            <Image src={school.image} alt={school.imageAlt} fill sizes="(min-width: 768px) 50vw, 100vw" className="object-cover transition duration-300 group-hover:scale-[1.03] motion-reduce:transition-none motion-reduce:group-hover:scale-100" />
+            <Image src={school.image} alt={school.imageAlt} fill sizes="(min-width: 768px) 50vw, 100vw" className="object-cover object-center transition duration-300 group-hover:scale-[1.03] motion-reduce:transition-none motion-reduce:group-hover:scale-100" />
             <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#2A041F] via-[#2A041F]/75 to-transparent px-5 pb-5 pt-16">
               <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#E5BD65]">
                 {school.board} · {school.city}

@@ -48,8 +48,8 @@ export function SchoolDirectory({ schools }: { schools: School[] }) {
       <div className="mt-8 grid gap-5 md:grid-cols-2">
         {shown.map((school) => (
           <Link key={school.slug} href={`/schools/${school.slug}`} className="group overflow-hidden rounded-[28px] bg-white shadow-card">
-            <div className="relative h-56 bg-maroon">
-              <Image src={school.image} alt={school.imageAlt} fill sizes="(min-width: 768px) 50vw, 100vw" className="object-cover transition duration-500 group-hover:scale-[1.03]" />
+            <div className="relative aspect-[4/3] bg-[#1A120C]">
+              <Image src={school.image} alt={school.imageAlt} fill sizes="(min-width: 768px) 50vw, 100vw" className="object-cover object-center transition duration-500 group-hover:scale-[1.03]" />
             </div>
             <div className="p-6">
               <p className="text-xs font-semibold uppercase tracking-[0.14em] text-maroon">

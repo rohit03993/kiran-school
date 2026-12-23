@@ -13,7 +13,7 @@ const parts: { id: string; title: string; note: string; keys: SectionKey[] }[] =
   {
     id: "banner",
     title: "Banner",
-    note: "The large words, the gold Apply button, and the photos that change. On a phone the large words are hidden.",
+    note: "The large words, the gold Apply button, the photos that change, and the homepage video.",
     keys: ["hero"],
   },
   {
@@ -31,7 +31,7 @@ const parts: { id: string; title: string; note: string; keys: SectionKey[] }[] =
   {
     id: "schools",
     title: "Schools",
-    note: "The heading “Where students study”, then each school photo.",
+    note: "The four school logos on the home page, and each school’s photo, address, principal, and results.",
     keys: ["schools", "network"],
   },
   {

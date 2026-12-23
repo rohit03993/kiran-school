@@ -113,145 +113,51 @@ export function Benefits({
   );
 }
 
-const networkSpots = [
-  { x: 14, y: 32, size: 124 },
-  { x: 38, y: 58, size: 150 },
-  { x: 64, y: 26, size: 136 },
-  { x: 88, y: 54, size: 112 },
-];
-
-const mobileSpots: { x: number; y: number; label: "above" | "below" }[] = [
-  { x: 26, y: 22, label: "above" },
-  { x: 74, y: 22, label: "above" },
-  { x: 26, y: 74, label: "below" },
-  { x: 74, y: 74, label: "below" },
-];
-
-const networkLinks: [number, number][] = [
-  [0, 1],
-  [1, 2],
-  [2, 3],
-  [0, 2],
-  [1, 3],
-];
-
-function SchoolMark({ school, size }: { school: School; size: number }) {
-  return (
-    <Link
-      href={`/schools/${school.slug}`}
-      aria-label={`${school.name}, ${school.board}, ${school.city}`}
-      className="group relative block text-center"
-    >
-      <span
-        className="relative mx-auto block overflow-hidden rounded-full bg-white shadow-[0_12px_28px_rgba(92,26,114,0.16)] ring-[3px] ring-gold transition duration-300 group-hover:scale-105"
-        style={{ width: size, height: size }}
-      >
-        <Image src={school.image} alt="" fill sizes={`${size}px`} className="object-cover" />
-      </span>
-      <span className="absolute left-1/2 top-full mt-3 w-40 -translate-x-1/2">
-        <span className="block text-sm font-bold tracking-tight text-maroon">{school.board}</span>
-        <span className="mt-0.5 block text-xs text-ink/55">{school.city}</span>
-      </span>
-    </Link>
-  );
+function schoolHref(school: School) {
+  const site = school.website?.trim();
+  if (site) return site;
+  return `/schools/${school.slug}`;
 }
 
 export function NetworkBand({ title, text, schools }: { title: string; text: string; schools: School[] }) {
   const shown = schools.slice(0, 4);
 
   return (
-    <section id="schools" className="relative z-40 scroll-mt-24 bg-white py-16 lg:py-20">
+    <section id="schools" className="relative z-40 scroll-mt-24 bg-[#FFF8EA] py-12 lg:py-16">
       <Container>
-        <h2 className="text-center text-[2rem] font-bold tracking-tight text-maroon sm:text-5xl lg:text-6xl">{title}</h2>
+        <h2 className="text-center text-[2rem] font-bold tracking-tight text-maroon sm:text-5xl">{title}</h2>
         <GoldBar align="center" className="mt-4" />
         <div className="mx-auto mt-3 max-w-xl text-center text-base text-ink/70 sm:text-lg"><RichText value={text} /></div>
-      </Container>
-
-      <div className="relative mx-auto mt-6 h-[540px] max-w-[420px] lg:hidden">
-        <svg className="absolute inset-0 h-full w-full" viewBox="0 0 100 100" aria-hidden="true">
-          {mobileSpots.slice(0, shown.length).map((spot) => (
-            <line
-              key={`${spot.x}-${spot.y}`}
-              x1="50"
-              y1="47"
-              x2={spot.x}
-              y2={spot.y}
-              stroke="#C4963A"
-              strokeWidth="1.4"
-              vectorEffect="non-scaling-stroke"
-            />
-          ))}
-        </svg>
-        <div className="absolute left-1/2 top-[47%] z-20 flex h-[74px] w-[74px] -translate-x-1/2 -translate-y-1/2 flex-col items-center justify-center rounded-full bg-[#30002F] text-center text-[#E5BD65] shadow-[0_10px_24px_rgba(48,0,47,0.25)] ring-2 ring-[#E5BD65]">
-          <span className="font-display text-[1.65rem] font-bold leading-none">{shown.length}</span>
-          <span className="mt-0.5 text-[8px] font-semibold uppercase tracking-[0.14em]">Campuses</span>
-        </div>
-        {shown.map((school, index) => {
-          const spot = mobileSpots[index];
-          if (!spot) return null;
-          return (
-            <div
-              key={school.slug}
-              className="absolute z-10 -translate-x-1/2 -translate-y-1/2"
-              style={{ left: `${spot.x}%`, top: `${spot.y}%` }}
-            >
-              <Link
-                href={`/schools/${school.slug}`}
-                aria-label={`${school.name}, ${school.board}, ${school.city}`}
-                className="group relative block"
-              >
-                <span className="relative block h-[104px] w-[104px] overflow-hidden rounded-full bg-white shadow-[0_12px_24px_rgba(48,0,47,0.18)] ring-[3px] ring-[#E5BD65]">
-                  <Image src={school.image} alt="" fill sizes="104px" className="object-cover" />
+        <div className="mt-8 grid grid-cols-2 gap-3 lg:grid-cols-4 lg:gap-5">
+          {shown.map((school) => {
+            const href = schoolHref(school);
+            const outside = href.startsWith("http");
+            const card = (
+              <>
+                <span className="relative mx-auto block h-[88px] w-[88px] overflow-hidden rounded-full bg-white ring-2 ring-[#E5BD65] lg:h-28 lg:w-28">
+                  <Image src={school.logo || "/logo.png"} alt={`${school.name} logo`} fill sizes="112px" className="object-contain p-2" />
                 </span>
-                <span className={`absolute left-1/2 w-32 -translate-x-1/2 text-center ${spot.label === "above" ? "bottom-full mb-2" : "top-full mt-2"}`}>
-                  <span className="block text-sm font-bold tracking-tight text-[#30002F]">{school.board}</span>
-                  <span className="mt-0.5 block text-xs text-ink/60">{school.city}</span>
-                </span>
+                <span className="mt-3 block text-sm font-bold leading-5 text-maroon lg:text-base">{school.board}</span>
+                <span className="mt-1 block text-xs leading-4 text-ink/65">{school.city}</span>
+                <span className="mt-2 block text-[12px] font-semibold leading-4 text-[#30002F] lg:text-sm">{school.name}</span>
+              </>
+            );
+            const className = "rounded-[24px] bg-white px-3 py-5 text-center shadow-card transition hover:-translate-y-0.5";
+            return outside ? (
+              <a key={school.slug} href={href} className={className} target="_blank" rel="noreferrer">
+                {card}
+              </a>
+            ) : (
+              <Link key={school.slug} href={href} className={className}>
+                {card}
               </Link>
-            </div>
-          );
-        })}
-      </div>
-
-      <div className="relative mx-auto mt-4 hidden h-[560px] max-w-[1200px] lg:block">
-        <svg className="absolute inset-0 h-full w-full" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
-          {networkLinks.map(([from, to]) => {
-            const a = networkSpots[from];
-            const b = networkSpots[to];
-            if (!a || !b || !shown[from] || !shown[to]) return null;
-            return (
-              <line
-                key={`${from}-${to}`}
-                x1={a.x}
-                y1={a.y}
-                x2={b.x}
-                y2={b.y}
-                stroke="#5C1A72"
-                strokeOpacity="0.28"
-                strokeWidth="1.5"
-                vectorEffect="non-scaling-stroke"
-              />
             );
           })}
-        </svg>
-        {shown.map((school, index) => {
-          const spot = networkSpots[index];
-          if (!spot) return null;
-          return (
-            <div
-              key={school.slug}
-              className="absolute z-10 -translate-x-1/2 -translate-y-1/2"
-              style={{ left: `${spot.x}%`, top: `${spot.y}%` }}
-            >
-              <SchoolMark school={school} size={spot.size} />
-            </div>
-          );
-        })}
-      </div>
-
-      <div className="mt-10 flex justify-center lg:mt-2">
-        <OutlineLink href="/schools">Find a school</OutlineLink>
-      </div>
+        </div>
+        <div className="mt-8 flex justify-center">
+          <OutlineLink href="/schools">Find a school</OutlineLink>
+        </div>
+      </Container>
     </section>
   );
 }
@@ -322,7 +228,7 @@ export function GuideCard({
         }`}
       >
         {person.image ? (
-          <Image src={person.image} alt={person.imageAlt || name} fill sizes={compact ? "112px" : "144px"} className={`object-cover ${person.focus || "object-top"}`} />
+          <Image src={person.image} alt={person.imageAlt || name} fill sizes={compact ? "112px" : "144px"} className={`photo-fit photo-fit-desk ${person.focus || "object-top"}`} />
         ) : (
           <span className={`grid h-full place-items-center font-display font-bold text-[#D4AF37] ${compact ? "text-2xl" : "text-3xl"}`}>{initials(person.name)}</span>
         )}
@@ -400,7 +306,7 @@ export function JoinBand({
 
   return (
     <section id="admissions" className="relative z-40 min-h-[340px] scroll-mt-24 overflow-hidden">
-      <Image src={image || "/gallery/campus-building.jpg"} alt="" fill sizes="100vw" quality={90} className="object-cover" />
+      <Image src={image || "/gallery/campus-building.jpg"} alt="" fill sizes="100vw" quality={90} className="photo-fit photo-fit-desk" />
       <div className="absolute inset-0 bg-gradient-to-br from-[#2A041F]/95 via-[#30002F]/90 to-[#55143F]/88" />
       <Container className="relative grid items-start gap-8 py-12 lg:grid-cols-[0.9fr_1.1fr] lg:py-16">
         <div>
@@ -456,7 +362,7 @@ export function News({
               <Link key={item.slug} href={`/insights/${item.slug}`} className="group text-center">
                 <div className="relative">
                   <div className="relative h-32 overflow-hidden rounded-[22px] bg-mist sm:h-44">
-                    <Image src={item.image} alt="" fill sizes="240px" className="object-cover" />
+                    <Image src={item.image} alt="" fill sizes="240px" className="photo-fit photo-fit-desk" />
                   </div>
                   <span className="absolute -bottom-4 right-3 grid h-10 w-10 place-items-center rounded-full bg-gold text-maroon shadow-card">
                     <ArrowIcon />

@@ -223,7 +223,7 @@ function Masthead({ photos, figures, logo, ribbon }: { photos: HeaderPhoto[]; fi
               fill
               priority={index === 0}
               sizes="320px"
-              className={`object-cover object-center transition-opacity duration-700 ${index === shot ? "opacity-100" : "opacity-0"}`}
+              className={`photo-fit photo-fit-desk object-center transition-opacity duration-700 ${index === shot ? "opacity-100" : "opacity-0"}`}
             />
           ))}
           <div className="absolute inset-y-0 left-0 w-[30%] bg-gradient-to-r from-[#2A041F] to-transparent" />
@@ -245,7 +245,7 @@ function Masthead({ photos, figures, logo, ribbon }: { photos: HeaderPhoto[]; fi
       </svg>
       <div className="relative z-10 flex h-full items-center justify-center pr-[300px]">
         <Link href="/" className="shrink-0">
-          <Logo decorative src={logo} className="h-[138px] w-[138px] rounded-full object-cover" />
+          <Logo decorative src={logo} className="h-[138px] w-[138px] rounded-full object-contain" />
         </Link>
         <svg viewBox="0 0 8 160" className="mx-2.5 h-[118px] w-[8px] shrink-0" aria-hidden="true">
           <defs>
@@ -421,7 +421,7 @@ export function Header({ menu = defaultMenu, logo = "/logo.png", ribbon = "A leg
 
       <div data-mobile-bar className={`relative z-10 flex items-center bg-[#30002F] px-2 lg:hidden ${scrolled ? "h-20 gap-1.5" : "h-[100px] gap-2"}`}>
         <Link href="/" className="flex min-w-0 flex-1 items-center gap-1.5">
-          <Logo decorative src={logo} className={`shrink-0 rounded-full object-cover ${scrolled ? "h-14 w-14" : "h-[78px] w-[78px]"}`} />
+          <Logo decorative src={logo} className={`shrink-0 rounded-full object-contain ${scrolled ? "h-14 w-14" : "h-[78px] w-[78px]"}`} />
           <span className="flex min-w-0 flex-1 flex-col justify-center text-center text-[#E5BD65]">
             <span className={`block whitespace-nowrap bg-gradient-to-b from-[#FFF8DC] via-[#F0D48A] to-[#A97828] bg-clip-text text-center font-display font-bold leading-none tracking-[0.02em] text-transparent ${scrolled ? "text-[length:min(1.9rem,calc((100vw-7.6rem)/6.2))]" : "text-[length:min(2.7rem,calc((100vw-8.7rem)/6.05))]"}`}>
               SAUJIYANS

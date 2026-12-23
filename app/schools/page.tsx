@@ -4,7 +4,10 @@ import { SchoolDirectory } from "@/components/SchoolDirectory";
 import { Container } from "@/components/ui";
 import { getSite } from "@/lib/site";
 
-export const metadata: Metadata = { title: "School network" };
+export const metadata: Metadata = {
+  title: "School network",
+  description: "CBSE, ICSE, and UP Board schools of Saujiyans Group of Institutions in Mainpuri and Agra.",
+};
 
 export default async function SchoolsPage() {
   const { site } = await getSite();

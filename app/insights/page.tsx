@@ -6,7 +6,10 @@ import { RichText } from "@/components/RichText";
 import { Container } from "@/components/ui";
 import { getSite } from "@/lib/site";
 
-export const metadata: Metadata = { title: "Insights" };
+export const metadata: Metadata = {
+  title: "Insights",
+  description: "Board results, campus news, and admission notes from Saujiyans Group of Institutions.",
+};
 
 export default async function InsightsPage() {
   const { site } = await getSite();
@@ -17,8 +20,8 @@ export default async function InsightsPage() {
         <Container className="grid gap-6 md:grid-cols-2">
           {site.insights.items.map((item) => (
             <Link key={item.slug} href={`/insights/${item.slug}`} className="group overflow-hidden rounded-[28px] bg-mist">
-              <div className="relative h-56">
-                <Image src={item.image} alt="" fill sizes="(min-width: 768px) 50vw, 100vw" className="object-cover" />
+              <div className="relative aspect-[4/3] bg-[#1A120C]">
+                <Image src={item.image} alt="" fill sizes="(min-width: 768px) 50vw, 100vw" className="object-cover object-center" />
               </div>
               <div className="p-6">
                 <p className="text-xs font-semibold uppercase tracking-[0.14em] text-maroon">

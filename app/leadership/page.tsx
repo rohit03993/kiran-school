@@ -6,7 +6,10 @@ import { Container } from "@/components/ui";
 import { orderLeaders, titledLeaderName } from "@/lib/leader-order";
 import { getSite } from "@/lib/site";
 
-export const metadata: Metadata = { title: "Leadership" };
+export const metadata: Metadata = {
+  title: "Leadership",
+  description: "Leaders and principals of Saujiyans Group of Institutions.",
+};
 
 export default async function LeadershipPage() {
   const { site } = await getSite();

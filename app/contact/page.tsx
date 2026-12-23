@@ -5,7 +5,10 @@ import { PageHero } from "@/components/PageHero";
 import { Container } from "@/components/ui";
 import { getSite } from "@/lib/site";
 
-export const metadata: Metadata = { title: "Contact" };
+export const metadata: Metadata = {
+  title: "Contact",
+  description: "Call, WhatsApp, or send an enquiry to Saujiyans Group of Institutions in Mainpuri and Agra.",
+};
 
 export default async function ContactPage() {
   const { site } = await getSite();
@@ -27,6 +30,23 @@ export default async function ContactPage() {
                 <dd className="mt-1">{site.brand.phone}</dd>
               </div>
             </dl>
+            <div className="mt-6 flex flex-wrap gap-3">
+              {site.settings.whatsapp ? (
+                <a
+                  href={`https://wa.me/${site.settings.whatsapp.replace(/[^\d]/g, "")}`}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="rounded-full bg-[#1F8A4C] px-4 py-2 text-sm font-semibold text-white"
+                >
+                  WhatsApp
+                </a>
+              ) : null}
+              {site.settings.callNumber ? (
+                <a href={`tel:${site.settings.callNumber.replace(/[^\d+]/g, "")}`} className="rounded-full bg-gold px-4 py-2 text-sm font-semibold text-maroon">
+                  Call Now
+                </a>
+              ) : null}
+            </div>
           </div>
           <div className="rounded-[28px] bg-mist p-6 sm:p-8">
             <EnquiryForm tone="plain" emailTo={site.brand.email} schools={site.schools.items.map((school) => school.name)} labels={site.form} />

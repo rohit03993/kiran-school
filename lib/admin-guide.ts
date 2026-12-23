@@ -13,7 +13,7 @@ export const adminGuide: AdminGuideGroup[] = [
   {
     title: "Settings",
     steps: [
-      { href: "/admin/settings", label: "Site settings", note: "Upload the logo and the tab icon, set the home page title, and change the gold ribbon." },
+      { href: "/admin/settings", label: "Site settings", note: "Upload the logo, set the Google line, WhatsApp, Call Now, and social links." },
       { href: "/admin/form", label: "Enquiry form", note: "The question names on the apply form." },
     ],
   },

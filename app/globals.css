@@ -25,6 +25,17 @@ body {
   text-rendering: optimizeLegibility;
 }
 
+.photo-fit {
+  object-fit: contain;
+  object-position: center;
+}
+
+@media (min-width: 1024px) {
+  .photo-fit-desk {
+    object-fit: cover;
+  }
+}
+
 ::selection {
   background: #5c1a72;
   color: #ffffff;
