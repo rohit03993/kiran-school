@@ -23,7 +23,11 @@ function wordsHref(href: string, back: string) {
   if (href.startsWith("/info/")) {
     const slug = href.slice("/info/".length).split(/[?#]/)[0];
     target = slug ? `/admin/pages/${slug}` : "";
-  } else if (href.startsWith("/schools")) target = "/admin/schools";
+  } else if (href === "/schools") target = "/admin/schools";
+  else if (href.startsWith("/schools/")) {
+    const slug = href.slice("/schools/".length).split(/[?#]/)[0];
+    target = slug ? `/admin/schools?school=${encodeURIComponent(slug)}` : "/admin/schools";
+  }
   else if (href === "/contact") target = "/admin/contact";
   else if (href === "/careers") target = "/admin/jobs";
   else if (href === "/leadership") target = "/admin/home?part=leaders";

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import { SectionForm } from "@/components/admin/SectionForm";
 import { adminGuide } from "@/lib/admin-guide";
 import { findSection } from "@/lib/admin-sections";
@@ -11,6 +11,8 @@ export const metadata: Metadata = { title: "Edit section", robots: { index: fals
 
 export default async function EditSectionPage({ params }: { params: Promise<{ section: string }> }) {
   const { section } = await params;
+  if (section === "schools") redirect("/admin/schools");
+  if (section === "pages") redirect("/admin/pages");
   const definition = findSection(section);
   if (!definition) notFound();
   const { site } = await getSite();
@@ -62,7 +64,7 @@ export default async function EditSectionPage({ params }: { params: Promise<{ se
             <div>
               <h2 className="text-lg font-bold text-maroon">Branch photos</h2>
               <p className="mt-1 max-w-md text-sm text-ink/70">
-                These are the four circles on the homepage. Change a photo, name, or city under Schools.
+                These are the four school cards on the home page. Change a photo, name, or city under Schools.
               </p>
             </div>
             <Link href="/admin/schools" className="rounded-full bg-gold px-5 py-2.5 text-sm font-semibold text-maroon">

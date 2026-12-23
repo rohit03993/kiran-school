@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { redirect } from "next/navigation";
 import { AdmissionsEditor } from "@/components/admin/AdmissionsEditor";
 import { ChoiceList, PartFrame } from "@/components/admin/ChoiceList";
 import { HashJump } from "@/components/admin/HashJump";
@@ -31,7 +32,7 @@ const parts: { id: string; title: string; note: string; keys: SectionKey[] }[] =
   {
     id: "schools",
     title: "Schools",
-    note: "The four school logos on the home page, and each school’s photo, address, principal, and results.",
+    note: "Open one school. Change the logo, photo, principal, phone, and words.",
     keys: ["schools", "network"],
   },
   {
@@ -74,6 +75,7 @@ const parts: { id: string; title: string; note: string; keys: SectionKey[] }[] =
 
 export default async function HomeEditorPage({ searchParams }: { searchParams: Promise<{ part?: string }> }) {
   const { part: selected } = await searchParams;
+  if (selected === "schools") redirect("/admin/schools");
   const index = parts.findIndex((part) => part.id === selected);
   const current = index >= 0 ? parts[index] : null;
 
@@ -84,7 +86,11 @@ export default async function HomeEditorPage({ searchParams }: { searchParams: P
         <ChoiceList
           title="Home page"
           intro="Pick one part. Only that part opens. The others stay closed until you choose them."
-          items={parts.map((part) => ({ href: `/admin/home?part=${part.id}`, title: part.title, note: part.note }))}
+          items={parts.map((part) => ({
+            href: part.id === "schools" ? "/admin/schools" : `/admin/home?part=${part.id}`,
+            title: part.title,
+            note: part.note,
+          }))}
         />
       </>
     );

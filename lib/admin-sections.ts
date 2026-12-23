@@ -153,8 +153,6 @@ export const adminSections: AdminSection[] = [
     group: "Home page",
     view: "/#schools",
     fields: [
-      { type: "text", name: "title", label: "Old home heading", hint: "The home page no longer shows this line. The one school section uses the Campus map heading." },
-      { type: "textarea", name: "text", label: "Old home sentence", hint: "The home page no longer shows this sentence." },
       {
         type: "list",
         name: "items",
@@ -213,8 +211,8 @@ export const adminSections: AdminSection[] = [
   },
   {
     key: "network",
-    label: "Campus map",
-    hint: "The heading and sentence above the four school logos on the home page. The logos and names come from Schools and photos.",
+    label: "Home school heading",
+    hint: "The heading and sentence above the four school logos on the home page. The logos and names come from Schools.",
     group: "Home page",
     view: "/#schools",
     fields: [

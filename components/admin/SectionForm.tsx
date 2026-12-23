@@ -3,6 +3,7 @@
 import { useState } from "react";
 import type { Field } from "@/lib/admin-sections";
 import { plainText } from "@/lib/rich-text";
+import { SaveBar } from "./SaveBar";
 import { TextEditor } from "./TextEditor";
 
 type Value = Record<string, unknown>;
@@ -370,7 +371,7 @@ export function ImageField({
   const shown = preview || value;
 
   const picker = (
-    <label className={`inline-flex cursor-pointer rounded-full px-4 py-2 text-sm font-semibold ${prominent ? "bg-gold text-maroon shadow-card" : "bg-maroon text-white"}`}>
+    <label className="inline-flex cursor-pointer rounded-full bg-gold px-5 py-2.5 text-sm font-semibold text-maroon shadow-card">
       {busy ? "Uploading…" : shown ? (keepOriginal ? "Change image" : "Change photo") : keepOriginal ? "Upload image" : "Upload photo"}
       <input
         type="file"
@@ -400,11 +401,12 @@ export function ImageField({
           ) : (
             <div className="grid h-56 place-items-center text-sm text-white/80 sm:h-64">No photo yet</div>
           )}
-          <div className="absolute right-3 top-3">{picker}</div>
         </div>
         <div className="px-4 pt-3">
           <p className="text-sm font-semibold text-ink">{label}</p>
           {hint ? <p className="mt-1 text-xs leading-5 text-ink/55">{hint}</p> : null}
+          <div className="mt-3">{picker}</div>
+          <p className="mt-2 text-xs text-ink/60">Use a JPG, PNG, or WebP under 12 MB. Then press Save.</p>
           {error ? <p className="mt-2 text-sm font-medium text-maroon">{error}</p> : null}
         </div>
       </div>
@@ -412,9 +414,9 @@ export function ImageField({
   }
 
   return (
-    <div>
+    <div className="rounded-[24px] bg-[#F6F1F7] p-4">
       <p className="text-sm font-semibold text-ink">{label}</p>
-      <div className="mt-2 flex flex-col gap-3 sm:flex-row sm:items-center">
+      <div className="mt-3 flex flex-col gap-3 sm:flex-row sm:items-center">
         {shown ? (
           // eslint-disable-next-line @next/next/no-img-element
           <img
@@ -424,15 +426,15 @@ export function ImageField({
             onError={() => setError("This photo is not opening. Upload it again, then press Save.")}
           />
         ) : (
-          <div className="grid h-36 w-full max-w-xs place-items-center rounded-2xl bg-mist text-sm text-ink/50">No photo yet</div>
+          <div className="grid h-36 w-full max-w-xs place-items-center rounded-2xl bg-white text-sm text-ink/50">No photo yet</div>
         )}
         {picker}
       </div>
       {hint ? <p className="mt-2 text-xs leading-5 text-ink/55">{hint}</p> : null}
       <p className="mt-2 text-xs text-ink/60">
         {keepOriginal
-          ? "Use a JPG, PNG, or WebP under 12 MB. The picture is saved as you upload it."
-          : "Use a JPG, PNG, or WebP under 12 MB. A very large photo is made smaller before it is saved."}
+          ? "Use a JPG, PNG, or WebP under 12 MB. Then press Save."
+          : "Use a JPG, PNG, or WebP under 12 MB. A very large photo is made smaller. Then press Save."}
       </p>
       {error ? <p className="mt-2 text-sm font-medium text-maroon">{error}</p> : null}
     </div>
@@ -539,29 +541,6 @@ export function SectionForm({
     setStatus(response.ok ? "Saved." : payload?.error || "Could not save.");
   }
 
-  function SaveBar() {
-    return (
-    <div className="flex flex-wrap items-center gap-4 rounded-full border border-black/10 bg-white px-3 py-3 shadow-card">
-      <button type="submit" className="rounded-full bg-gold px-6 py-3 text-sm font-semibold uppercase tracking-[0.12em] text-maroon" disabled={saving}>
-        {saving ? "Saving…" : "Save"}
-      </button>
-      {status === "Saved." ? (
-        <p className="text-sm font-medium text-maroon">
-          Saved.{" "}
-          <a className="underline" href={viewHref} target="_blank" rel="noreferrer">
-            Open this part of the website
-          </a>{" "}
-          and refresh the page.
-        </p>
-      ) : status ? (
-        <p className="text-sm font-medium text-maroon">{status}</p>
-      ) : (
-        <p className="text-sm text-ink/60">Nothing is public until you press Save.</p>
-      )}
-    </div>
-    );
-  }
-
   return (
     <form
       className="grid gap-5"
@@ -570,11 +549,11 @@ export function SectionForm({
         save();
       }}
     >
-      <SaveBar />
+      <SaveBar saving={saving} status={status} viewHref={viewHref} />
       {fields.map((field) => (
         <FieldControl key={field.name} field={field} value={value[field.name]} path={[field.name]} onChange={onChange} />
       ))}
-      <SaveBar />
+      <SaveBar saving={saving} status={status} viewHref={viewHref} />
     </form>
   );
 }

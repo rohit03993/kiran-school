@@ -6,10 +6,14 @@ import { getPrisma } from "@/lib/prisma";
 
 export const metadata: Metadata = { title: "Admin", robots: { index: false, follow: false } };
 
+const shortcuts = [
+  { href: "/admin/enquiries", title: "Leads", note: "See the forms parents sent." },
+  { href: "/admin/schools", title: "Schools", note: "Open one school. Change the photo, logo, and words." },
+  { href: "/admin/pages", title: "Pages", note: "Open Coaching, Hostel, Sports, or any menu page." },
+  { href: "/admin/home", title: "Home page", note: "Banner, film, numbers, leaders, toppers, and news." },
+];
+
 export default async function AdminHomePage() {
-  const settings = adminGuide.find((group) => group.title === "Settings");
-  const home = adminGuide.find((group) => group.title === "Home page");
-  const other = adminGuide.find((group) => group.title === "Menu and other pages");
   let leads: { id: number; name: string; type: string; message: string; createdAt: string }[] = [];
   let total = 0;
   try {
@@ -23,7 +27,21 @@ export default async function AdminHomePage() {
   return (
     <div className="mx-auto max-w-5xl">
       <h1 className="text-3xl font-bold tracking-tight text-maroon">Admin</h1>
-      <p className="mt-2 max-w-2xl text-ink/70">Choose a part of the website, or open a lead from a form.</p>
+      <p className="mt-2 max-w-2xl text-ink/70">Choose what you want to change. After you edit, press Save.</p>
+
+      <div className="mt-6 grid gap-3 sm:grid-cols-2">
+        {shortcuts.map((item) => (
+          <Link key={item.href} href={item.href} className="rounded-[28px] bg-white p-5 shadow-card hover:bg-[#FFF8EA]">
+            <span className="flex items-center gap-3">
+              <span className="text-xl font-bold text-maroon">{item.title}</span>
+              <span className="ml-auto text-xl leading-none text-maroon/40" aria-hidden>
+                ›
+              </span>
+            </span>
+            <span className="mt-2 block text-sm leading-6 text-ink/60">{item.note}</span>
+          </Link>
+        ))}
+      </div>
 
       <section className="mt-6 rounded-[28px] bg-white p-5 shadow-card sm:p-6">
         <div className="flex flex-wrap items-center justify-between gap-3">
@@ -58,51 +76,11 @@ export default async function AdminHomePage() {
         )}
       </section>
 
-      {settings ? (
-        <section className="mt-6">
-          <h2 className="text-sm font-semibold uppercase tracking-[0.12em] text-maroon">Settings</h2>
+      {adminGuide.map((group) => (
+        <section key={group.title} className="mt-8">
+          <h2 className="text-sm font-semibold uppercase tracking-[0.12em] text-maroon">{group.title}</h2>
           <ul className="mt-3 overflow-hidden rounded-[28px] bg-white shadow-card">
-            {settings.steps.map((step) => (
-              <li key={step.href}>
-                <Link href={step.href} className="block px-4 py-4 hover:bg-[#FFF8EA]">
-                  <span className="flex items-center gap-3">
-                    <span className="text-lg font-semibold text-maroon">{step.label}</span>
-                    <span className="ml-auto text-xl leading-none text-maroon/40" aria-hidden>
-                      ›
-                    </span>
-                  </span>
-                  <span className="mt-1 block text-sm text-ink/60">{step.note}</span>
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </section>
-      ) : null}
-
-      <div className="mt-8 grid gap-8 lg:grid-cols-2">
-        <section>
-          <h2 className="text-sm font-semibold uppercase tracking-[0.12em] text-maroon">Home page</h2>
-          <ol className="mt-3 overflow-hidden rounded-[28px] bg-white shadow-card">
-            {home?.steps.map((step, index) => (
-              <li key={step.href} className="border-t border-black/5 first:border-t-0">
-                <Link href={step.href} className="block px-4 py-4 hover:bg-[#FFF8EA]">
-                  <span className="flex items-center gap-4">
-                    <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-[#FFF6DE] text-sm font-bold text-maroon">{index + 1}</span>
-                    <span className="text-lg font-semibold text-maroon">{step.label}</span>
-                    <span className="ml-auto text-xl leading-none text-maroon/40" aria-hidden>
-                      ›
-                    </span>
-                  </span>
-                  <span className="mt-1 block pl-12 text-sm text-ink/60">{step.note}</span>
-                </Link>
-              </li>
-            ))}
-          </ol>
-        </section>
-        <section>
-          <h2 className="text-sm font-semibold uppercase tracking-[0.12em] text-maroon">Menu and office</h2>
-          <ul className="mt-3 overflow-hidden rounded-[28px] bg-white shadow-card">
-            {other?.steps.map((step) => (
+            {group.steps.map((step) => (
               <li key={step.href} className="border-t border-black/5 first:border-t-0">
                 <Link href={step.href} className="block px-4 py-4 hover:bg-[#FFF8EA]">
                   <span className="flex items-center gap-3">
@@ -117,7 +95,7 @@ export default async function AdminHomePage() {
             ))}
           </ul>
         </section>
-      </div>
+      ))}
     </div>
   );
 }

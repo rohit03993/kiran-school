@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { readAdmission, savedPhones, type AdmissionPhone } from "@/lib/admission-band";
 import { ImageField } from "./SectionForm";
+import { SaveBar } from "./SaveBar";
 import { TextEditor } from "./TextEditor";
 
 type Join = {
@@ -60,29 +61,6 @@ export function AdmissionsEditor({ initial }: { initial: Join }) {
     setStatus(response.ok ? "Saved." : payload?.error || "Could not save.");
   }
 
-  function SaveBar() {
-    return (
-      <div className="flex flex-wrap items-center gap-4 rounded-full border border-black/10 bg-white px-3 py-3 shadow-card">
-        <button type="submit" className="rounded-full bg-gold px-6 py-3 text-sm font-semibold uppercase tracking-[0.12em] text-maroon" disabled={saving}>
-          {saving ? "Saving…" : "Save"}
-        </button>
-        {status === "Saved." ? (
-          <p className="text-sm font-medium text-maroon">
-            Saved.{" "}
-            <a className="underline" href="/#admissions" target="_blank" rel="noreferrer">
-              Open the admissions band
-            </a>{" "}
-            and refresh the page.
-          </p>
-        ) : status ? (
-          <p className="text-sm font-medium text-maroon">{status}</p>
-        ) : (
-          <p className="text-sm text-ink/60">Nothing is public until you press Save.</p>
-        )}
-      </div>
-    );
-  }
-
   return (
     <form
       className="grid gap-5"
@@ -91,7 +69,7 @@ export function AdmissionsEditor({ initial }: { initial: Join }) {
         save();
       }}
     >
-      <SaveBar />
+      <SaveBar saving={saving} status={status} viewHref="/#admissions" />
       <div className="grid items-start gap-5 lg:grid-cols-2">
         <section className="rounded-[28px] bg-[#30002F] p-5 text-white sm:p-6">
           <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#E5BD65]">Left side of the band</p>
@@ -178,7 +156,7 @@ export function AdmissionsEditor({ initial }: { initial: Join }) {
             </ul>
             <p className="mt-4 text-sm leading-6">
               The school list is the school names. Change a name under{" "}
-              <a className="font-semibold text-maroon underline" href="/admin/home?part=schools">
+              <a className="font-semibold text-maroon underline" href="/admin/schools">
                 Schools
               </a>
               , press Save there, and it appears in “Which school?”.
@@ -187,7 +165,7 @@ export function AdmissionsEditor({ initial }: { initial: Join }) {
         </section>
       </div>
       <ImageField label="Background photo" hint="The photograph behind the purple band." value={image} onChange={(next) => { setImage(next); setStatus(""); }} />
-      <SaveBar />
+      <SaveBar saving={saving} status={status} viewHref="/#admissions" />
     </form>
   );
 }

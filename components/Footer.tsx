@@ -147,9 +147,7 @@ export function Footer({
         <div className="mx-auto flex max-w-[1100px] flex-col gap-4 px-4 py-5 sm:px-8">
           <div>
             <p className="font-condensed text-[12px] font-bold uppercase tracking-[0.16em] text-[#E5BD65]">Managed & Operated By</p>
-            <p className="mt-1 text-sm font-semibold uppercase tracking-[0.04em] text-white sm:text-base">
-              SMT. Susheela Yadav and Kitabi Devi Charitable Trust
-            </p>
+            <p className="mt-1 text-sm font-semibold uppercase tracking-[0.04em] text-white sm:text-base">{brand.legal}</p>
           </div>
           <div className="flex flex-col gap-3 text-sm text-white/70 sm:flex-row sm:items-center sm:justify-between">
             <p>© {year} {brand.legal}</p>

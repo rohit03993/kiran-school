@@ -19,19 +19,19 @@ export default async function EditMenuPage({
   const index = site.pages.items.findIndex((item) => item.slug === slug);
   if (index < 0) notFound();
   const page = site.pages.items[index];
-  const backHref = back?.startsWith("/admin/") ? back : menu ? `/admin/menu?part=purple&item=${menu}` : "/admin/menu";
+  const backHref = back?.startsWith("/admin/") ? back : menu ? `/admin/menu?part=purple&item=${menu}` : "/admin/pages";
 
   return (
     <div className="mx-auto max-w-3xl">
-      <Link href={backHref} className="inline-flex rounded-full bg-maroon px-5 py-2.5 text-sm font-semibold text-white">
-        ← Back to the menu
+      <Link href={backHref} className="text-sm font-semibold text-maroon">
+        {backHref.startsWith("/admin/menu") ? "← Back to the menu" : "← All pages"}
       </Link>
-      <h1 className="mt-5 text-3xl font-bold tracking-tight text-maroon">{page.title}</h1>
-      <p className="mt-2 text-ink/70">These are the words on this page.</p>
+      <h1 className="mt-4 text-3xl font-bold tracking-tight text-maroon">{page.title}</h1>
+      <p className="mt-2 text-ink/70">Change the photos first, then the words. Press Save when you finish.</p>
       <a className="mt-3 inline-flex text-sm font-semibold text-maroon underline" href={`/info/${page.slug}`} target="_blank" rel="noreferrer">
         See this page on the website
       </a>
-      <div className="mt-8">
+      <div className="mt-6">
         <PageWords items={site.pages.items} index={index} />
       </div>
     </div>
