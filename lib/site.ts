@@ -162,12 +162,18 @@ function mergeSite(rows: { key: string; value: string }[]) {
         ) as SiteContent["schools"]["items"];
       }
       if (key === "pages" && isRecord(merged)) {
-        (merged as SiteContent["pages"]).items = mergeNamedList(
-          defaultSite.pages.items,
-          (merged as SiteContent["pages"]).items,
-          ["slug"],
-          true,
-        ) as SiteContent["pages"]["items"];
+        (merged as SiteContent["pages"]).items = (
+          mergeNamedList(
+            defaultSite.pages.items,
+            (merged as SiteContent["pages"]).items,
+            ["slug"],
+            true,
+          ) as SiteContent["pages"]["items"]
+        ).map((item) => {
+          if (item.photos && item.photos.length > 0) return item;
+          const fallback = defaultSite.pages.items.find((page) => page.slug === item.slug);
+          return fallback?.photos?.length ? { ...item, photos: fallback.photos } : item;
+        });
       }
       if (key === "leaders" && isRecord(merged)) {
         (merged as SiteContent["leaders"]).principals = mergeNamedList(

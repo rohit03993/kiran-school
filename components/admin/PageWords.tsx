@@ -82,7 +82,7 @@ export function PageWords({ items, index }: { items: PageItem[]; index: number }
       {page.slug !== "gallery" ? (
         <div className="mt-5">
           <p className="text-sm font-semibold text-ink">Photographs on this page</p>
-          <p className="mt-1 text-xs text-ink/55">On a phone the full picture stays visible. The office can replace a demo photo.</p>
+          <p className="mt-1 text-xs text-ink/55">The first photo is the large picture at the top of the page, like a school page. The other photos sit below. On a phone the full picture stays visible.</p>
           <div className="mt-3 space-y-4">
             {photos.map((photo, photoIndex) => (
               <div key={`${photo.src}-${photoIndex}`} className="rounded-2xl bg-mist p-3">

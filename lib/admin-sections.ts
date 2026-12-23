@@ -574,7 +574,7 @@ adminSections.push(
             name: "photos",
             label: "Page photographs",
             itemLabel: "Photograph",
-            hint: "Pictures shown on this page. On a phone the full picture stays visible.",
+            hint: "The first photo is the large picture at the top of the page. The other photos sit below.",
             fields: [
               { type: "image", name: "src", label: "Photo" },
               { type: "text", name: "alt", label: "What is in the photo" },

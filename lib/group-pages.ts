@@ -19,6 +19,10 @@ export const groupPages: Record<string, GroupPage> = {
       "The campus is at Ashok Nagar, Kurawali Road, Mainpuri, Uttar Pradesh 205001. The group also runs an ICSE school and a UP Board residential school on the same road.",
       "The trust’s stated work is quality education, academic strength, moral values, discipline, and the all-round growth of the child.",
     ],
+    photos: [
+      { src: "/gallery/campus-building.jpg", alt: "Mainpuri campus building" },
+      { src: "/header/building-2.jpg", alt: "ICSE school building in Mainpuri" },
+    ],
   },
   vision: {
     kicker: "About us",
@@ -28,6 +32,10 @@ export const groupPages: Record<string, GroupPage> = {
       "The published aim is a progressive, student-centred school: curiosity, creativity, critical thinking, and learning that continues after the examination.",
       "Dr. Kiran Saujiya describes education as a long journey, and the school’s work as preparing the student for the challenges of life.",
       "Dr. Ashok Kumar, Chair Person, describes the academy as a new institution of the group and quotes the idea that education is a powerful way to change the world.",
+    ],
+    photos: [
+      { src: "/gallery/science-class.jpg", alt: "Students in a classroom" },
+      { src: "/gallery/campus-building.jpg", alt: "Mainpuri campus building" },
     ],
   },
   values: {
@@ -39,6 +47,10 @@ export const groupPages: Record<string, GroupPage> = {
       "Academic, leadership, and creative potential. Critical, analytical, and independent thinking.",
       "Play-way learning and attention to the individual child sit beside discipline and hard work.",
     ],
+    photos: [
+      { src: "/gallery/science-class.jpg", alt: "Students learning together" },
+      { src: "/gallery/biology-lab.jpg", alt: "Students in the biology laboratory" },
+    ],
   },
   management: {
     kicker: "About us",
@@ -49,6 +61,10 @@ export const groupPages: Record<string, GroupPage> = {
       "Day-to-day questions about a class, a document, or a visit go to the Mainpuri office.",
       desk,
     ],
+    photos: [
+      { src: "/gallery/campus-building.jpg", alt: "Mainpuri campus building" },
+      { src: "/header/building-3.jpg", alt: "School building of the group" },
+    ],
   },
   achievements: {
     kicker: "About us",
@@ -57,6 +73,10 @@ export const groupPages: Record<string, GroupPage> = {
     paragraphs: [
       "Each name, class, mark, and photograph is saved on this website.",
       "Two lines from the school list are not shown. One mark is not a possible percentage, and one Class 9 line has no student name.",
+    ],
+    photos: [
+      { src: "/gallery/campus-building.jpg", alt: "Mainpuri CBSE campus" },
+      { src: "/gallery/science-class.jpg", alt: "Students of the academy" },
     ],
   },
   coaching: {
@@ -67,6 +87,10 @@ export const groupPages: Record<string, GroupPage> = {
       "Classes 9 and 10 are taught as CBSE board years. Classes 11 and 12 are the senior secondary stage.",
       "A separate coaching brand, fee, or timetable is not published on the academy site. Ask the desk which support is offered for the class you need.",
       desk,
+    ],
+    photos: [
+      { src: "/gallery/science-class.jpg", alt: "Students preparing in class" },
+      { src: "/gallery/computer-lab.jpg", alt: "Students working in the computer laboratory" },
     ],
   },
   hostel: {
@@ -192,6 +216,10 @@ export const groupPages: Record<string, GroupPage> = {
       "The exact subject choice for Class 11 and Class 12 is confirmed by the office for the session. It is not printed as a fixed list on the public homepage.",
       desk,
     ],
+    photos: [
+      { src: "/gallery/biology-lab.jpg", alt: "Students in the biology laboratory" },
+      { src: "/gallery/chemistry-lab.jpg", alt: "Students in a science practical" },
+    ],
   },
   assessment: {
     kicker: "Academics",
@@ -201,6 +229,10 @@ export const groupPages: Record<string, GroupPage> = {
       "The CBSE academy’s affiliation number is 2131714. Class 10 and Class 12 results for 2025–26 are published by the school as toppers’ lists.",
       "A notice on the academy site set a Genius Wing parent-teacher meeting for annual and pre-board examinations, Classes 6 to 12, on 29 November 2026, from 10:00 am to 12:00 noon.",
       "Report cards and the daily record are also shared with parents through the Stucare app.",
+    ],
+    photos: [
+      { src: "/gallery/science-class.jpg", alt: "Students in class" },
+      { src: "/gallery/campus-building.jpg", alt: "Mainpuri campus building" },
     ],
   },
   calendar: {
@@ -212,6 +244,10 @@ export const groupPages: Record<string, GroupPage> = {
       "Ask the Mainpuri desk for the holiday list and the examination dates for a named class.",
       desk,
     ],
+    photos: [
+      { src: "/gallery/campus-building.jpg", alt: "Mainpuri campus building" },
+      { src: "/gallery/science-class.jpg", alt: "Students on a school day" },
+    ],
   },
   learning: {
     kicker: "Academics",
@@ -221,6 +257,10 @@ export const groupPages: Record<string, GroupPage> = {
       "The academy lists these uses: apply leave and see the approval, instant messages from school, the academic record, and fee payment from home.",
       "A separate public learning-management website is not named on the academy homepage. Stucare is the published parent app.",
       "Download and login details are given by the class teacher or the office.",
+    ],
+    photos: [
+      { src: "/gallery/computer-lab.jpg", alt: "Students using computers at school" },
+      { src: "/gallery/science-class.jpg", alt: "Students in a learning room" },
     ],
   },
   admissions: {
@@ -232,6 +272,10 @@ export const groupPages: Record<string, GroupPage> = {
       "ICSE desk: +91 74172 21513. The school was established in 2014. Affiliation UP-513.",
       "The enquiry form on this website is for the same request. Write the class and the school in the message.",
     ],
+    photos: [
+      { src: "/gallery/campus-building.jpg", alt: "Mainpuri campus building" },
+      { src: "/header/building-2.jpg", alt: "ICSE school building in Mainpuri" },
+    ],
   },
   eligibility: {
     kicker: "Admissions",
@@ -241,6 +285,10 @@ export const groupPages: Record<string, GroupPage> = {
       "Age and the previous class record are checked by the office for the class you name. A single age table is not published on the homepage.",
       "A student follows one board: CBSE at the academy, ICSE at ICSE Dr. Kiran Saujiya School, or the Uttar Pradesh Board at Adarsh Rashtriya Aavasiya Vidyalay.",
       desk,
+    ],
+    photos: [
+      { src: "/gallery/campus-building.jpg", alt: "CBSE campus in Mainpuri" },
+      { src: "/header/building-2.jpg", alt: "ICSE campus in Mainpuri" },
     ],
   },
   fees: {
@@ -252,6 +300,10 @@ export const groupPages: Record<string, GroupPage> = {
       "Ask for the figure for a named class and school. Do not rely on a number copied from an old notice.",
       desk,
     ],
+    photos: [
+      { src: "/gallery/campus-building.jpg", alt: "Mainpuri campus building" },
+      { src: "/gallery/science-class.jpg", alt: "Students in class" },
+    ],
   },
   documents: {
     kicker: "Admissions",
@@ -262,6 +314,10 @@ export const groupPages: Record<string, GroupPage> = {
       "For a transfer into a higher class, carry the previous school’s record as well.",
       desk,
     ],
+    photos: [
+      { src: "/gallery/campus-building.jpg", alt: "Mainpuri campus building" },
+      { src: "/header/building-2.jpg", alt: "ICSE school building in Mainpuri" },
+    ],
   },
   dates: {
     kicker: "Admissions",
@@ -271,6 +327,10 @@ export const groupPages: Record<string, GroupPage> = {
       "Write or call and name the class. The office will say whether that class is open.",
       "School notices, including parent meetings, are also sent on Stucare.",
       desk,
+    ],
+    photos: [
+      { src: "/gallery/campus-building.jpg", alt: "Mainpuri campus building" },
+      { src: "/gallery/science-class.jpg", alt: "Students on campus" },
     ],
   },
   facilities: {
@@ -312,6 +372,10 @@ export const groupPages: Record<string, GroupPage> = {
       "A medical-room timetable is not published on the homepage. Ask the office about first aid and who to call if a child is unwell.",
       desk,
     ],
+    photos: [
+      { src: "/gallery/campus-building.jpg", alt: "Mainpuri campus building" },
+      { src: "/gallery/science-class.jpg", alt: "Students on campus" },
+    ],
   },
   "student-life": {
     kicker: "Campus life",
@@ -322,6 +386,10 @@ export const groupPages: Record<string, GroupPage> = {
       "The auditorium on the Mainpuri campus is used for school gatherings.",
       "For a visit, name the school and the class when you call. " + desk,
     ],
+    photos: [
+      { src: "/gallery/science-class.jpg", alt: "Students during the school day" },
+      { src: "/gallery/campus-building.jpg", alt: "Mainpuri campus building" },
+    ],
   },
   events: {
     kicker: "News",
@@ -331,6 +399,10 @@ export const groupPages: Record<string, GroupPage> = {
       "One published notice set the Genius Wing parent-teacher meeting for 29 November 2026, 10:00 am to 12:00 noon, for annual and pre-board examinations, Classes 6 to 12.",
       "Further dates are sent to parents on the app. They are not all copied onto this page.",
       desk,
+    ],
+    photos: [
+      { src: "/gallery/campus-building.jpg", alt: "Mainpuri campus building" },
+      { src: "/gallery/science-class.jpg", alt: "Students at a school gathering" },
     ],
   },
   gallery: {
@@ -351,6 +423,10 @@ export const groupPages: Record<string, GroupPage> = {
       "Leave is applied on the app. School messages arrive as notifications.",
       desk,
     ],
+    photos: [
+      { src: "/gallery/campus-building.jpg", alt: "Mainpuri campus building" },
+      { src: "/header/building-2.jpg", alt: "ICSE school building in Mainpuri" },
+    ],
   },
   feedback: {
     kicker: "Contact",
@@ -360,6 +436,10 @@ export const groupPages: Record<string, GroupPage> = {
       "Email drk3samainpuri@gmail.com for the Mainpuri CBSE academy. Call +91 94584 73347 or +91 83958 82403.",
       "ICSE desk: +91 74172 21513.",
       "You can also use the enquiry form on this website. Choose the type of enquiry and write the school in the message.",
+    ],
+    photos: [
+      { src: "/gallery/campus-building.jpg", alt: "Mainpuri campus building" },
+      { src: "/header/building-2.jpg", alt: "ICSE school building in Mainpuri" },
     ],
   },
   map: {
