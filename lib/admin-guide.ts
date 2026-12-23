@@ -15,7 +15,7 @@ export const adminGuide: AdminGuideGroup[] = [
     steps: [
       { href: "/admin/enquiries", label: "Leads", note: "Forms parents send. Each card shows the class, the school, and the phone." },
       { href: "/admin/schools", label: "Schools", note: "Open one school. Change the logo, photo, principal, phone, and words." },
-      { href: "/admin/pages", label: "Pages", note: "Open Coaching, Hostel, Sports, or any other menu page. Change the words and photos." },
+      { href: "/admin/pages", label: "Pages", note: "Edit CBSE, ICSE, State Board, Coaching, Hostel, Sports, and every other menu page." },
     ],
   },
   {

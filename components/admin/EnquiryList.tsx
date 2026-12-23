@@ -65,9 +65,21 @@ export function EnquiryList({ initial }: { initial: Item[] }) {
         <div className="mt-6 grid gap-4">
           {shown.map((item) => {
             const lead = readLead(item.message);
+            const rows: { label: string; value: string }[] = [];
+            const seen = new Set<string>();
+            function addRow(label: string, value: string) {
+              const key = label.trim().toLowerCase();
+              const text = value.trim();
+              if (!key || !text || seen.has(key)) return;
+              seen.add(key);
+              rows.push({ label, value: text });
+            }
+            addRow("Name", item.name);
+            addRow("Email", item.email);
+            lead.fields.forEach((field) => addRow(field.label, field.value));
             return (
-              <article key={item.id} className="rounded-[28px] bg-white p-5 shadow-card sm:p-6">
-                <div className="flex flex-wrap items-start justify-between gap-3">
+              <article key={item.id} className="overflow-hidden rounded-[28px] bg-white shadow-card ring-1 ring-black/5">
+                <div className="flex flex-wrap items-start justify-between gap-3 border-b border-black/5 px-5 py-4 sm:px-6">
                   <div>
                     <span className={`inline-flex rounded-full px-3 py-1 text-xs font-semibold ${leadTone(item.type)}`}>{item.type}</span>
                     <h2 className="mt-3 text-2xl font-bold tracking-tight text-maroon">{item.name}</h2>
@@ -84,26 +96,29 @@ export function EnquiryList({ initial }: { initial: Item[] }) {
                     Delete
                   </button>
                 </div>
-                {item.email ? <p className="mt-3 text-sm text-ink/70">{item.email}</p> : null}
-                {lead.fields.length > 0 ? (
-                  <dl className="mt-4 grid gap-3 sm:grid-cols-2">
-                    {lead.fields.map((field) => (
-                      <div key={`${field.label}-${field.value}`} className="rounded-2xl bg-mist px-4 py-3">
-                        <dt className="text-[11px] font-semibold uppercase tracking-[0.12em] text-maroon/70">{field.label}</dt>
-                        <dd className="mt-1 text-sm font-semibold text-ink">
-                          {/phone|mobile/i.test(field.label) ? (
-                            <a className="underline" href={`tel:${field.value.replace(/[^\d+]/g, "")}`}>
-                              {field.value}
-                            </a>
-                          ) : (
-                            field.value
-                          )}
-                        </dd>
-                      </div>
-                    ))}
-                  </dl>
+                <dl>
+                  {rows.map((field) => (
+                    <div key={`${field.label}-${field.value}`} className="grid gap-1 border-t border-black/5 px-5 py-3 first:border-t-0 sm:grid-cols-[160px_1fr] sm:items-center sm:px-6">
+                      <dt className="text-[11px] font-semibold uppercase tracking-[0.12em] text-maroon/70">{field.label}</dt>
+                      <dd className="text-sm font-semibold text-ink">
+                        {/phone|mobile/i.test(field.label) ? (
+                          <a className="underline" href={`tel:${field.value.replace(/[^\d+]/g, "")}`}>
+                            {field.value}
+                          </a>
+                        ) : /email/i.test(field.label) ? (
+                          <a className="break-all underline" href={`mailto:${field.value}`}>
+                            {field.value}
+                          </a>
+                        ) : (
+                          field.value
+                        )}
+                      </dd>
+                    </div>
+                  ))}
+                </dl>
+                {lead.notes.length > 0 ? (
+                  <p className="border-t border-black/5 px-5 py-4 text-sm leading-6 text-ink/80 sm:px-6">{lead.notes.join("\n")}</p>
                 ) : null}
-                {lead.notes.length > 0 ? <p className="mt-4 whitespace-pre-line text-sm leading-6 text-ink/80">{lead.notes.join("\n")}</p> : null}
               </article>
             );
           })}

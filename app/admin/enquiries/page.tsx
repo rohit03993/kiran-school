@@ -17,7 +17,7 @@ export default async function EnquiriesPage() {
     <div className="mx-auto max-w-5xl">
       <p className="text-xs font-semibold uppercase tracking-[0.18em] text-maroon/55">Daily work</p>
       <h1 className="mt-2 text-3xl font-bold tracking-tight text-maroon">Leads</h1>
-      <p className="mt-2 max-w-2xl text-ink/70">These are the forms parents send from the home page and the contact page. Each card shows the class, the school, and the phone. Delete removes it from this list only.</p>
+      <p className="mt-2 max-w-2xl text-ink/70">These are the forms parents send from the home page and the contact page. Each detail is on its own line: name, phone, email, school, and the rest. Delete removes it from this list only.</p>
       {failed ? <p className="mt-6 text-sm font-medium text-maroon">The database is not ready yet.</p> : <EnquiryList initial={items} />}
     </div>
   );

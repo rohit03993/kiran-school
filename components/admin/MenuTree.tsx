@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useMemo, useState } from "react";
+import { adminEditHref } from "@/lib/admin-edit";
 
 type MenuLink = { label: string; href: string };
 type MenuItem = MenuLink & { links?: MenuLink[] };
@@ -19,19 +20,7 @@ type MenuValue = {
 type Choice = { href: string; label: string };
 
 function wordsHref(href: string, back: string) {
-  let target = "";
-  if (href.startsWith("/info/")) {
-    const slug = href.slice("/info/".length).split(/[?#]/)[0];
-    target = slug ? `/admin/pages/${slug}` : "";
-  } else if (href === "/schools") target = "/admin/schools";
-  else if (href.startsWith("/schools/")) {
-    const slug = href.slice("/schools/".length).split(/[?#]/)[0];
-    target = slug ? `/admin/schools?school=${encodeURIComponent(slug)}` : "/admin/schools";
-  }
-  else if (href === "/contact") target = "/admin/contact";
-  else if (href === "/careers") target = "/admin/jobs";
-  else if (href === "/leadership") target = "/admin/home?part=leaders";
-  else if (href === "/insights") target = "/admin/home?part=news";
+  const target = adminEditHref(href);
   if (!target) return "";
   const join = target.includes("?") ? "&" : "?";
   return `${target}${join}back=${encodeURIComponent(back)}`;

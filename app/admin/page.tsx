@@ -1,15 +1,17 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { adminEditHref } from "@/lib/admin-edit";
 import { adminGuide } from "@/lib/admin-guide";
 import { leadTone, leadWhen, readLead } from "@/lib/lead-view";
 import { getPrisma } from "@/lib/prisma";
+import { getSite } from "@/lib/site";
 
 export const metadata: Metadata = { title: "Admin", robots: { index: false, follow: false } };
 
 const shortcuts = [
   { href: "/admin/enquiries", title: "Leads", note: "See the forms parents sent.", mark: "01" },
   { href: "/admin/schools", title: "Schools", note: "Open one school. Change the photo, logo, and words.", mark: "02" },
-  { href: "/admin/pages", title: "Pages", note: "Open Coaching, Hostel, Sports, or any menu page.", mark: "03" },
+  { href: "/admin/pages", title: "Pages", note: "Edit CBSE, ICSE, State Board, Coaching, Hostel, and other pages.", mark: "03" },
   { href: "/admin/home", title: "Home page", note: "Banner, film, numbers, leaders, toppers, and news.", mark: "04" },
 ];
 
@@ -25,6 +27,10 @@ export default async function AdminHomePage() {
   }
 
   const tools = adminGuide.flatMap((group) => group.steps).filter((step) => !shortcuts.some((item) => item.href === step.href));
+  const { site } = await getSite();
+  const topPages = site.menu.top
+    .map((link) => ({ ...link, editHref: adminEditHref(link.href) }))
+    .filter((link) => link.editHref);
 
   return (
     <div className="mx-auto max-w-6xl">
@@ -59,6 +65,19 @@ export default async function AdminHomePage() {
           </Link>
         ))}
       </div>
+
+      <section className="mt-6">
+        <h2 className="text-sm font-semibold uppercase tracking-[0.14em] text-maroon">Top bar pages</h2>
+        <p className="mt-1 text-sm text-ink/60">These are the links above the purple menu: CBSE, ICSE, State Board, Coaching, Hostel, Skill Development, and Sports.</p>
+        <div className="mt-3 grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+          {topPages.map((link) => (
+            <Link key={link.href} href={link.editHref} className="rounded-[24px] bg-white px-4 py-4 shadow-card ring-1 ring-black/5 hover:ring-[#E5BD65]">
+              <span className="block text-base font-semibold text-maroon">{link.label}</span>
+              <span className="mt-1 block text-sm text-ink/60">Edit this page</span>
+            </Link>
+          ))}
+        </div>
+      </section>
 
       <section className="mt-6 overflow-hidden rounded-[28px] bg-white shadow-card ring-1 ring-black/5">
         <div className="flex flex-wrap items-center justify-between gap-3 border-b border-black/5 px-5 py-4 sm:px-6">
